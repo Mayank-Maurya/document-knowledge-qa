@@ -90,8 +90,8 @@ from a spreadsheet, worked out by a database.
 
 **Two wrappers you add at the end**
 
-- **Indexing and permissions (21)** runs job 1 whenever a file is added, changed or removed, and
-  tells the searches which files the asker may see.
+- **Bulk indexing and permissions (21)** runs job 1 for thousands of files at once, whenever files
+  are added, changed or removed, and tells the searches which files the asker may see.
 - **Serving (22)** runs jobs 2 and 3 behind a web address: it streams an answer as it is written,
   and reports a grid's progress.
 
@@ -150,6 +150,8 @@ document (an estimate; count yours). **Python** is fast enough for that, and thi
   limits, not by Python.
 - Where Rust could come in later: one hot piece called from Python through PyO3. The obvious one
   is the hand-written keyword search from step 3, if it gets slow at 500,000 chunks.
+- How the work is split into processes and machines, and how it holds 10 firms × 10,000
+  documents: step 21.
 
 Not measured yet: how long parsing, OCR and embedding take for 10,000 real files. Time them in
 steps 1 and 5.
@@ -683,23 +685,116 @@ fine), and keep the cheapest one that gets them right.
 
 # Stage H — Make it real
 
-## 21. Indexing pipeline and permissions
+## 21. Bulk indexing, architecture and permissions
 
-**What it is.** Keeps the index in step with the files, and keeps people out of what they may not
-see.
+**What it is.** Indexes thousands of files at once, as fast as the hardware allows, for several
+firms on one system, and keeps each person out of what they may not see.
+
+**Scale target.** 10 firms × 10,000 documents: 100,000 documents, about 4 million chunks at 40 per
+document (an estimate). The raw vectors take about 6 GB at 384 numbers each, or about 16 GB at
+1,024, plus the index, so one Postgres server with roughly 32 to 64 GB of memory holds it.
+
+**Architecture: one codebase, several kinds of worker.** Not microservices.
+
+```
+one codebase, one Docker image
+ ├─ web     API, search, answers        ×2
+ ├─ parse   parse + chunk (fast lane)   ×1 per core
+ ├─ ocr     scans (slow lane)           ×N
+ ├─ embed   batched embeddings          ×1–2
+ └─ grid    the job runner (17)         ×N
+        all share one Postgres: data + queue
+```
+
+Each kind is the same code started with a different command (`app worker --lane ocr`). To scale a
+part, start more of that kind, on this machine or another. Split a part into its own service only
+when another team owns it, it needs its own release schedule, or measurements show it can't scale
+inside the monolith. Embeddings on a GPU don't need a split: run the `embed` worker on a GPU
+machine.
+
+**The pipeline.** Each file moves through the stages on its own, so thousands flow through at once
+and the total time is about that of the slowest stage, not the sum.
+
+```
+upload ─► files table (the queue) ─► parse ─► OCR (pages with no text only) ─► chunk
+                                                                               │
+                                     keyword index  ◄──────────────────────────┤
+                                     (findable by keyword)                     ▼
+                                                                       embed in batches
+                                                                               │
+                                                                               ▼
+                                                                         vector index
+                                                                     (fully searchable)
+```
 
 **Build.**
-- `index(file)`, `reindex(file)` when it changes, `remove(file)`.
-- A status per file: reading, ready, failed.
-- A content hash, so an unchanged file is skipped.
-- Each chunk row carries its firm, space and folder. Every search takes the list of documents
-  the asker may see and filters inside the query.
+- *Getting files in.* Never one at a time through the server. First a command, `ingest ./folder`
+  (or a zip). Later, the browser uploads straight to file storage (MinIO locally, S3 in the
+  cloud) with presigned URLs, several files at once, then one call registers the batch.
+- *Skip what's done.* `index(file)`, `reindex(file)` when it changes, `remove(file)`. A content
+  hash per file, so an unchanged file is skipped and re-uploading a folder only does new or
+  changed files.
+- *The queue is a Postgres table.* One row per file: firm, status (queued, parsing, OCR,
+  embedding, ready, failed), attempts, error, timings. Workers claim files with
+  `SELECT … FOR UPDATE SKIP LOCKED`, so two workers never take the same file, and a crashed
+  worker's files go back to the queue. No Redis, Celery or Kafka.
+- *Lanes.* A fast lane for text PDFs, Word and HTML; a slow lane for scans and huge spreadsheets;
+  each with its own number of processes. A size and time limit per file: a file over it fails
+  with a reason instead of holding a worker.
+- *Fair between firms.* Workers take the next file round-robin across firms (or each firm gets a
+  cap on files in progress), so one firm's 10,000-file upload doesn't make another firm's 5 files
+  wait an hour.
+- *Parse and OCR on every core*: `ProcessPoolExecutor`, one process per core. OCR is decided page
+  by page: a page that already has text skips it.
+- *Embeddings in batches* of 64 to 256 chunks, by one process that loads the model once (on a Mac,
+  PyTorch's `mps` GPU device). With an embedding API instead: batched requests, several in
+  flight, under the rate limit.
+- *Bulk writes*: `COPY` or batched inserts of thousands of rows, not one `INSERT` per chunk. For
+  the first big load, build the vector index after the data is in; later uploads go into the
+  existing index.
+- *One partition per firm.* Split the chunks table by firm (Postgres list partitioning), with a
+  vector index per partition, so a search only looks at one firm's ~400,000 chunks.
+- *Permissions.* Every row and every query carries the firm, space and folder. Every search takes
+  the list of documents the asker may see and filters inside the query. The filter is what keeps
+  firms apart; partitions alone don't.
+- *Progress.* Per batch: "8,412 of 10,000 ready, 23 failed", each failure with its reason and a
+  retry.
+
+**How long it should take (an estimate; replace it with your measurements).** 10,000 documents,
+400,000 chunks, 10% of the documents scans of about 10 pages:
+
+| Stage | Work | Time on 10 cores |
+|---|---|---|
+| Parse text files | 9,000 files | A few minutes |
+| OCR | 10,000 pages at roughly 2 s each | About 35 min |
+| Embed | 400,000 chunks at 100 to 500 per second | 15 to 70 min |
+| Write to Postgres | 400,000 rows with `COPY` | A few minutes |
+
+About an hour on one laptop, almost all of it OCR and embedding. All 10 firms uploading at the
+same moment would take about 10 hours on one machine; add machines running more `ocr` and `embed`
+workers.
 
 **Learn.**
+- *Pipelining*: why overlapping stages finish in the time of the slowest one.
+- *Backpressure*: when embedding is slower than parsing, chunks pile up, so cap how many may wait.
+- *Batching*: why one call for 128 chunks is far faster than 128 calls.
 - *Idempotent*: running it twice leaves the same result as once.
 - What must be rebuilt when the chunker or the embedding model changes.
+- Approximate vector indexes filter *after* searching: with one shared index and a firm filter, a
+  search can return fewer results than asked for. One partition per firm avoids that.
 - Access control belongs in the search filter. "Don't reveal the private folder" written in a
   prompt is not security.
+- Why one codebase with several kinds of worker scales each part on its own, and what a service
+  boundary would add: an API per service, versions to keep in step, retries on every call,
+  separate deploys, and tracing across services.
+
+**Experiment.** Time each stage on 1,000 of your files (files, pages and chunks per second) and
+find the slowest. Add processes to that lane and time it again. Then upload 1,000 files for one
+firm and 5 for another at the same moment: the 5 should be ready within seconds.
+
+**Done when.** A folder of 10,000 files indexes without you watching it, a crash halfway through
+loses nothing, the time per stage is measured and written down, and one firm's big upload doesn't
+slow another firm's small one.
 
 ## 22. Serving
 
