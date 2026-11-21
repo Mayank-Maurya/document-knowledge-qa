@@ -1,8 +1,6 @@
 # Document question-answering from scratch
 
-A private learning plan. This file is local only: `~/Code/onesig` is not a repository.
-
-Atlas paths below are under `OneSigAtlasBackend-extracts/onesig_atlas/`.
+A private learning plan.
 
 ---
 
@@ -12,9 +10,15 @@ Given a folder of files and a question, return an answer in which every statemen
 exact passage that backs it. And when an answer is wrong, be able to name the step that made it
 wrong.
 
-This is what Lab0 does for Atlas. The common name for the technique is **RAG**,
+This is what hosted document-Q&A services do. The common name for the technique is **RAG**,
 "retrieval-augmented generation": find (retrieve) the right passages, then have a language model
 write (generate) the answer from those passages only.
+
+There is a second job built from the same parts: given a list of chosen documents (1,000 to
+10,000) and a few questions, answer every question for every document, giving a table with a
+cited answer in each cell. Search across files doesn't help there, because every document has to
+be read. What matters is cost, speed, and whether you can trust 10,000 answers you will never read
+one by one. Stage G builds it.
 
 ## The one idea under everything
 
@@ -31,8 +35,9 @@ Each component below either makes one of those less likely or tells you which on
 
 ## How the pieces connect
 
-There are two separate jobs. Job 1 runs once for each file. Job 2 runs once for each question,
-and it reads what job 1 saved. The number in brackets is the component that does the step.
+There are three separate jobs. Job 1 runs once for each file. Job 2 runs once for each question.
+Job 3 runs once for each grid of documents × questions. Jobs 2 and 3 read what job 1 saved. The
+number in brackets is the component that does the step.
 
 **Job 1: prepare a file (once per file)**
 
@@ -62,17 +67,33 @@ Agent loop. You build it late; until then the path is a straight line from 1 to 
 **The tables tool (15)** is a second thing the model can ask for at step 5: a count or a sum
 from a spreadsheet, worked out by a database.
 
-**Three tools that stand outside and watch**
+**Job 3: fill a grid (once per set of documents × questions)**
+
+1. You pick the documents and the questions. For a request typed in plain words ("check these
+   leases for break clauses"), the **Router (20)** first decides whether it is job 2 or job 3.
+2. **Triage (18)** labels each document's type and picks the questions that apply to it.
+3. The **Job runner (17)** queues one task per document and keeps the run going through failures.
+4. **Per-document answers (16)** answers all of a document's questions in one call: the whole text
+   for a short document, passages found inside it (3, 5, 7) for a long one.
+5. **Routing (18)** sends yes/no and fixed-choice questions to a small model that returns a
+   confidence, and text, dates and amounts to a bigger one.
+6. **Citations (9)** and the **Checker (10)** run on every cell. A low confidence or a failed check
+   becomes *Needs review*.
+7. The cells are saved. The **Tables tool (15)** answers questions about the finished grid.
+
+**Four tools that stand outside and watch**
 
 - **Search scoring (4)** grades steps 2 to 4: did the right passage come back?
 - **Answer scoring (12)** grades step 8: is the final answer right?
-- **Trace (11)** records what every step received and produced for one question.
+- **Grid scoring (19)** grades job 3, column by column.
+- **Trace (11)** records what every step received and produced for one question or one cell.
 
 **Two wrappers you add at the end**
 
-- **Indexing and permissions (16)** runs job 1 whenever a file is added, changed or removed, and
+- **Indexing and permissions (21)** runs job 1 whenever a file is added, changed or removed, and
   tells the searches which files the asker may see.
-- **Serving (17)** runs job 2 behind a web address and streams the answer as it is written.
+- **Serving (22)** runs jobs 2 and 3 behind a web address: it streams an answer as it is written,
+  and reports a grid's progress.
 
 ## Ground rules
 
@@ -80,12 +101,12 @@ from a spreadsheet, worked out by a database.
    call, which hides exactly what you want to see.
 2. **One folder per component**, each runnable on its own from the command line on a small sample.
 3. **Dumbest version first, then measure, then improve.** Every improvement is a number that moved.
-4. **Components talk only through five data shapes** (next section). That is what lets you build
+4. **Components talk only through six data shapes** (next section). That is what lets you build
    them apart and join them at the end.
-5. **Public or made-up documents and your own API key.** No client files and no OneSig keys.
+5. **Public or made-up documents and your own API key.** No private or work files, and no work keys.
 6. **Keep a lab notebook.** For each experiment: what you expected, what happened, why.
 
-## The five data shapes
+## The six data shapes
 
 | Shape | Fields | Made by |
 |---|---|---|
@@ -93,7 +114,8 @@ from a spreadsheet, worked out by a database.
 | Chunk | id, doc_id, start, end, page, heading, text | Chunker |
 | Hit | chunk_id, score, rank, found_by | Search, fusion, reranker |
 | Answer | text, citations (marker → chunk id), verdicts | Writer, citations, checker |
-| Trace | all of the above for one question, in order, with timings and token counts | Every step |
+| Cell | doc_id, question_id, value, answer_type, status, confidence, citations, model, prompt_version, source_hash | Per-document answers |
+| Trace | all of the above for one question or one cell, in order, with timings and token counts | Every step |
 
 `start` and `end` are character positions in the document's text. They are what lets a citation
 highlight the exact lines later.
@@ -107,6 +129,30 @@ that an answer is wrong.
 - One PDF with tables and one with two columns.
 - One scanned page (a photo of a printed page is enough).
 - One spreadsheet with a few thousand rows and several sheets.
+
+## Language and scale
+
+The target is **10,000 documents**: roughly 300,000 to 500,000 chunks, at 30 to 50 chunks per
+document (an estimate; count yours). **Python** is fast enough for that, and this is why:
+
+- Search is not the slow part. Brute-force vector search over 500,000 chunks in NumPy, with no
+  index, measured on an Apple M5: 15 ms per question with 384-number vectors (0.77 GB) and 29 ms
+  with 1,024-number vectors (2.05 GB).
+- The language model takes seconds per answer, so search is under 1% of the wait.
+- Python's lock (the GIL) lets one thread run Python code at a time. It doesn't block the three
+  kinds of work here:
+  1. Waiting on model APIs: a waiting thread doesn't hold the lock, and `asyncio` keeps hundreds
+     of calls in flight.
+  2. Maths (NumPy, PyTorch, ONNX): it runs in C code that releases the lock and uses every core.
+  3. Parsing thousands of files: `ProcessPoolExecutor` runs one process per core, each with its
+     own lock.
+- Ingest time is set by the parsing, OCR and embedding libraries (C and C++) and by API rate
+  limits, not by Python.
+- Where Rust could come in later: one hot piece called from Python through PyO3. The obvious one
+  is the hand-written keyword search from step 3, if it gets slow at 500,000 chunks.
+
+Not measured yet: how long parsing, OCR and embedding take for 10,000 real files. Time them in
+steps 1 and 5.
 
 ---
 
@@ -162,8 +208,6 @@ search.
 **Done when.** For any file you can show the exact text the system "sees". That is the first
 thing to open for any wrong answer.
 
-**In Atlas.** `workflows/ask/services/extraction.py`, `core/ocr.py`. This part Atlas already has.
-
 ## 2. Chunker
 
 **What it is.** Cuts a document's text into passages small enough to search and to cite.
@@ -189,8 +233,6 @@ whole. Keep all three versions; component 4 will score them.
 A table row cited without its header, so the model guesses what a column means.
 
 **Done when.** Every chunk maps back to exact characters in its document.
-
-**In Atlas.** Nothing. Lab0 does this inside.
 
 ---
 
@@ -242,9 +284,6 @@ numbers.
 
 **Done when.** One command prints the table and you trust it.
 
-**In Atlas.** `evals/` and `tests/evals/ask/` score whole answers. Scoring search alone is new,
-because today search happens inside Lab0.
-
 ## 5. Embeddings and vector search
 
 **What it is.** Turns each chunk into a list of numbers (a *vector*) so that texts with similar
@@ -254,7 +293,8 @@ meaning get nearby vectors, then finds the chunks nearest the question's vector.
 - Embed every chunk with a small model that runs on your laptop, and keep the vectors in one
   NumPy array.
 - Search by brute force: compare the question's vector with every row, take the top k. Exact,
-  and fast enough up to about 100,000 chunks.
+  and fast enough at this project's scale: 500,000 chunks took 15 to 29 ms on an M5 (see
+  Language and scale).
 - Then the same in Postgres with the pgvector extension and an HNSW index.
 
 **Learn.**
@@ -270,9 +310,6 @@ Each should win on different questions. That table is the argument for component
 
 **Wrong answers that start here.** A passage "about the same topic" that doesn't hold the fact,
 so the model answers from a nearly-right passage (last year's threshold instead of this year's).
-
-**In Atlas.** Embeddings are already called through `model_gateway` (`embed`), used by
-`workflows/mapping/services/alignment.py`. Not used for Ask.
 
 ## 6. Hybrid search
 
@@ -331,8 +368,6 @@ model write the answer from those passages only.
 correct passages for 10 questions yourself. Any wrong answer now is purely a writing problem.
 Then hand it deliberately wrong passages and see whether it refuses or invents.
 
-**In Atlas.** `agents/ask/answer.py` (the instructions sent to Lab0), `agents/write/writer.py`.
-
 ## 9. Citations
 
 **What it is.** Makes each sentence of the answer point to the passage it came from.
@@ -350,9 +385,6 @@ document, page and characters, and asks once more when markers are invalid.
 **Wrong answers that start here.** A correct fact with the wrong source. A real passage cited for
 a claim it doesn't make.
 
-**In Atlas.** `workflows/ask/services/citations.py`, `matching.py`, `evidence.py`; the `[P1]`
-markers in `agents/write/writer.py`.
-
 ## 10. Checker
 
 **What it is.** For each cited sentence, decides whether its passage really backs it.
@@ -368,9 +400,6 @@ markers in `agents/write/writer.py`.
 - *LLM-as-judge*, and why a judge needs its own test set.
 - False alarms against misses, and which is worse for a tax adviser.
 - What to do with a failed check: hold the answer back, flag the sentence, or ask again.
-
-**In Atlas.** `agents/ask/support.py`, `workflows/ask/services/support.py`,
-`manage.py ask_support_benchmark`.
 
 > **Milestone.** After component 10 you have a working system: a question in, a cited and checked
 > answer out.
@@ -414,10 +443,6 @@ through it to the step that failed.
 
 **Done when.** For any wrong answer you can name the stage in under two minutes.
 
-**In Atlas.** `model_gateway.ProviderCall` logs every model call, but there is no record of what
-was searched and found, because that happens inside Lab0. This is the main thing owning the
-search gives you.
-
 ## 12. Answer scoring
 
 **What it is.** Scores whole answers, the way component 4 scores search.
@@ -435,8 +460,6 @@ search gives you.
 - *Regression*: a change that fixes one question and breaks three.
 - Averages hide things. Always read the failures.
 
-**In Atlas.** `evals/`, `manage.py eval_golden`, the Jev judge.
-
 ---
 
 # Stage F — Harder questions
@@ -453,8 +476,6 @@ several parts into sub-questions.
 - *Query expansion* (adding likely wordings) and *decomposition* (splitting).
 - The risk: a rewrite that changes the question's meaning. It looks like a search failure and
   isn't one.
-
-**In Atlas.** `agents/ask/rewrite.py`, `workflows/ask/services/context.py`.
 
 ## 14. Agent loop
 
@@ -477,9 +498,6 @@ steps, or at a token budget. Three tools: `list_documents`, `search(query)`,
 **Experiment.** Questions that need two passages from different files: one search against the
 loop.
 
-**In Atlas.** Lab0 runs these same three tools; their names show in its stream events. The
-gateway's `Tool` type is in `model_gateway/types.py`.
-
 ## 15. Tables tool
 
 **What it is.** For questions that need counting, summing or filtering rows, lets the model ask a
@@ -494,16 +512,178 @@ the citation.
 - *Text-to-SQL*, and making it safe: read-only, a row limit.
 - *Routing*: a lookup goes to search, a count or a sum goes to SQL.
 
-**In Atlas.** `agents/mapping/text_to_sql.py` already writes DuckDB expressions. In the 5 Nov
-big-spreadsheet test, counts through Lab0 were unreliable.
-
-> **Milestone.** After component 15 your system does everything Atlas uses Lab0 for.
+> **Milestone.** After component 15 your system does everything a hosted document-Q&A service does.
 
 ---
 
-# Stage G — Make it real
+# Stage G — Ask every document
 
-## 16. Indexing pipeline and permissions
+The second job. You give it a list of documents, 1,000 to 10,000, and a few questions. It answers
+every question for every document and returns a table with a citation in each cell.
+
+This stage needs only steps 1, 2 and 8 to 12, so you can do it straight after step 12. It sits here
+because the tables tool (15) answers questions about the finished grid.
+
+**What a grid costs.** Cost is tokens, so the rule is: read each document once, with the cheapest
+model that scores well. An example: 10,000 documents × 20 questions, one call per document, through
+a batch API at half price. The prices are one provider's list prices on 3 Nov 2026 (Anthropic's
+Haiku 5.5 and Sonnet 5.5); check current prices for the provider you use.
+
+| Document length | Small model | Mid-size model |
+|---|---|---|
+| About 10 pages (5,000 tokens) | ~$8 | ~$160 |
+| About 50 pages (25,000 tokens) | ~$18 | ~$360 |
+
+One call per question instead of one per document costs about 20 times more. A live run, with
+someone watching the cells fill, costs about twice the batch price. Thinking tokens come on top.
+These are estimates: count your real documents' tokens before trusting them.
+
+**How others do it.** None of them publish how a cell is answered.
+- Harvey processes each document once at upload (chunks and embeddings, kept and reused) and
+  reportedly caps a review at 10,000 documents.
+- Legora reportedly caps a review at about 10,000 cells and meters use with credits.
+- Kira uses no language model per cell: over 1,000 small trained models, one per clause type,
+  which lawyers extend by highlighting examples.
+- legalwork (open source, `github.com/eigenweltlabs/legalwork`) sends yes/no and fixed-choice
+  columns to a classifier that returns a probability, with an 80% threshold, and only text
+  columns to a language model. Its chat agent picks what to do by reading one-line skill
+  descriptions; there is no separate decision model.
+
+## 16. Per-document answers
+
+**What it is.** Answers all the questions for one document, and returns one typed, cited answer per
+question.
+
+**Build.** `answer_document(document, questions) -> [Cell]`.
+- A short document goes into the prompt whole, with all its questions, in one call.
+- A long document is searched inside itself for each question, with components 3, 5 and 7
+  filtered to that document's id. "Long" means longer than questions × passage budget: about
+  80,000 tokens for 20 questions with 4,000 tokens of passages each. Below that, the whole
+  document in one call is cheaper.
+- The model returns structured output: for each question a value, its type (yes/no, choice, date,
+  amount, text) and a citation. Every question allows *Not found*, *Not applicable* and *Unclear*.
+
+**Learn.**
+- Why one call per document: the document is read once instead of once per question, about 20
+  times fewer tokens.
+- *Structured output*: the model fills a fixed JSON shape, so 10,000 answers can be sorted and
+  filtered.
+- Silence must not become "No". Missing information is never a zero or a substantive answer.
+- Ask unambiguous questions: name the party ("the landlord"), not "we".
+- How one long call goes wrong: two questions' answers swapped, later questions answered worse
+  than earlier ones.
+
+**Experiment.** 10 documents × 10 questions, three ways: one call per question with the whole
+document; one call per document; one call per question with passages found inside the document.
+Compare correctness, tokens and seconds.
+
+**Wrong answers that start here.** A value invented for a document that doesn't contain one. The
+right clause attributed to the wrong party. A date read from a draft's cover page instead of the
+signed clause.
+
+## 17. Job runner
+
+**What it is.** Runs a grid of thousands of cells to the end, through crashes, rate limits and
+failed calls, without paying twice for the same cell.
+
+**Build.**
+- A Postgres table with one row per cell: status (queued, running, done, failed, needs review),
+  attempts, the saved answer, tokens and cost.
+- `asyncio` with a limit on calls in flight, set from your provider's rate limits. Retries with
+  backoff on rate-limit and server errors, and a deadline per call.
+- Resume: on start, anything left *running* goes back to *queued*.
+- A cost cap that stops the run, and a progress count.
+- Each cell stores its prompt version and a hash of the source text, so a re-run only does new
+  documents and changed questions.
+- Two cheaper paths: a batch API (about half price, results arrive later) when nobody is waiting,
+  and prompt caching (the document as a cached prefix) when a question is added to a finished
+  grid.
+
+**Learn.**
+- *Idempotent*: running it twice leaves the same result, and the same bill, as running it once.
+- Rate limits count both requests and tokens per minute.
+- A retry after a timeout may be a second paid call. A crash must never redo finished work.
+- Waiting on the network doesn't hold Python's lock, so one process with `asyncio` keeps hundreds
+  of calls in flight.
+
+**Experiment.** Start 1,000 cells, kill the process halfway, restart. Check that no cell ran twice
+and none was lost.
+
+**Done when.** You can stop a 10,000-document grid at any point and resume it, and the bill matches
+one clean run.
+
+## 18. Triage and model routing
+
+**What it is.** Two cheap decisions that keep the expensive model for the questions that need it.
+
+**Build.**
+- *Triage*: a small model reads each document's first pages and labels its type (for example NDA,
+  lease, employment contract, other). The type picks the question set, so lease questions never
+  run on an NDA.
+- *Routing by answer type*: yes/no and fixed-choice questions go to a small model that returns the
+  answer with a confidence. Below a threshold (start at 80%) the cell becomes *Needs review*. Text,
+  dates and amounts go to a bigger model, with citations (9) and the checker (10).
+- The confidence comes from token probabilities ("logprobs"), if your model returns them. Many
+  reasoning models don't, so check before you choose one.
+
+**Learn.**
+- Classification against extraction, and why classification can use a far smaller model.
+- *Abstention*: "not sure" is a valid answer, and much cheaper than a wrong one.
+- *Calibration*: does 80% confidence mean right 80% of the time? Until you measure it, the
+  threshold is only a cut-off.
+- *Cascade*: cheap model first, escalate when it's unsure.
+
+**Experiment.** The same grid with the big model everywhere, then routed. Accuracy per column and
+cost for each.
+
+**Wrong answers that start here.** A document triaged as the wrong type, so its questions never
+ran. A confident wrong "Yes" above the threshold.
+
+## 19. Grid scoring
+
+**What it is.** Scores a grid, the way component 4 scores search and component 12 scores answers.
+
+**Build.**
+- Fill in 30 documents × 10 questions by hand, including documents that don't contain some of the
+  answers.
+- Score each column on its own: correct value, correct *Not found*, exact citation.
+- Score the triage labels on 50 hand-labelled documents.
+- Print cost and seconds per 100 cells next to the scores.
+
+**Learn.**
+- Averages hide a broken column. Always read the scores per column.
+- An invented value and a wrong *Not found* are different failures with different fixes.
+- At 10,000 documents nobody reads every cell, so the checker (10) runs on all of them and a person
+  looks only at the flagged ones.
+
+**Done when.** One command prints the per-column table, and changing a prompt or a model shows which
+columns moved.
+
+## 20. Router
+
+**What it is.** For a request typed in plain words, decides which job to run: ask the library (job
+2) or fill a grid (job 3).
+
+**Build.** One small-model call with structured output: `{job: ask_library | review_each | unclear,
+files, questions}`. On *unclear*, ask the person one question. When the files and questions are
+given explicitly, skip the router. Log every decision in the trace (11).
+
+**Learn.**
+- Routing is classification, so score it like classification: 50 hand-labelled requests.
+- A wrong route fails silently: a confident answer to the wrong job.
+- Why not an agent choosing among many skills: with two jobs, one call is enough.
+
+**Experiment.** Score two or three models on the 50 requests, from any provider (a GPT model is
+fine), and keep the cheapest one that gets them right.
+
+> **Milestone.** After component 20 you can hand the system thousands of documents and a list of
+> questions, and get back a cited, typed table whose cost you knew before it ran.
+
+---
+
+# Stage H — Make it real
+
+## 21. Indexing pipeline and permissions
 
 **What it is.** Keeps the index in step with the files, and keeps people out of what they may not
 see.
@@ -518,19 +698,17 @@ see.
 **Learn.**
 - *Idempotent*: running it twice leaves the same result as once.
 - What must be rebuilt when the chunker or the embedding model changes.
-- Access control belongs in the search filter. "Don't reveal the Internal folder" written in a
+- Access control belongs in the search filter. "Don't reveal the private folder" written in a
   prompt is not security.
 
-**In Atlas.** `workflows/ask/services/indexing.py`, `spaces.services.hidden_folder_ids`, and the
-open Internal-folder leak in Ask.
-
-## 17. Serving
+## 22. Serving
 
 **What it is.** The part a person waits on: the answer arriving on screen.
 
 **Build.** A small web endpoint that streams the answer as it is written (server-sent events),
 with progress steps. A time and token-cost breakdown per answer in the trace. Timeouts, one
-retry, a cap on steps.
+retry, a cap on steps. For grids: an endpoint that reports progress (cells done, failed, needing
+review, cost so far) and returns the finished table.
 
 **Learn.**
 - Time to first word against total time.
@@ -539,26 +717,54 @@ retry, a cap on steps.
 - *Prompt caching*.
 - What to do when the provider fails halfway through an answer.
 
-**In Atlas.** `workflows/ask/services/asking.py`, `model_gateway/`.
-
 ---
 
-# Stage H — Combine and present
+# Stage I — Compare and present
 
-## 18. Join it to Atlas and compare with Lab0
+## 23. Head-to-head eval against another company's app
 
-**Join.** One class with the six methods Atlas already uses for Lab0 (`KnowledgeProvider` in
-`model_gateway/types.py`): `upload`, `list_files`, `get_file`, `delete_file`, `delete_namespace`,
-`stream`. Put it behind a per-firm switch. Ask and Write don't change. At this point Atlas's own
-parser replaces yours.
+**What it is.** The final exam. The same questions and the same documents go through your app and
+another company's document-Q&A or tabular-review app, and both are scored the same way.
 
-**Compare.** The same golden questions through both: correctness, citation exactness, seconds per
-answer, cost per answer.
+**Build.**
+- *A frozen eval set.* The golden questions (4, 12) and the hand-filled grid (19), with their
+  answers. Keep about a fifth of the questions aside and never tune your app on them; run them
+  only for this comparison, so your score isn't inflated by practice.
+- *Same inputs for both.* Upload the same documents to both apps (public or made-up ones, ground
+  rule 5). Ask each question in the same words, each in a fresh conversation. Note each app's
+  version, the date and the settings, and give both apps their best settings.
+- *A results sheet.* One row per question per app: the answer, its citations, seconds and cost.
+  The other app usually has no API, so you copy its answers in by hand and time them with a
+  stopwatch; for grids, use its export if it has one. Its cost is its price divided by your use
+  (a seat, or credits).
+- *Blind grading.* Hide which app gave which answer (label them A and B and shuffle the order),
+  then grade with the same rubric as 12 and 19: correct, grounded, citation exact, refused when it
+  should have. Grade them yourself first; let a judge model help only after it agrees with you on
+  30 answers.
+- *The score table.* Per question type and per grid column: correctness, citation exactness,
+  *Not found* accuracy, seconds per answer, cost per answer and per table.
+
+**Learn.**
+- *Paired comparison*: both apps answer the same questions, so compare them question by question.
+  Only the questions where exactly one app is right tell you anything. Of 10 such questions, a 6–4
+  split is a coin flip; 9–1 is not.
+- Why a small eval set can't separate two close systems, and why you report the split, not just
+  two percentages.
+- *Overfitting to the test*: if you fixed your app on these exact questions, its score on them
+  means little. That is what the held-back fifth is for.
+- Fairness: same documents, same wording, each app at its best. Check that the other app's terms
+  allow benchmarking before you publish any numbers.
+
+**Done when.** One table scores both apps on the same frozen set, graded blind, with the
+question-by-question split, and every question your app lost is walked through its trace (11) to
+the step that failed.
 
 **Present.**
-- The comparison table.
-- Three wrong answers walked through the trace to their cause. Lab0 can't show this.
-- The limits, stated plainly.
+- The score table and the question-by-question split.
+- Three of your app's wrong answers walked through the trace to their cause. The other app can't
+  show this.
+- The limits, stated plainly: the size of the set, the other app's version and settings, anything
+  you couldn't measure.
 
 ---
 
@@ -569,11 +775,14 @@ answer, cost per answer.
 | 4 | Search you can score |
 | 10 | Cited, checked answers |
 | 12 | The ability to name the cause of any wrong answer |
-| 15 | Everything Atlas uses Lab0 for |
-| 18 | A measured comparison inside Atlas |
+| 15 | Everything a hosted document-Q&A service does |
+| 20 | A cited, typed table over thousands of documents, with its cost known up front |
+| 23 | A blind, scored comparison with another company's app |
 
 ## What you will be able to say you built
 
 From scratch, without a framework: BM25 keyword search, vector search, hybrid retrieval with
 reranking, an agentic retrieval loop, verified citations, a per-answer trace with automatic
-failure diagnosis, and an evaluation harness covering both search and answers.
+failure diagnosis, an evaluation harness covering both search and answers, and a resumable
+document-review grid that sends each question to the cheapest model that can answer it, and a blind
+head-to-head evaluation against another company's app.
