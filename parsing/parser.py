@@ -6,7 +6,7 @@ from parsing.common import file_id
 from docling.datamodel.base_models import InputFormat
 from docling.datamodel.pipeline_options import PdfPipelineOptions, TesseractCliOcrOptions
 from docling.document_converter import DocumentConverter, PdfFormatOption, ImageFormatOption
-from docling_core.types.doc import ContentLayer, DoclingDocument
+from docling_core.types.doc import ContentLayer, DoclingDocument, GroupLabel
 
 LAYERS = { ContentLayer.BODY, ContentLayer.FURNITURE, ContentLayer.NOTES }
 
@@ -35,6 +35,13 @@ class Parser:
             traverse_pictures=True,
         )
 
+    def _sheet_names(self, docling_document: DoclingDocument) -> dict[int, str]:
+        """For a spreadsheet, the sheet name of each page. Empty for every other kind of file."""
+        sheets = [group.name for group in docling_document.groups if group.label == GroupLabel.SHEET]
+        if len(sheets) != len(docling_document.pages):
+            return {}
+        return dict(zip(sorted(docling_document.pages), sheets))
+
     def parse(self, path: Path) -> Document:
         result = self.converter.convert(path)
         if result.status != ConversionStatus.SUCCESS:
@@ -42,11 +49,14 @@ class Parser:
         docling_document = result.document
 
         if docling_document.pages:
+            sheet_names = self._sheet_names(docling_document)
             parts = []
             page_starts = []
             position = 0
             for page_number in sorted(docling_document.pages):
                 page_text = self._markdown(docling_document, page_number) + "\n\n"
+                if page_number in sheet_names:
+                    page_text = f"## Sheet: {sheet_names[page_number]}\n\n" + page_text
                 page_starts.append(position)
                 parts.append(page_text)
                 position += len(page_text)

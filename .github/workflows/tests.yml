@@ -1,0 +1,37 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  parser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Tesseract (OCR engine, with English)
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      # The CPU-only build of PyTorch: the default Linux one adds GPU libraries CI can't use.
+      - name: Install PyTorch (CPU only)
+        run: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      # Docling downloads its layout and table models on the first PDF; keep them between runs.
+      - name: Cache Docling models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: docling-models-${{ hashFiles('requirements.txt') }}
+
+      - name: Run tests
+        run: pytest -v
