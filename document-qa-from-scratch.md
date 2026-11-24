@@ -20,6 +20,22 @@ cited answer in each cell. Search across files doesn't help there, because every
 be read. What matters is cost, speed, and whether you can trust 10,000 answers you will never read
 one by one. Stage G builds it.
 
+## Two plans, one benchmark
+
+This file holds two different ways to answer a question over your files. Both end in the same
+benchmark, which decides between them.
+
+- **Plan A, index first** (Stages A to I). Cut every file into small passages, index them for
+  keyword and meaning search, search on each question, and answer from the best few passages with
+  your own citations.
+- **Plan B, agent first** (after Stage I). Build no passages and no search index. Give a model a
+  short card for every file; it picks files, searches inside them for exact words, reads whole
+  pages, and answers with the model provider's own citations.
+
+Both plans share the parser (1), the golden questions and their scoring (4, 12), the trace (11) and
+the checker (10). So the only difference the benchmark measures is how each plan finds and
+answers. Plan B can start any time after step 12.
+
 ## The one idea under everything
 
 A language model knows nothing about your files. It sees only the text you put in its prompt, plus
@@ -33,7 +49,7 @@ Every wrong answer is one of two kinds:
 
 Each component below either makes one of those less likely or tells you which one happened.
 
-## How the pieces connect
+## How the pieces connect (Plan A)
 
 There are three separate jobs. Job 1 runs once for each file. Job 2 runs once for each question.
 Job 3 runs once for each grid of documents × questions. Jobs 2 and 3 read what job 1 saved. The
@@ -101,20 +117,21 @@ from a spreadsheet, worked out by a database.
    call, which hides exactly what you want to see.
 2. **One folder per component**, each runnable on its own from the command line on a small sample.
 3. **Dumbest version first, then measure, then improve.** Every improvement is a number that moved.
-4. **Components talk only through six data shapes** (next section). That is what lets you build
+4. **Components talk only through seven data shapes** (next section). That is what lets you build
    them apart and join them at the end.
 5. **Public or made-up documents and your own API key.** No private or work files, and no work keys.
 6. **Keep a lab notebook.** For each experiment: what you expected, what happened, why.
 
-## The six data shapes
+## The seven data shapes
 
 | Shape | Fields | Made by |
 |---|---|---|
 | Document | id, name, text, page_starts | Parser |
 | Chunk | id, doc_id, start, end, page, heading, text | Chunker |
 | Hit | chunk_id, score, rank, found_by | Search, fusion, reranker |
-| Answer | text, citations (marker → chunk id), verdicts | Writer, citations, checker |
+| Answer | text, citations (marker → doc_id, start, end), verdicts | Writer, citations, checker (Plan B: native citations) |
 | Cell | doc_id, question_id, value, answer_type, status, confidence, citations, model, prompt_version, source_hash | Per-document answers |
+| Card | doc_id, text, source_hash | File cards (Plan B) |
 | Trace | all of the above for one question or one cell, in order, with timings and token counts | Every step |
 
 `start` and `end` are character positions in the document's text. They are what lets a citation
@@ -863,6 +880,182 @@ the step that failed.
 
 ---
 
+# Plan B — Agent first, no index
+
+Plan A builds an index before any question arrives: passages, a keyword index and vectors. Plan B
+builds none of that. Each file gets a short card. On each question a model reads the cards, picks
+files, searches inside them for exact words, reads whole pages, and answers with the model
+provider's own citations. It is simpler to build and reads documents the way a person does,
+including layout and images. It is also slower and costs more per question. The final benchmark
+decides which plan wins, and for which questions.
+
+**What Plan B shares with Plan A**, so the benchmark compares only how each plan finds and answers:
+the parser (1), the golden questions and their scoring (4, 12), the trace (11) and the checker
+(10). Start it any time after step 12.
+
+**How the pieces connect**
+
+*Once per file:* the **Parser (1)** gives the text, and the **File card (B1)** describes the file in
+a few lines. Both are saved.
+
+*Once per question:*
+
+1. The **File picker (B2)** reads every card and chooses the files worth opening.
+2. The **Agent (B3)** searches inside those files for exact words and reads whole pages. It may
+   pick more files and search again until it has enough.
+3. The **Answer with native citations (B4)** is written from the pages it read.
+4. The **Checker (10)** confirms each cited passage backs its sentence.
+5. The answer is shown. **Cost and speed controls (B5)** keep each step within budget, and the
+   **Trace (11)** records tokens, cost and seconds for every step.
+
+## B1. File cards
+
+**What it is.** A few lines describing one file, short enough that a model can read 10,000 of them:
+what kind of document it is, who it is between, its dates, what it covers and its main headings.
+
+**Build.** `card(document) -> str`, written once per file by a small model from the first pages and
+the headings, about 40 to 80 tokens. Saved with the file's id and content hash, and rewritten only
+when the file changes.
+
+**Learn.**
+- A card is an index that throws most of the file away. Whatever isn't on the card can't be found
+  through it.
+- What earns a place on a card: document type, parties, dates, defined terms, headings.
+- The one-off cost of writing cards for 10,000 files, against Plan A's cost of chunking and
+  embedding them.
+
+**Experiment.** For each golden question, read the card of the file that holds the answer. Would a
+person pick that file from the card alone? Count the misses: they are this plan's finding problem.
+
+**Wrong answers that start here.** The detail the question asks about ("a 60-day notice period")
+is on no card, so the right file is never opened.
+
+## B2. File picker
+
+**What it is.** One model call that reads every card and names the files worth opening.
+
+**Build.** `pick(question, cards) -> [(doc_id, reason)]`, at most 10 files. The cards go first, in
+a fixed order, so the provider can cache them; the question goes last.
+
+**Learn.**
+- *Prompt caching*: the cards are the same for every question, so after the first call they are
+  read at a fraction of the normal input price (about 5% on Anthropic's current models).
+- How big the card list gets: 10,000 cards at about 40 tokens each is about 400,000 tokens on
+  every question.
+- Long lists and "lost in the middle": items in the middle of a very long prompt get missed more
+  often.
+- When the list is too long: pick a folder first, or narrow the files with the agent's exact-word
+  search (B3) before reading cards.
+
+**Experiment.** File-level recall@10 on the golden questions: was the right file among the picks?
+Repeat with 100, 1,000 and 10,000 cards and watch how recall falls.
+
+**Done when.** One command prints the picker's recall, cost and seconds per question.
+
+## B3. Agent with tools
+
+**What it is.** The model works the way a person would: open the likely files, look for words, read
+the pages around them, and stop when it has enough.
+
+**Build.** The loop by hand, as in step 14, with three tools:
+- `list_files(folder)`: the cards in a folder.
+- `grep(pattern, doc_ids)`: every line that matches, with its file, page and a few lines around
+  it. Plain matching over the parsed text, like the `grep` command, so there is no index to build
+  or keep up to date.
+- `read(doc_id, pages)`: those pages, either as parsed text or as the PDF pages themselves, so the
+  model also sees layout, tables and images.
+
+Limits on every question: at most 10 steps, a token cap and a time limit.
+
+**Learn.**
+- Scanning against indexing: grep reads all the text on every search. Measure how long that takes
+  over 10,000 files.
+- Exact words against meaning: grep finds "termination" but not "ending the contract", so the model
+  has to try other wordings itself.
+- Every tool result fills the model's context, and a full context costs more and misses more.
+- Stopping rules, and how each extra step adds seconds and cost.
+
+**Experiment.** Questions that need two files, and questions worded differently from the text. How
+many steps does the agent take, and what does each question cost?
+
+**Wrong answers that start here.** It searches for the wrong words and gives up. It reads only the
+first page. It stops before reading the page that holds the answer.
+
+## B4. Answer with native citations
+
+**What it is.** The final answer, written from the pages the agent read, with the model provider's
+own citation feature marking which text each sentence came from.
+
+**Build.** Send the pages the agent read as documents with citations switched on. Turn each returned
+citation (the quoted text, plus a page for PDFs or a character range for text) into the citations
+of your `Answer`, so the checker (10) and the trace (11) work unchanged.
+
+**Learn.**
+- What a native citation contains, and that it shows where the model looked, not that the passage
+  supports the sentence. That is why the checker still runs.
+- Limits: Claude's citations can't be combined with structured output, and each provider does
+  citations its own way, which ties you to that provider.
+
+**Experiment.** On 20 golden questions, compare these citations with the ones from step 9. How
+often is the quoted text exact and on the right page?
+
+## B5. Cost and speed controls
+
+**What it is.** What keeps Plan B affordable at 10,000 files.
+
+**Build.**
+- Cache the card list (B2), and a file's pages when the agent reads them more than once.
+- Read pages, not whole files, wherever grep has already found the place.
+- A small model for picking and searching; the bigger model only for the final answer.
+- A cost cap and a time limit per question.
+
+**Learn.** The rules of prompt caching (the cached part must be identical, and it expires after a
+while); mixing models within one answer; where the seconds go (reading many pages is the slow
+part).
+
+**Done when.** Every answer's trace shows tokens, cost and seconds for each step.
+
+> **Milestone.** After B5, Plan B answers the same golden questions as Plan A, with the cost and
+> time of every answer recorded.
+
+---
+
+# Final benchmark — Plan A against Plan B
+
+**What it is.** One run of the same frozen questions through both plans, scored the same way, to
+decide which plan to keep, or how to combine them.
+
+**Build.**
+- *The frozen set from step 23*, including the held-back fifth that neither plan was tuned on. It
+  must cover every question type: exact term, paraphrase, an answer spread over two files, a table
+  lookup, an Arabic document asked in English, "which files…" questions, and questions the
+  documents can't answer.
+- *Same inputs:* the same files, the same parser output and the same checker for both plans.
+- *One runner.* For every question and every plan, record: the answer and its citations; correct,
+  grounded, citation exact, and refused when it should have; input and output tokens; cost;
+  seconds to the first word; total seconds.
+- *Blind grading,* as in step 23.
+- *An optional third column:* the other company's app, run the step 23 way.
+
+**The report.**
+- Per plan: correctness, citation exactness, *Not found* accuracy, cost per answer (average, and
+  the most expensive 10%) and seconds per answer (median, and the slowest 10%).
+- The same numbers split by question type.
+- The question-by-question split: the questions where exactly one plan was right.
+- The cost of getting ready for 10,000 files per firm: chunking and embedding for Plan A, cards for
+  Plan B.
+
+**Learn.**
+- Weighing correctness against cost and speed: a plan that is 2 points less correct but ten times
+  cheaper may be the better choice.
+- Results by question type often point to a mix, for example Plan A for exact lookups and Plan B
+  for hard questions across several files. The router (20) can choose per question.
+
+**Done when.** One command runs both plans on the frozen set and prints the report, and you can say
+which plan to keep, for which questions, and why.
+
+---
+
 ## Milestones
 
 | After | You have |
@@ -873,11 +1066,14 @@ the step that failed.
 | 15 | Everything a hosted document-Q&A service does |
 | 20 | A cited, typed table over thousands of documents, with its cost known up front |
 | 23 | A blind, scored comparison with another company's app |
+| B5 | Plan B answering the golden questions, with the cost and time of every answer |
+| Final benchmark | Which plan to keep, for which questions, at what cost and speed |
 
 ## What you will be able to say you built
 
 From scratch, without a framework: BM25 keyword search, vector search, hybrid retrieval with
 reranking, an agentic retrieval loop, verified citations, a per-answer trace with automatic
 failure diagnosis, an evaluation harness covering both search and answers, and a resumable
-document-review grid that sends each question to the cheapest model that can answer it, and a blind
-head-to-head evaluation against another company's app.
+document-review grid that sends each question to the cheapest model that can answer it, a blind
+head-to-head evaluation against another company's app, and a second, index-free agent design
+benchmarked against the first on correctness, cost and speed.
