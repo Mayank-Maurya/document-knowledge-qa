@@ -16,8 +16,9 @@ FILES = Path(__file__).parent / "files"
 
 @pytest.fixture(scope="module")
 def parser():
-    # Building the parser is slow, so every test in this file shares one.
-    return Parser(ocr_lang=["eng"])
+    # Building the parser is slow, so every test in this file shares one. Slow CI runners need more than
+    # the default 120 s for the fifty-page PDF.
+    return Parser(ocr_lang=["eng"], document_timeout=600)
 
 
 def parse(parser, name):

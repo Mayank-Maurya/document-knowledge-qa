@@ -12,11 +12,12 @@ LAYERS = { ContentLayer.BODY, ContentLayer.FURNITURE, ContentLayer.NOTES }
 
 class Parser:
     """Turn any file Docling can read into document."""
-    def __init__(self, ocr_lang: list[str]):
+    def __init__(self, ocr_lang: list[str], document_timeout: float = 120):
+        """document_timeout: seconds before Docling gives up on one file, so a huge PDF can't hang the parser."""
         pdf_options = PdfPipelineOptions(
             do_ocr=True,
             do_table_structure=True,
-            document_timeout=120,
+            document_timeout=document_timeout,
             ocr_options=TesseractCliOcrOptions(lang=ocr_lang)
         )
         self.converter = DocumentConverter(
