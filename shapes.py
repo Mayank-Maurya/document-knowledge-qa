@@ -27,3 +27,10 @@ class Chunk:
     def search_text(self) -> str:
         """What gets searched: the heading and table header give the exact text its context."""
         return "\n".join(part for part in (self.heading, self.table_header, self.text) if part)
+
+@dataclass
+class Hit:
+    chunk_id: str
+    score: float
+    rank: int
+    found_by: str
