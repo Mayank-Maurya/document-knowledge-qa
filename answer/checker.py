@@ -38,7 +38,9 @@ def judge(sentence: str, passage: str, model: Model = call_model) -> tuple[bool,
     reply = model(JUDGE_MODEL, [{"role": "system", "content": JUDGE_RULES},
                                 {"role": "user", "content": f"Passage:\n{passage}\n\nSentence:\n{sentence}"}],
                   MAX_JUDGE_TOKENS)
-    verdict = json.loads(reply[reply.index("{"):reply.rindex("}") + 1])     # the JSON, without any ``` around it
+    # Read the first JSON object and ignore what comes after it: ``` fences, a note, or a second object (seen once
+    # in about 150 calls, and taking everything up to the last "}" then failed).
+    verdict, _ = json.JSONDecoder().raw_decode(reply, reply.index("{"))
     return verdict["supported"], verdict["reason"]
 
 
