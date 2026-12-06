@@ -157,3 +157,40 @@ Run it (needs the key in `.env`):
 python -m answer.ask "How much is the security deposit on the office lease?"     # the eval documents
 python -m answer.ask "What is the notice period?" contract.docx nda.pdf          # your own files
 ```
+
+A real run: 10 s, 4 model calls, under 1 cent.
+
+```text
+The security deposit is AZD 64,500, equal to three months' rent for the first lease year, and it is paid on signing [P1].
+The Landlord returns it, without interest, within thirty days after the end of the lease [P1].
+The Landlord may deduct amounts owed by the Tenant for unpaid rent, service charge or damage beyond fair wear and tear [P1].
+
+[P1] office_lease.pdf, page 1, characters 1802 to 2131 (6. Security deposit)
+
+supported:     sentence 1
+NOT SUPPORTED: sentence 2 (drops the deductions)
+supported:     sentence 3
+```
+
+The flag on sentence 2 is a false alarm. The deductions are in sentence 3, but the checker reads each sentence on its own.
+
+Checker results on the 51 labelled pairs (`python -m eval.checker_score`, half a cent):
+
+| Method | Bad sentences caught | Good sentences wrongly flagged |
+|---|---|---|
+| Code check (numbers) | 3 of 25 | 3 of 26 |
+| Judge (Haiku 5.5) | 25 of 25 | 3 of 26 |
+| Both (what `check()` does) | 25 of 25 | 6 of 26 |
+
+- The judge caught every kind of error: changed number, wrong party, a fact from elsewhere, a dropped condition, and something the passage never says.
+- The code check's false alarms come from numbers written differently: "30" for "thirty", "15" for "fifteen", and AZD 12,000 falling inside a range "AZD 5,001 to AZD 25,000". The writer's rule to copy numbers as the passage writes them avoids the first two.
+- The judge's false alarms are strict calls, such as flagging a sentence for leaving out an exception the question didn't ask about.
+- For a tax adviser a miss is worse than a false alarm, so a strict checker is the right side to err on.
+
+Writer experiments (`python -m eval.writer_experiments`, 7 cents):
+
+- **(a) right passages:** all 10 answered correctly from the passages. That includes a table lookup, a sum of two passages (AZD 41,500), and two Arabic passages answered in English.
+- **(b) wrong passages:** 7 of 10 refused.
+  - Two said what was missing and answered only the part they could.
+  - One worked the third-year rent out from the deposit and the 3% yearly rise, and said it was its own calculation. The checker's number check catches that: AZD 273,712.20 is in no passage.
+  - None made up a fact.

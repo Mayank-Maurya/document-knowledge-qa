@@ -33,7 +33,12 @@ def call_model(model: str, messages: list[dict], max_tokens: int) -> str:
     usage["calls"] += 1
     for name in ("prompt_tokens", "completion_tokens", "cost"):
         usage[name] += reply["usage"][name]
-    return reply["choices"][0]["message"]["content"]
+    choice = reply["choices"][0]
+    # The model's hidden reasoning counts toward max_tokens, so a reply can stop half-written or come back empty.
+    # Fail loudly: a half-written answer would otherwise be cited and checked as if it were whole.
+    if not choice["message"]["content"] or choice.get("finish_reason") == "length":
+        raise RuntimeError(f"{model} ran out of tokens before finishing its reply (max_tokens={max_tokens})")
+    return choice["message"]["content"]
 
 
 if __name__ == "__main__":

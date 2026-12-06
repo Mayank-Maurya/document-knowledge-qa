@@ -3,7 +3,7 @@ from answer.model import WRITER_MODEL, Model, call_model
 from shapes import Chunk, Hit
 
 CONTEXT_BUDGET = 5            # passages shown to the model: the best five after hybrid search and reranking
-MAX_ANSWER_TOKENS = 1000      # a cap on the length (and cost) of one answer
+MAX_ANSWER_TOKENS = 4000      # a cap on one answer, hidden reasoning included: at most $0.04 with Sonnet 5.5
 REFUSAL = "The documents don't say."
 
 # The system message: standing rules that hold for every question.

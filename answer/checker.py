@@ -7,7 +7,7 @@ from answer.model import JUDGE_MODEL, Model, call_model
 from shapes import Answer, Chunk, Verdict
 
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")      # 64,500 or 4.80 or 2026, as in search/keyword.py
-MAX_JUDGE_TOKENS = 300
+MAX_JUDGE_TOKENS = 2000       # Haiku 5.5 reasons before replying, and that counts too: 300 cut replies off
 
 JUDGE_RULES = """You check one sentence from an answer against the passage it cites.
 

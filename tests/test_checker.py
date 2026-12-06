@@ -88,5 +88,7 @@ live = pytest.mark.skipif(not os.environ.get("OPENROUTER_API_KEY"), reason="need
 def test_live_the_judge_catches_the_wrong_party_and_passes_a_faithful_sentence():
     passage = ("The Tenant may end this lease on 31 December 2029, at the end of the third lease year, "
                "by giving the Landlord at least six months' written notice.")
-    assert judge("The Tenant may end the lease on 31 December 2029 with six months' written notice.", passage)[0]
+    # "at least" must stay: dropping it is a dropped condition, and the judge rightly fails that.
+    assert judge("The Tenant may end the lease on 31 December 2029 with at least six months' written notice "
+                 "to the Landlord.", passage)[0]
     assert not judge("The Landlord may end the lease on 31 December 2029.", passage)[0]
