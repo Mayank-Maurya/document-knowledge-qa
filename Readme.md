@@ -48,3 +48,73 @@ chunk 1 | page 1 | heading: Services Agreement | table header: | Band | Rate |
 | Up to 375,000 | 0% |
 | Above 375,000 | 9% |
 ```
+
+3. find the right chunks for a question (stage C), and measure how well we find them
+
+```mermaid
+flowchart LR
+    Q["Question"] --> K["Keyword search: matching words"]
+    Q --> V["Vector search: matching meaning"]
+    K --> H["Hybrid: merge both lists by rank"]
+    V --> H
+    H --> R["Reranker: re-sort the top 50 carefully"]
+    R --> B["Best chunks for the answer"]
+```
+
+- **Keyword search**: finds chunks that share the question's words. Rare words count more. Great for exact codes like `INV-2026-0147`, blind to the same idea in other words.
+- **Vector search**: a small model turns every chunk, and the question, into 384 numbers. Similar meaning gives similar numbers, even with no shared words or in another language (Arabic).
+- **Hybrid**: the two methods' scores can't be added, so it merges by position: each chunk gets `1 / (60 + rank)` from every list it is in.
+- **Reranker**: a second model reads the question and each of the top 50 chunks together and re-sorts them. The most accurate step, and the slowest.
+- **Scoring**: 48 made-up questions, each with the exact sentence that answers it. `python -m eval.score` shows how often each method brings that sentence back.
+
+Example: "How much money must the occupier hand over upfront as a guarantee?" shares no words with its answer, "the Tenant shall pay a security deposit".
+
+```text
+keyword search   not found
+vector search    rank 11
+hybrid           rank 21
+reranker         rank 3
+```
+
+Results on all 43 answerable questions:
+
+| Method | Answer in top 5 | Time per question |
+|---|---|---|
+| Keyword | 59% | under 1 ms |
+| Vector | 76% | 4 ms |
+| Hybrid | 67% | 4 ms |
+| Hybrid + reranker | 81% | 1.7 s |
+
+### Search scoring
+
+```bash
+python -m eval.score
+```
+
+- `eval/documents/`: 10 made-up files (Word, PDF, Excel, Markdown, one in Arabic) about an invented country, Azuria. `eval/make_documents.py` rebuilds the non-Markdown ones.
+- `eval/questions.json`: 48 questions. Each answer is stored as the document name plus the exact quote, not a chunk id, so the chunker can change. The script finds the quote's character range in the parsed text, and a returned chunk counts as a hit if it overlaps that range.
+- Question types: exact term (9), paraphrase (12), answer in two passages (7), table lookup (8), Arabic document asked in English (7), not answerable (5).
+
+What the numbers mean (only the 43 answerable questions count):
+
+- **Recall@k**: the share of a question's answer passages that are in the top k results, averaged over the questions. A question with two passages and one found scores 0.5.
+- **R@5** is what the writer will read. **R@20** is what a reranker can still rescue. An answer missing from the top 20 needs a different search, not a reranker.
+- **MRR** (mean reciprocal rank): 1 / the rank of the first correct chunk (rank 1 → 1, rank 2 → 0.5, not found → 0), averaged. It shows how near the top the answer is.
+- Unanswerable questions are reported as the average top score. Keyword's top score is 10.0 with no answer against 14.3 with one, so a score cutoff can't say "the documents don't say this". That is the checker's job (Stage D).
+
+Results by question type (R@5 / R@20 / MRR):
+
+| Type | Keyword | Vector | Hybrid | Hybrid + reranker |
+|---|---|---|---|---|
+| All (43) | .59 / .70 / .52 | .76 / .88 / .63 | .67 / .80 / .61 | .81 / .90 / .74 |
+| Exact (9) | 1.00 / 1.00 / .94 | .89 / .89 / .70 | .89 / 1.00 / .90 | 1.00 / 1.00 / 1.00 |
+| Paraphrase (12) | .25 / .58 / .08 | .58 / .75 / .41 | .58 / .83 / .29 | .50 / .75 / .38 |
+| Two passages (7) | .76 / .88 / .93 | .95 / 1.00 / 1.00 | .83 / .93 / 1.00 | .83 / .95 / .76 |
+| Table (8) | 1.00 / 1.00 / .77 | 1.00 / 1.00 / .94 | 1.00 / 1.00 / .94 | 1.00 / 1.00 / .85 |
+| Arabic (7) | 0 / 0 / 0 | .43 / .86 / .18 | 0 / .14 / .01 | .86 / .86 / .86 |
+
+- Keyword wins on exact codes and tables, and finds nothing for Arabic: an English question shares no words with Arabic text.
+- Vector fixes most paraphrases and the Arabic questions.
+- Hybrid loses to vector alone on Arabic. A chunk in both lists gets two shares of `1 / (60 + rank)`. For an Arabic question, keyword returns only wrong English chunks, and those that vector also returns outrank the right Arabic chunk, which only vector finds. The reranker recovers them.
+- BM25's `k1` and `b` barely matter on this set: 30 combinations moved R@5 between .57 and .62, about 2 questions. The defaults (1.5, 0.75) stay.
+- Why score first: without a fixed set, every change is judged by feel on one question, and the questions it breaks go unseen.
