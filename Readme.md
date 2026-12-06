@@ -118,3 +118,14 @@ Results by question type (R@5 / R@20 / MRR):
 - Hybrid loses to vector alone on Arabic. A chunk in both lists gets two shares of `1 / (60 + rank)`. For an Arabic question, keyword returns only wrong English chunks, and those that vector also returns outrank the right Arabic chunk, which only vector finds. The reranker recovers them.
 - BM25's `k1` and `b` barely matter on this set: 30 combinations moved R@5 between .57 and .62, about 2 questions. The defaults (1.5, 0.75) stay.
 - Why score first: without a fixed set, every change is judged by feel on one question, and the questions it breaks go unseen.
+
+4. write an answer you can prove (stage D)
+
+- **Answer writer** (`answer/writer.py`):
+  - The model sees the best 5 chunks as numbered passages `[P1]` to `[P5]`, each with its document and page, then the question.
+  - Its rules: use only the passages; end every sentence with the marker of its passage; write numbers the way the passage does; keep every "only if" and "unless".
+  - If the passages don't answer the question, it replies with exactly "The documents don't say."
+- **The model call** (`answer/model.py`): one plain HTTP request to OpenRouter, using Sonnet 5.5. Put your key in a `.env` file in the repo folder (`OPENROUTER_API_KEY=...`); git ignores that file. Tests that need the key are skipped without it, as on GitHub.
+- **Writer experiments**: `python -m eval.writer_experiments` skips search for 10 golden questions.
+  - (a) The writer gets the right passages, so any wrong answer is a writing problem.
+  - (b) It gets passages that share the question's words but not its answer, to see whether it refuses or makes something up.
