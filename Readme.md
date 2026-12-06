@@ -136,3 +136,24 @@ Results by question type (R@5 / R@20 / MRR):
   - If there is any problem, the model gets the list and is asked once more.
   - Each marker then maps to its chunk, which gives the document, page and characters.
   - A citation shows where the model *says* a fact came from, not that the passage really says it. That is the checker's job.
+- **Checker** (`answer/checker.py`): each cited sentence is checked against the passages it cites.
+  - First in code: every number, date and amount in the sentence must appear in those passages.
+  - Then a cheaper judge model (Haiku 5.5) decides whether the passages really say it. It catches a changed number, a right given to the wrong party, a dropped "only if", a fact mixed in from elsewhere, or a claim the passage never makes.
+  - Each sentence gets a verdict: supported or not, with a reason.
+- **Checker scoring**: `python -m eval.checker_score` runs the code check and the judge on 51 sentence-passage pairs, labelled by hand in `eval/checker_pairs.json` (26 supported, 25 not). It shows how many bad sentences each catches and how many good ones it wrongly flags.
+
+```mermaid
+flowchart LR
+    Q["Question"] --> S["Search: hybrid + reranker"]
+    S --> W["Writer: answer from the top 5, every sentence marked [P1]..[P5]"]
+    W --> C["Citations: markers checked, asked again once if wrong, mapped to document + page"]
+    C --> K["Checker: numbers in code, then a judge model"]
+    K --> A["Answer + sources + a verdict per sentence"]
+```
+
+Run it (needs the key in `.env`):
+
+```bash
+python -m answer.ask "How much is the security deposit on the office lease?"     # the eval documents
+python -m answer.ask "What is the notice period?" contract.docx nda.pdf          # your own files
+```
