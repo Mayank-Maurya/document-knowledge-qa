@@ -129,3 +129,10 @@ Results by question type (R@5 / R@20 / MRR):
 - **Writer experiments**: `python -m eval.writer_experiments` skips search for 10 golden questions.
   - (a) The writer gets the right passages, so any wrong answer is a writing problem.
   - (b) It gets passages that share the question's words but not its answer, to see whether it refuses or makes something up.
+- **Citations** (`answer/citations.py`):
+  - Code cuts the answer into sentences and checks their markers.
+  - A sentence with no marker is a problem, unless it says what the documents don't say.
+  - A marker for a passage that was never shown (`[P7]` when 5 were shown) is a problem too.
+  - If there is any problem, the model gets the list and is asked once more.
+  - Each marker then maps to its chunk, which gives the document, page and characters.
+  - A citation shows where the model *says* a fact came from, not that the passage really says it. That is the checker's job.

@@ -34,3 +34,16 @@ class Hit:
     score: float
     rank: int
     found_by: str
+
+@dataclass
+class Verdict:
+    sentence: str                 # one sentence of an answer, with its markers
+    supported: bool               # do the passages it cites really say this?
+    reason: str
+
+@dataclass
+class Answer:
+    text: str                     # the model's answer, markers included: "The deposit is AZD 64,500 [P2]."
+    citations: dict[str, str]     # each marker the answer uses -> the id of the chunk shown under it, {"P2": "ab12-0007"}
+    problems: list[str]           # what was still wrong with the markers after the one retry; empty when valid
+    verdicts: list[Verdict]       # one per cited sentence, filled in by the checker (step 10)
