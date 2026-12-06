@@ -1077,3 +1077,24 @@ failure diagnosis, an evaluation harness covering both search and answers, and a
 document-review grid that sends each question to the cheapest model that can answer it, a blind
 head-to-head evaluation against another company's app, and a second, index-free agent design
 benchmarked against the first on correctness, cost and speed.
+
+---
+
+# Stage J — Tabular review at scale
+
+Stage G's grid at 5,000 files, run so the user sees answers early and the bill stays low.
+
+1. **First 100 files:** run live, so the user sees answers right away and can check the questions.
+2. **Remaining files:** send by batch at half price. Results usually come within an hour, but the
+   only guarantee is 24 hours. A 5,000-file build (20 questions) drops from about $291 to about
+   $150.
+3. **Added question:** use RAG inside each file, and re-read the whole file when RAG says "not
+   found". Cost drops from about $163 to about $60–85 per question.
+
+**Before you build it.**
+- **The screen must load the table in pages.** Sending the whole table to the browser every few
+  seconds does not work for 5,000 rows.
+- **Batch has a privacy limit.** It cannot be used for a client who requires zero data retention,
+  so their files run live at full price.
+
+Costs are modelled on Sonnet 5.5 prices, not measured.
