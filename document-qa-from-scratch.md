@@ -423,6 +423,31 @@ a claim it doesn't make.
 > **Milestone.** After component 10 you have a working system: a question in, a cited and checked
 > answer out.
 
+## 10b. Local judge
+
+**What it is.** The checker's judge again, as a small *entailment* model on your laptop instead of a
+paid model behind an API. It reads a passage and a sentence and gives three chances that add up to
+1: the passage implies the sentence, says nothing either way, or says the opposite.
+
+**Build.**
+- `LocalJudge.judge(sentence, passage) -> supported or not, with a reason`: the same shape as the
+  component 10 judge. It is supported when the chance of entailment is at least a threshold.
+- Use a multilingual model, so it can read the Arabic documents.
+- Score it next to the paid judge on component 10's labelled pairs: bad caught, good wrongly
+  flagged, time per pair and cost, and how the result moves as the threshold moves.
+
+**Learn.**
+- *Natural language inference*: entailment, neutral, contradiction. The passage goes first, as the
+  *premise*; the sentence is the *hypothesis*.
+- A score is not a decision. Where you draw the line (the threshold) trades misses for false
+  alarms, and only labelled pairs tell you where to draw it.
+- What a small model gives up against a large one: it can't explain its verdict, and it struggles
+  with conditions, because a sentence that drops an "only if" says *less* than its passage.
+- What it gains: no cost per call, no data leaving the laptop, and roughly 10 times the speed.
+
+**Experiment.** Score the local judge, then an English-only larger model, against the paid judge,
+by error type. Decide which one the checker should use.
+
 ---
 
 # Stage E — See inside it and measure it

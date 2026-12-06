@@ -140,7 +140,12 @@ Results by question type (R@5 / R@20 / MRR):
   - First in code: every number, date and amount in the sentence must appear in those passages.
   - Then a cheaper judge model (Haiku 5.5) decides whether the passages really say it. It catches a changed number, a right given to the wrong party, a dropped "only if", a fact mixed in from elsewhere, or a claim the passage never makes.
   - Each sentence gets a verdict: supported or not, with a reason.
-- **Checker scoring**: `python -m eval.checker_score` runs the code check and the judge on 51 sentence-passage pairs, labelled by hand in `eval/checker_pairs.json` (26 supported, 25 not). It shows how many bad sentences each catches and how many good ones it wrongly flags.
+- **Checker scoring**: `python -m eval.checker_score` runs the code check and both judges (Haiku and the local one below) on 51 sentence-passage pairs, labelled by hand in `eval/checker_pairs.json` (26 supported, 25 not). It shows how many bad sentences each catches and how many good ones it wrongly flags.
+- **Local judge** (step 10b, `answer/entailment.py`): the same job done by a small *entailment* model that runs on the laptop, at no cost per call.
+  - It reads the passage and the sentence and gives three chances that add up to 1: the passage implies the sentence (entailment), says nothing either way (neutral), or says the opposite (contradiction).
+  - A sentence is supported when the chance of entailment is at least 0.5.
+  - It can't explain itself, so its "reason" is just the three chances.
+  - Model: multilingual mDeBERTa-v3, 558 MB, so it reads the Arabic documents too.
 
 ```mermaid
 flowchart LR
@@ -194,3 +199,28 @@ Writer experiments (`python -m eval.writer_experiments`, 7 cents):
   - Two said what was missing and answered only the part they could.
   - One worked the third-year rent out from the deposit and the 3% yearly rise, and said it was its own calculation. The checker's number check catches that: AZD 273,712.20 is in no passage.
   - None made up a fact.
+
+Local judge against Haiku (step 10b), on the same 51 pairs:
+
+| Judge | Bad caught | Good wrongly flagged | Time per pair | Cost per run |
+|---|---|---|---|---|
+| Haiku 5.5 (paid, through OpenRouter) | **25 of 25** | 3 of 26 | 1.3 s | half a cent |
+| Local, multilingual mDeBERTa-v3-base (the default) | 16 of 25 | 3 of 26 | 0.09 s | $0 |
+| Local, English-only DeBERTa-v3-large | 18 of 25 | 2 of 26 | 0.2 s | $0 |
+
+Bad caught, by kind of error (5 of each):
+
+| Error | Haiku | Local multilingual | Local English large |
+|---|---|---|---|
+| Changed number | 5 | 4 | 3 |
+| Wrong party | 5 | 4 | 5 |
+| Not in the passage | 5 | 5 | 5 |
+| Fact from somewhere else | 5 | 3 | 5 |
+| Dropped condition | 5 | **0** | **0** |
+
+- **Dropped conditions are the local judges' blind spot.** "The Employee is entitled to up to ninety days of sick leave" scored 0.99 entailment, though the passage allows it only after probation and with a medical certificate. Entailment models were trained to accept a sentence that says *less* than its passage, and dropping an "only if" says less. For a tax adviser this is the error that matters most.
+- **The threshold is a choice.** For the multilingual model, raising it from 0.5 to 0.9 catches 18 instead of 16, but wrongly flags 6 good sentences instead of 3. No threshold catches a dropped condition.
+- Adding the code check helps a local judge a little: it catches number changes the model misses (multilingual 17 of 25, English large 19 of 25).
+- The English-only model is better on English, but can't read Arabic: it wrongly fails "The tax registration number has 15 digits" against the Arabic guide. Run it with `python -m eval.checker_score MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`.
+- **Decision:** the checker keeps Haiku. The local judge is free and about 14 times faster, but it would let through more than a quarter of the bad sentences, including every dropped condition.
+- The multilingual model's file is saved in half precision. On a CPU, loading it in full precision made it about 5 times faster, and its chances add up to exactly 1.
