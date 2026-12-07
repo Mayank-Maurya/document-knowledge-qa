@@ -1,0 +1,102 @@
+"""Step 11: record everything that happens to one question.
+
+    python -m eval.trace paraphrase-05                               # an eval question, by its id
+    python -m eval.trace "What is the notice period?" contract.docx  # any question, on any files you name
+
+A trace is a plain dict, saved as JSON under eval/runs/: the hits of each search stage, the passages shown to the
+writer, every model call (the exact messages, the reply, seconds, tokens and cost), the citations, the checker's
+verdicts and the seconds each stage took. It keeps every chunk it mentions, so a saved trace can be shown on its
+own. For an eval question it also keeps the question with its answer ranges.
+"""
+import json
+import sys
+import time
+from dataclasses import asdict
+from datetime import datetime
+from pathlib import Path
+from typing import Callable
+
+from answer.ask import build_search
+from answer.checker import check_answer
+from answer.citations import write_cited
+from answer.model import Model, call_model, usage
+from answer.writer import CONTEXT_BUDGET
+from chunking.chunker import chunk_document
+from eval.score import load_questions, overlaps
+from parsing.parser import Parser
+from shapes import Chunk, Verdict
+
+EVAL = Path(__file__).parent
+RUNS = EVAL / "runs"        # git ignores this folder
+
+
+def record_calls(model: Model, trace: dict, step: str) -> Model:
+    """The same model, but every call is added to trace["calls"]: what was sent, the reply, the seconds, and the
+    tokens and cost of that one call."""
+    def recorded(model_name: str, messages: list[dict], max_tokens: int) -> str:
+        before = dict(usage)          # call_model adds each call's tokens and cost to these running totals
+        started = time.perf_counter()
+        reply = model(model_name, messages, max_tokens)
+        trace["calls"].append({"step": step, "model": model_name, "messages": messages, "reply": reply,
+                               "seconds": time.perf_counter() - started,
+                               "prompt_tokens": usage["prompt_tokens"] - before["prompt_tokens"],
+                               "completion_tokens": usage["completion_tokens"] - before["completion_tokens"],
+                               "cost": usage["cost"] - before["cost"]})
+        return reply
+    return recorded
+
+
+def decided_by(verdict: Verdict) -> str:
+    """Which part of the checker decided: the number check (its reasons start this way, see answer/checker.py)
+    or the judge model."""
+    return "number check" if verdict.reason.startswith("not in the passage:") else "judge"
+
+
+def run(question: str, search: Callable[..., list], by_id: dict[str, Chunk], names: dict[str, str],
+        model: Model = call_model, golden: dict | None = None) -> dict:
+    """Answer the question the way answer.ask does (search, write, cite, check) and return the trace.
+    golden is the eval question, with its answer ranges, when the question is one."""
+    trace = {"question": question, "golden": golden, "seconds": {}, "calls": []}
+    hits = search(question, trace)
+    trace["passages"] = {f"P{number}": hit.chunk_id for number, hit in enumerate(hits[:CONTEXT_BUDGET], start=1)}
+
+    started = time.perf_counter()
+    answer = write_cited(question, hits, by_id, names, record_calls(model, trace, "write"))
+    trace["seconds"]["write"] = time.perf_counter() - started
+    started = time.perf_counter()
+    check_answer(answer, by_id, record_calls(model, trace, "check"))
+    trace["seconds"]["check"] = time.perf_counter() - started
+
+    trace["answer"], trace["citations"], trace["problems"] = answer.text, answer.citations, answer.problems
+    trace["verdicts"] = [asdict(verdict) | {"decided_by": decided_by(verdict)} for verdict in answer.verdicts]
+    # Every chunk the trace mentions: the search hits (the passages and citations are among them), and the
+    # chunks that hold the eval answer, even when no search found them.
+    mentioned = {hit["chunk_id"] for hits in trace["search"].values() for hit in hits}
+    if golden:
+        mentioned |= {chunk.id for chunk in by_id.values() if any(overlaps(chunk, answer) for answer in golden["ranges"])}
+    trace["chunks"] = {chunk_id: asdict(by_id[chunk_id]) for chunk_id in sorted(mentioned)}
+    trace["documents"] = names
+    return trace
+
+
+def save(data: dict, path: Path) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    return path
+
+
+if __name__ == "__main__":
+    paths = [Path(path) for path in sys.argv[2:]] or sorted((EVAL / "documents").iterdir())
+    parser = Parser(ocr_lang=["eng"])
+    documents = [parser.parse(path) for path in paths]
+    chunks = [chunk for document in documents for chunk in chunk_document(document)]
+    by_id, names = {chunk.id: chunk for chunk in chunks}, {document.id: document.name for document in documents}
+    # An eval question's id works on the eval documents only, where its answer's characters are known.
+    golden = {} if sys.argv[2:] else {question["id"]: question for question in load_questions(documents)}
+    question = golden.get(sys.argv[1])
+
+    text = question["question"] if question else sys.argv[1]
+    trace = run(text, build_search(chunks), by_id, names, golden=question)
+    print(trace["answer"])
+    path = save(trace, RUNS / f"{datetime.now():%Y-%m-%d-%H%M%S}-{question['id'] if question else 'question'}.json")
+    print(f"\nsaved to {path}")

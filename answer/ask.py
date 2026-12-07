@@ -7,6 +7,7 @@ Search (hybrid + rerank) -> write (step 8) -> cite (step 9) -> check (step 10).
 """
 import sys
 import time
+from dataclasses import asdict
 from pathlib import Path
 from typing import Callable
 
@@ -24,13 +25,29 @@ from shapes import Answer, Chunk, Hit
 EVAL_DOCUMENTS = Path(__file__).parent.parent / "eval" / "documents"
 
 
-def build_search(chunks: list[Chunk]) -> Callable[[str], list[Hit]]:
+def build_search(chunks: list[Chunk]) -> Callable[..., list[Hit]]:
     """Hybrid search over the chunks (keyword and vector, fused by rank), then the reranker re-sorts the top 50."""
     keyword, vector, reranker = KeywordIndex(chunks), VectorIndex(chunks, Embedder()), Reranker(chunks)
 
-    def search(question: str) -> list[Hit]:
-        hits = fuse([keyword.search(question, top_k=50), vector.search(question, top_k=50)])[:50]
-        return reranker.rerank(question, hits)
+    def search(question: str, trace: dict | None = None) -> list[Hit]:
+        """The reranked hits. Given a trace (step 11), each stage's hits and seconds are recorded in it."""
+        started = time.perf_counter()
+        keyword_hits = keyword.search(question, top_k=50)
+        after_keyword = time.perf_counter()
+        vector_hits = vector.search(question, top_k=50)
+        after_vector = time.perf_counter()
+        hybrid_hits = fuse([keyword_hits, vector_hits])[:50]
+        after_fusion = time.perf_counter()
+        reranked = reranker.rerank(question, hybrid_hits)
+        if trace is not None:
+            trace["search"] = {"keyword": [asdict(hit) for hit in keyword_hits],
+                               "vector": [asdict(hit) for hit in vector_hits],
+                               "hybrid": [asdict(hit) for hit in hybrid_hits],
+                               "reranked": [asdict(hit) for hit in reranked]}
+            trace.setdefault("seconds", {}).update({
+                "keyword": after_keyword - started, "vector": after_vector - after_keyword,
+                "fusion": after_fusion - after_vector, "rerank": time.perf_counter() - after_fusion})
+        return reranked
     return search
 
 

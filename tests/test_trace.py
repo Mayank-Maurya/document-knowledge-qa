@@ -1,0 +1,102 @@
+from dataclasses import asdict
+
+import pytest
+
+from answer.ask import build_search
+from answer.model import WRITER_MODEL, JUDGE_MODEL, usage
+from eval.trace import record_calls, run
+from search.hybrid import fuse
+from search.keyword import KeywordIndex
+from shapes import Chunk, Hit
+
+
+def make_chunk(number: int, text: str = "", heading: str = "") -> Chunk:
+    return Chunk(id=f"c{number}", doc_id="doc1", start=number * 100, end=number * 100 + 100, page=1,
+                 heading=heading, table_header="", text=text)
+
+
+LEASE = [make_chunk(1, "The lease is for five years.", "2. Term"),
+         make_chunk(2, "On signing, the Tenant shall pay a security deposit of AZD 64,500.", "6. Security deposit"),
+         make_chunk(3, "The Tenant shall insure its fit-out for at least AZD 5 million.", "10. Insurance"),
+         make_chunk(4, "التسجيل في ضريبة الشركات مجاني.", "")]
+BY_ID, NAMES = {chunk.id: chunk for chunk in LEASE}, {"doc1": "lease.pdf"}
+QUESTION = "How much is the security deposit?"
+
+
+@pytest.fixture(scope="module")
+def search():
+    return build_search(LEASE)
+
+
+def test_search_records_each_stage_and_returns_what_it_returns_without_a_trace(search):
+    trace = {}
+    hits = search(QUESTION, trace)
+    assert hits == search(QUESTION)
+    stages = trace["search"]
+    assert stages["keyword"] == [asdict(hit) for hit in KeywordIndex(LEASE).search(QUESTION, top_k=50)]
+    assert {hit["found_by"] for hit in stages["vector"]} == {"vector"} and len(stages["vector"]) == 4
+    # hybrid is the fusion of the two recorded lists, and the reranker re-sorts exactly those chunks
+    recorded = [[Hit(**hit) for hit in stages[stage]] for stage in ("keyword", "vector")]
+    assert stages["hybrid"] == [asdict(hit) for hit in fuse(recorded)]
+    assert stages["reranked"] == [asdict(hit) for hit in hits]
+    assert sorted(hit["chunk_id"] for hit in stages["reranked"]) == sorted(hit["chunk_id"] for hit in stages["hybrid"])
+    assert list(trace["seconds"]) == ["keyword", "vector", "fusion", "rerank"]
+
+
+def spending(*costs: float):
+    """A fake model that adds to the running totals the way call_model does, each call costing the next amount."""
+    costs = list(costs)
+
+    def model(model_name: str, messages: list[dict], max_tokens: int) -> str:
+        usage["prompt_tokens"] += 1000
+        usage["completion_tokens"] += 50
+        usage["cost"] += costs.pop(0)
+        return f"reply to {messages[-1]['content']}"
+    return model
+
+
+def test_each_model_call_is_recorded_with_its_own_tokens_and_cost():
+    trace = {"calls": []}
+    recorded = record_calls(spending(0.01, 0.002), trace, "write")
+    assert recorded("some/model", [{"role": "user", "content": "first"}], 100) == "reply to first"
+    recorded("some/model", [{"role": "user", "content": "second"}], 100)
+    first, second = trace["calls"]
+    assert first["messages"] == [{"role": "user", "content": "first"}] and first["reply"] == "reply to first"
+    assert (first["step"], first["model"]) == ("write", "some/model")
+    assert (first["prompt_tokens"], first["completion_tokens"]) == (1000, 50)
+    assert (second["prompt_tokens"], second["completion_tokens"]) == (1000, 50)     # not the running total
+    assert first["cost"] == pytest.approx(0.01) and second["cost"] == pytest.approx(0.002)
+
+
+class FakeModel:
+    """The writer's reply first, then the judge's."""
+
+    def __init__(self, *replies: str):
+        self.replies = list(replies)
+
+    def __call__(self, model: str, messages: list[dict], max_tokens: int) -> str:
+        return self.replies.pop(0)
+
+
+def fake_search(question: str, trace: dict) -> list[Hit]:
+    """Search as if the deposit chunk came second, with c4 found by nothing."""
+    hits = [Hit(chunk_id, 1.0, rank, "test") for rank, chunk_id in enumerate(["c1", "c2", "c3"], start=1)]
+    trace["search"] = {stage: [asdict(hit) for hit in hits] for stage in ("keyword", "vector", "hybrid", "reranked")}
+    return hits
+
+
+def test_run_records_the_passages_calls_citations_verdicts_and_chunks():
+    model = FakeModel("The deposit is AZD 64,500 [P2]. The lease is for 6 years [P1].",
+                      '{"supported": true, "reason": "It says so."}')
+    golden = {"id": "q", "type": "paraphrase", "answers": [], "ranges": [("doc1", 450, 460)]}     # inside c4
+    trace = run(QUESTION, fake_search, BY_ID, NAMES, model, golden)
+    assert trace["passages"] == {"P1": "c1", "P2": "c2", "P3": "c3"}
+    assert trace["citations"] == {"P1": "c1", "P2": "c2"}
+    assert [call["step"] for call in trace["calls"]] == ["write", "check"]
+    assert [call["model"] for call in trace["calls"]] == [WRITER_MODEL, JUDGE_MODEL]
+    assert [(verdict["supported"], verdict["decided_by"]) for verdict in trace["verdicts"]] == [
+        (True, "judge"), (False, "number check")]
+    assert sorted(trace["chunks"]) == ["c1", "c2", "c3", "c4"]        # c4 holds the answer, though nothing found it
+    assert trace["chunks"]["c2"] == asdict(BY_ID["c2"]) and trace["documents"] == NAMES
+    assert {"write", "check"} <= set(trace["seconds"])
+
