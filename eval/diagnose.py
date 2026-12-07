@@ -25,6 +25,12 @@ def chunks_of(trace: dict) -> dict[str, Chunk]:
     return {chunk_id: Chunk(**fields) for chunk_id, fields in trace["chunks"].items()}
 
 
+def gold_chunks(trace: dict) -> set[str]:
+    """The ids of the chunks that share characters with the eval question's answer. Empty for any other question."""
+    ranges = trace["golden"]["ranges"] if trace.get("golden") else []
+    return {chunk.id for chunk in chunks_of(trace).values() if any(overlaps(chunk, answer) for answer in ranges)}
+
+
 def ranges_found(ranges: list[Range], chunk_ids: list[str], chunks: dict[str, Chunk]) -> int:
     """How many of the answer's ranges at least one of these chunks overlaps."""
     return sum(any(overlaps(chunks[chunk_id], answer) for chunk_id in chunk_ids) for answer in ranges)

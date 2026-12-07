@@ -4,6 +4,7 @@ import pytest
 
 from answer.ask import build_search
 from answer.model import WRITER_MODEL, JUDGE_MODEL, usage
+from eval.explain import journey
 from eval.trace import record_calls, run
 from search.hybrid import fuse
 from search.keyword import KeywordIndex
@@ -100,3 +101,27 @@ def test_run_records_the_passages_calls_citations_verdicts_and_chunks():
     assert trace["chunks"]["c2"] == asdict(BY_ID["c2"]) and trace["documents"] == NAMES
     assert {"write", "check"} <= set(trace["seconds"])
 
+
+def stage(*numbers: int) -> list[dict]:
+    """A stage's hits, best first: chunk numbers with scores 0.9, 0.8, ..."""
+    return [{"chunk_id": f"c{n}", "rank": rank, "score": 1 - rank / 10, "found_by": "test"}
+            for rank, n in enumerate(numbers, start=1)]
+
+
+def test_the_journey_has_each_chunks_rank_and_score_in_every_stage():
+    chunks = {f"c{n}": asdict(make_chunk(n)) for n in range(1, 40)}
+    trace = {"golden": {"ranges": [("doc1", 3150, 3160)]},              # inside c31, which no search found
+             "search": {"keyword": stage(*range(1, 13)), "vector": stage(12, 11, 13, 14, 15, 16, 17, 18, 19, 2),
+                        "hybrid": stage(12, 2, 11, 13, 1, 3, 14, 4, 5, 15, 6, 16, 7, 17, 8),
+                        "reranked": stage(14, 2, 6, 13, 17, 12, 1, 3, 11, 16, 15, 4, 5, 7, 8)},
+             "passages": {"P1": "c14", "P2": "c2", "P3": "c6", "P4": "c13", "P5": "c17"},
+             "chunks": chunks}
+    rows = {row["chunk_id"]: row for row in journey(trace)}
+    assert rows["c2"]["keyword"] == (2, pytest.approx(0.8)) and rows["c2"]["vector"] == (10, pytest.approx(0.0))
+    assert (rows["c2"]["hybrid"][0], rows["c2"]["reranked"][0], rows["c2"]["marker"]) == (2, 2, "P2")
+    assert rows["c14"]["keyword"] is None and rows["c14"]["marker"] == "P1"
+    assert rows["c31"]["gold"] and all(rows["c31"][name] is None for name in ("keyword", "vector", "hybrid", "reranked"))
+    # the reranked top 10, the top 5 of each other stage, every passage shown and the gold chunk; nothing else
+    assert set(rows) == {"c14", "c2", "c6", "c13", "c17", "c12", "c1", "c3", "c11", "c16", "c4", "c5", "c15", "c31"}
+    assert [row["chunk_id"] for row in journey(trace)][:3] == ["c14", "c2", "c6"]
+    assert journey(trace)[-3:] == [rows["c4"], rows["c5"], rows["c31"]]        # c31 was never reranked: last

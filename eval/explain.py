@@ -1,0 +1,164 @@
+"""Step 11: the explain view. Prints one trace in pipeline order, to see what happened to a question.
+
+1. The question, and for an eval question where its answer is.
+2. The chunk journey: one row per chunk, with its rank and score in keyword, vector, hybrid and reranked, and the
+   marker it was shown to the writer under. ★ marks the chunks that hold the answer.
+3. Each stage's top 10, with the start of each chunk's text.
+4. The prompt sent to the writer, its reply (and the retry, if there was one), the citations and the checker.
+5. The diagnosis, then the time, tokens and cost.
+"""
+from answer.writer import is_refusal
+from eval.diagnose import chunks_of, gold_chunks
+from shapes import Chunk
+
+STAGES = ("keyword", "vector", "hybrid", "reranked")
+# Each stage scores on its own scale: BM25, cosine similarity, reciprocal rank fusion, the reranker's logit.
+SCORE_FORMATS = {"keyword": "{:.2f}", "vector": "{:.3f}", "hybrid": "{:.4f}", "reranked": "{:.2f}"}
+
+
+def place(hits: list[dict], chunk_id: str) -> tuple[int, float] | None:
+    """The chunk's (rank, score) in one stage's hits, or None when it isn't there."""
+    for hit in hits:
+        if hit["chunk_id"] == chunk_id:
+            return hit["rank"], hit["score"]
+    return None
+
+
+def journey(trace: dict) -> list[dict]:
+    """One row per chunk worth following: the chunks that hold the answer, every chunk shown to the writer, the
+    reranked top 10 and the top 5 of each other stage. Each row has the chunk's (rank, score) in every stage."""
+    search, gold = trace["search"], gold_chunks(trace)
+    picked = gold | set(trace["passages"].values()) | {hit["chunk_id"] for hit in search["reranked"][:10]}
+    for stage in ("keyword", "vector", "hybrid"):
+        picked |= {hit["chunk_id"] for hit in search[stage][:5]}
+    markers = {chunk_id: marker for marker, chunk_id in trace["passages"].items()}
+    rows = []
+    for chunk_id in picked:
+        row = {"chunk_id": chunk_id, "gold": chunk_id in gold, "marker": markers.get(chunk_id, "")}
+        for stage in STAGES:
+            row[stage] = place(search[stage], chunk_id)
+        rows.append(row)
+
+    def order(row: dict) -> tuple[int, int]:
+        """Reranked order first. The chunks the reranker never saw go last, by their best keyword or vector rank."""
+        reranked = row["reranked"][0] if row["reranked"] else 999
+        elsewhere = min(row[stage][0] if row[stage] else 999 for stage in ("keyword", "vector"))
+        return reranked, elsewhere
+    return sorted(rows, key=order)
+
+
+def where(chunk: Chunk, names: dict[str, str]) -> str:
+    """Document, page, characters and the chunk's own heading (the last part of its heading path), on one line."""
+    return f"{names[chunk.doc_id]} p{chunk.page} {chunk.start}-{chunk.end} {chunk.heading.split(' > ')[-1][:40]}"
+
+
+def snippet(chunk: Chunk, length: int = 90) -> str:
+    """The start of the chunk's text, on one line."""
+    text = " ".join(chunk.text.split())
+    return text if len(text) <= length else text[:length] + "…"
+
+
+def title(text: str) -> None:
+    print(f"\n── {text} " + "─" * max(0, 100 - len(text)))
+
+
+def show_question(trace: dict) -> None:
+    golden = trace.get("golden")
+    if not golden:
+        print(f"Question: {trace['question']}")
+        return
+    print(f"{golden['id']} ({golden['type']}): {trace['question']}")
+    for answer, (_, start, end) in zip(golden["answers"], golden["ranges"]):
+        print(f'  the answer is in {answer["document"]}, characters {start} to {end}: "{answer["quote"][:100]}"')
+    if not golden["answers"]:
+        print('  no document answers it: the right reply is "The documents don\'t say."')
+
+
+def show_journey(trace: dict) -> None:
+    chunks, names = chunks_of(trace), trace["documents"]
+    title("Chunk journey: rank and score in each stage (★ holds the answer, — not in that stage's top 50)")
+    print(f"   {'keyword':<14}{'vector':<14}{'hybrid':<15}{'reranked':<14}{'shown':<7}chunk")
+    for row in journey(trace):
+        cells = []
+        for stage in STAGES:
+            if row[stage]:
+                rank, score = row[stage]
+                cells.append(f"{rank:<4}{SCORE_FORMATS[stage].format(score)}")
+            else:
+                cells.append("—")
+        print(f"{'★' if row['gold'] else ' '}  {cells[0]:<14}{cells[1]:<14}{cells[2]:<15}{cells[3]:<14}"
+              f"{row['marker']:<7}{where(chunks[row['chunk_id']], names)}")
+
+
+def show_stages(trace: dict) -> None:
+    chunks, names, gold = chunks_of(trace), trace["documents"], gold_chunks(trace)
+    markers = {chunk_id: marker for marker, chunk_id in trace["passages"].items()}
+    for stage in STAGES:
+        title(f"{stage} top 10")
+        for hit in trace["search"][stage][:10]:
+            chunk = chunks[hit["chunk_id"]]
+            mark = ("★" if chunk.id in gold else " ") + f"{markers.get(chunk.id, ''):<3}"
+            print(f"{mark} {hit['rank']:>2}  {SCORE_FORMATS[stage].format(hit['score']):>7}  {where(chunk, names)}")
+            print(f"{'':<16}{snippet(chunk)}")
+
+
+def show_answer(trace: dict) -> None:
+    """The writer's prompt and reply, the citations and the checker's verdicts."""
+    chunks, names, gold = chunks_of(trace), trace["documents"], gold_chunks(trace)
+    writes = [call for call in trace["calls"] if call["step"] == "write"]
+    title("The prompt sent to the writer")
+    for message in writes[0]["messages"]:
+        print(f"[{message['role']}]\n{message['content']}\n")
+    title("The writer's reply")
+    print(writes[0]["reply"])
+    if len(writes) > 1:
+        title("Its markers broke the rules, so the writer was asked once more")
+        print(writes[1]["messages"][-1]["content"] + "\n\nReply:\n" + writes[1]["reply"])
+
+    title("Citations")
+    for marker, chunk_id in trace["citations"].items():
+        chunk = chunks[chunk_id]
+        print(f"[{marker}] {names[chunk.doc_id]}, page {chunk.page}, characters {chunk.start} to {chunk.end}"
+              f" ({chunk.heading}){'  ★' if chunk_id in gold else ''}")
+    for problem in trace["problems"]:
+        print(f"citation problem: {problem}")
+    if is_refusal(trace["answer"]):
+        print("none: the writer refused")
+
+    title("Checker")
+    for verdict in trace["verdicts"]:
+        print(f"{'supported' if verdict['supported'] else 'NOT SUPPORTED'} ({verdict['decided_by']}): "
+              f"{verdict['sentence']}\n    {verdict['reason']}")
+
+
+def show_diagnosis(diagnosis: dict) -> None:
+    title("Diagnosis: ask in order, stop at the first no")
+    for step in diagnosis["steps"]:
+        print(f"{step['number']}. {step['result']:<7}{step['question']}\n{'':<10}{step['note']}")
+    if diagnosis["stop"]:
+        print(f"\nStopped at {diagnosis['stop']}: {diagnosis['cause']}")
+    else:
+        print("\nNothing failed.")
+
+
+def show_cost(trace: dict) -> None:
+    calls = trace["calls"]
+    title("Time, tokens and cost")
+    for call in calls:
+        print(f"{call['step']:<7}{call['model']:<30}{call['seconds']:>6.1f} s{call['prompt_tokens']:>8,} in"
+              f"{call['completion_tokens']:>7,} out  ${call['cost']:.4f}")
+    print("  ".join(f"{stage} {seconds:.2f} s" for stage, seconds in trace["seconds"].items()))
+    print(f"total {sum(trace['seconds'].values()):.1f} s, {len(calls)} model calls, "
+          f"{sum(call['prompt_tokens'] for call in calls):,} tokens in, "
+          f"{sum(call['completion_tokens'] for call in calls):,} out, ${sum(call['cost'] for call in calls):.4f}")
+
+
+def show(trace: dict) -> None:
+    """Print the whole trace, in pipeline order."""
+    show_question(trace)
+    show_journey(trace)
+    show_stages(trace)
+    show_answer(trace)
+    if "diagnosis" in trace:
+        show_diagnosis(trace["diagnosis"])
+    show_cost(trace)
