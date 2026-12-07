@@ -96,6 +96,48 @@ The local model is free and 14 times faster, but it missed every sentence that d
 
 **Does the writer make things up?** `python -m eval.writer_experiments` skips search and hands the writer passages directly. Given the right passages, it answered 10 of 10 correctly. Given passages that don't hold the answer, it refused 7 times. The other 3 times it answered only part, or worked a figure out and said so. It never made up a fact.
 
+## 5. See inside it and measure it
+
+```bash
+python -m eval.trace paraphrase-05                                # one eval question, every step shown
+python -m eval.trace "What is the notice period?" contract.docx   # any question, on any files
+python -m eval.answer_score                                       # all 48 graded; or some: office_lease.pdf, table, two-04
+```
+
+**Trace.** Every step writes into one record of the question: each search's top 50 with ranks and scores, the passages shown to the writer, every model call (its exact prompt, reply, seconds and cost), the citations and the checker's verdicts. `eval.trace` prints it in pipeline order and saves it in `eval/runs/`. It starts with the journey of each chunk that mattered; ★ marks the one that holds the answer:
+
+```text
+paraphrase-05 (paraphrase): How much money must the occupier hand over upfront as a guarantee?
+   keyword       vector        hybrid         reranked      shown  chunk
+   —             13  0.763     25  0.0137     1   -4.25     P1     employment_contract.docx p1 2050-2390 7. Allowances and benefits
+   —             15  0.762     29  0.0133     2   -4.83     P2     office_lease.pdf p2 2860-3058 10. Insurance
+★  —             11  0.763     21  0.0141     3   -5.41     P3     office_lease.pdf p1 1802-2131 6. Security deposit
+   …
+   —             1   0.782     6   0.0164     29  -9.11            office_lease.pdf p1 1231-1405 4. Fit-out period
+   1   6.04      24  0.755     2   0.0283     31  -9.31            expense_policy.md p1 152-378 1. Scope
+   2   5.16      10  0.764     1   0.0304     38  -10.03           office_lease.pdf p2 4544-4810 16. Governing law
+```
+
+Then each stage's top 10, the prompt, the reply, the citations, the checker's verdicts, and a **diagnosis**: the plan's eight questions in order (is the answer whole in one chunk? did a search find it? did it reach the prompt? is the answer right? the citation? the checker?), stopping at the first "no", which names the step to fix.
+
+**Answer scoring.** Each answerable question has a reference answer and the key facts it must contain. A grader model (Haiku 5.5) reads the answer and the passages it cites: correct means every key fact is there and none is contradicted, grounded means every sentence is backed by its passage. Code decides whether the answer cites the passage that holds the answer, and whether a refusal was right. All 48 took 6.4 minutes and $0.31:
+
+| Type | Questions | Correct | Grounded | Citation exact | Refused when it should | Wrongly refused |
+|---|---|---|---|---|---|---|
+| Exact | 9 | 9 | 9 of 9 | 9 | | 0 |
+| Paraphrase | 12 | 6 | 6 of 6 | 6 | | 6 |
+| Two passages | 7 | 5 | 7 of 7 | 5 | | 0 |
+| Table | 8 | 8 | 8 of 8 | 8 | | 0 |
+| Arabic | 7 | 6 | 6 of 6 | 6 | | 1 |
+| Unanswerable | 5 | 5 | | | 5 of 5 | |
+| **All** | **48** | **39** | **36 of 36** | **34 of 43** | **5 of 5** | **7 of 43** |
+
+Grounded counts only the answers that weren't refusals.
+
+- All 9 wrong answers stop at step 5: the passage with the answer never reached the writer. The writer then refused 7 times and answered the other 2 only in part; the grader found nothing made up.
+- In 5 of the 6 paraphrase misses, hybrid search had the answer in its top 6 and the reranker pushed it down, to between 9 and 33. For "Who will examine the company's books for 2026?" it filled its top 10 with invoice rows from the ledger, and the answer fell from hybrid rank 3 to 20.
+- Checked against 30 answers graded by reading the documents (`eval/answer_grades.json`, run with `python -m eval.answer_score check-judge`), the grader agrees on 28 of 30 for correct and 30 of 30 for grounded. Both misses are answers that wrongly said "the documents don't say" whether the employee is an engineer: the hand grade counts that as wrong, the grader let it pass.
+
 ## Where things are
 
 | Folder | What it holds |
@@ -104,5 +146,5 @@ The local model is free and 14 times faster, but it missed every sentence that d
 | `chunking/` | step 2: chunker |
 | `search/` | step 3: keyword, vector, hybrid, reranker |
 | `answer/` | step 4: model call, writer, citations, checker, local judge, and the `ask` command |
-| `eval/` | the made-up documents, labelled questions and sentences, and the scoring scripts |
+| `eval/` | the made-up documents, labelled questions and sentences, the scoring scripts, and the trace with its explain view; runs are saved in `eval/runs/` |
 | `tests/` | `pytest`, also run on GitHub for every push |
