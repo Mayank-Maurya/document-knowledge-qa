@@ -6,7 +6,7 @@
 A trace is a plain dict, saved as JSON under eval/runs/: the hits of each search stage, the passages shown to the
 writer, every model call (the exact messages, the reply, seconds, tokens and cost), the citations, the checker's
 verdicts and the seconds each stage took. It keeps every chunk it mentions, so a saved trace can be shown on its
-own. For an eval question it also keeps the question with its answer ranges.
+own. For an eval question it also keeps the question with its answer ranges, and the diagnosis.
 """
 import json
 import sys
@@ -22,6 +22,7 @@ from answer.citations import write_cited
 from answer.model import Model, call_model, usage
 from answer.writer import CONTEXT_BUDGET
 from chunking.chunker import chunk_document
+from eval.diagnose import diagnose
 from eval.score import load_questions, overlaps
 from parsing.parser import Parser
 from shapes import Chunk, Verdict
@@ -98,5 +99,9 @@ if __name__ == "__main__":
     text = question["question"] if question else sys.argv[1]
     trace = run(text, build_search(chunks), by_id, names, golden=question)
     print(trace["answer"])
+    if question:
+        trace["diagnosis"] = diagnose(trace, question)
+        diagnosis = trace["diagnosis"]
+        print(f"\nstopped at {diagnosis['stop']}: {diagnosis['cause']}" if diagnosis["stop"] else "\nnothing failed")
     path = save(trace, RUNS / f"{datetime.now():%Y-%m-%d-%H%M%S}-{question['id'] if question else 'question'}.json")
     print(f"\nsaved to {path}")
