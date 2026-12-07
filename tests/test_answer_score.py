@@ -1,7 +1,43 @@
 import json
+import os
+from dataclasses import asdict
 from pathlib import Path
 
+import pytest
+
+from eval.answer_score import JUDGE_MODEL, flips, grade, grade_answer, select
+from shapes import Chunk
+
 QUESTIONS = json.loads((Path(__file__).parent.parent / "eval" / "questions.json").read_text())
+BY_ID = {question["id"]: question for question in QUESTIONS}
+DEPOSIT = BY_ID["paraphrase-05"]                       # one key fact: "a security deposit of AZD 64,500"
+# Two key facts, fixed here so the tests don't change when the eval's key facts do.
+NOTICE = BY_ID["paraphrase-06"] | {"key_facts": ["on 31 December 2029", "at least six months' written notice"]}
+UNANSWERABLE = BY_ID["none-01"]
+PASSAGE = {"P1": "office_lease.pdf, page 1\n6. Security deposit\nOn signing, the Tenant shall pay a security "
+                 "deposit of AZD 64,500, equal to three months' rent for the first lease year."}
+
+
+class FakeGrader:
+    """Stands in for the grader model: remembers what it was sent and gives fixed replies, in order."""
+
+    def __init__(self, *replies: str):
+        self.replies = list(replies)
+        self.calls = []
+
+    def __call__(self, model: str, messages: list[dict], max_tokens: int) -> str:
+        self.calls.append((model, messages[-1]["content"]))
+        return self.replies.pop(0)
+
+
+def verdict(*facts: tuple[bool, bool], grounded: bool = True) -> str:
+    """The grader's JSON: (found, contradicted) for each key fact."""
+    return json.dumps({"facts": [{"fact": "a fact", "found": found, "contradicted": contradicted}
+                                 for found, contradicted in facts], "grounded": grounded, "reason": "because"})
+
+
+def no_model(model: str, messages: list[dict], max_tokens: int) -> str:
+    raise AssertionError("the grader should not have been asked")
 
 
 def test_every_answerable_question_has_a_reference_and_key_facts():
@@ -11,3 +47,78 @@ def test_every_answerable_question_has_a_reference_and_key_facts():
             assert question["key_facts"] and all(fact.strip() for fact in question["key_facts"]), question["id"]
         else:
             assert "reference" not in question and "key_facts" not in question, question["id"]
+
+
+def test_refusals_are_graded_by_code_without_asking_the_grader():
+    refusal = "The documents don't say."
+    assert grade_answer(UNANSWERABLE, refusal, {}, no_model) | {"reason": ""} == {
+        "refused": True, "correct": True, "grounded": None, "facts": [], "reason": ""}
+    answered = grade_answer(UNANSWERABLE, "Royalties are taxed at 5% [P1].", PASSAGE, no_model)
+    assert (answered["refused"], answered["correct"]) == (False, False)
+    refused = grade_answer(DEPOSIT, refusal, {}, no_model)
+    assert (refused["refused"], refused["correct"], refused["grounded"]) == (True, False, None)
+
+
+def test_correct_needs_every_key_fact_found_and_none_contradicted():
+    answer = "The Tenant may end the lease on 31 December 2029 with six months' notice [P1]."
+    assert grade_answer(NOTICE, answer, PASSAGE, FakeGrader(verdict((True, False), (True, False))))["correct"]
+    assert not grade_answer(NOTICE, answer, PASSAGE, FakeGrader(verdict((True, False), (False, False))))["correct"]
+    assert not grade_answer(NOTICE, answer, PASSAGE, FakeGrader(verdict((True, True), (True, False))))["correct"]
+    ungrounded = grade_answer(NOTICE, answer, PASSAGE, FakeGrader(verdict((True, False), (True, False), grounded=False)))
+    assert ungrounded["correct"] and ungrounded["grounded"] is False
+
+
+def test_the_grader_gets_the_question_reference_key_facts_answer_and_cited_passages():
+    grader = FakeGrader("```json\n" + verdict((True, False)) + "\n```\nDone.")
+    assert grade_answer(DEPOSIT, "The deposit is AZD 64,500 [P1].", PASSAGE, grader)["correct"]
+    (model, prompt), = grader.calls
+    assert model == JUDGE_MODEL
+    assert prompt == (f"Question: {DEPOSIT['question']}\n\nReference answer: {DEPOSIT['reference']}\n\n"
+                      f"Key facts:\n1. a security deposit of AZD 64,500\n\n"
+                      f"Answer to grade:\nThe deposit is AZD 64,500 [P1].\n\n"
+                      f"Passages it cites:\n\n[P1] {PASSAGE['P1']}")
+
+
+def test_a_grader_that_skips_a_key_fact_fails_loudly():
+    with pytest.raises(ValueError, match="judged 1 key facts instead of 2"):
+        grade_answer(NOTICE, "The lease ends early [P1].", PASSAGE, FakeGrader(verdict((True, False))))
+
+
+def test_citation_exact_means_every_answer_passage_is_cited_and_the_grader_call_is_recorded():
+    chunks = {f"c{n}": asdict(Chunk(id=f"c{n}", doc_id="d", start=n * 100, end=n * 100 + 100, page=1, heading="",
+                                    table_header="", text=f"Passage {n}.")) for n in range(1, 4)}
+    question = DEPOSIT | {"ranges": [("d", 150, 160), ("d", 350, 360)]}           # inside c1 and c3
+    trace = {"answer": "It is AZD 64,500 [P1][P2].", "citations": {"P1": "c1", "P2": "c3"}, "chunks": chunks,
+             "documents": {"d": "lease.pdf"}, "seconds": {}, "calls": []}
+    result = grade(trace, question, FakeGrader(verdict((True, False))))
+    assert result["citation_exact"] and result["correct"]
+    assert [call["step"] for call in trace["calls"]] == ["grade"] and "grade" in trace["seconds"]
+    trace["citations"] = {"P1": "c1", "P2": "c2"}
+    assert not grade(trace, question, FakeGrader(verdict((True, False))))["citation_exact"]
+
+
+def test_a_selector_is_a_question_id_a_type_or_a_document():
+    assert select(QUESTIONS, []) == QUESTIONS
+    assert [question["id"] for question in select(QUESTIONS, ["office_lease.pdf"])] == [
+        "exact-02", "paraphrase-05", "paraphrase-06", "two-04", "two-06", "table-01"]
+    picked = [question["id"] for question in select(QUESTIONS, ["arabic", "two-03", "none-02"])]
+    assert picked == ["two-03"] + [f"arabic-0{n}" for n in range(1, 8)] + ["none-02"]
+    assert select(QUESTIONS, ["no-such-thing"]) == []
+
+
+def test_flips_are_only_counted_for_questions_in_both_runs():
+    previous = {"a": {"correct": True}, "b": {"correct": False}, "c": {"correct": True}, "e": {"correct": True}}
+    current = {"a": {"correct": False}, "b": {"correct": True}, "c": {"correct": True}, "d": {"correct": False},
+               "e": {"error": "cut off"}}
+    assert flips(previous, current) == ["a: correct → wrong", "b: wrong → correct"]
+
+
+live = pytest.mark.skipif(not os.environ.get("OPENROUTER_API_KEY"), reason="needs OPENROUTER_API_KEY in .env")
+
+
+@live
+def test_live_the_grader_passes_a_right_answer_and_fails_a_wrong_one():
+    right = grade_answer(DEPOSIT, "On signing, the Tenant pays a security deposit of AZD 64,500 [P1].", PASSAGE)
+    assert right["correct"] and right["grounded"]
+    wrong = grade_answer(DEPOSIT, "On signing, the Tenant pays a security deposit of AZD 46,500 [P1].", PASSAGE)
+    assert not wrong["correct"]

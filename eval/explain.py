@@ -131,6 +131,27 @@ def show_answer(trace: dict) -> None:
               f"{verdict['sentence']}\n    {verdict['reason']}")
 
 
+def mark(value: bool | None) -> str:
+    """✓ or ✗, or — when a score doesn't apply."""
+    if value is None:
+        return "—"
+    return "✓" if value else "✗"
+
+
+def show_grade(trace: dict) -> None:
+    """Step 12's grade: the reference answer, the grader's verdict on each key fact, and the four scores."""
+    grade, golden = trace["grade"], trace["golden"]
+    title("Grade")
+    if golden["answers"]:
+        print(f"reference: {golden['reference']}")
+    for fact, verdict in zip(golden.get("key_facts", []), grade["facts"]):
+        found = "found" if verdict["found"] else "MISSING"
+        print(f"  {found}{', CONTRADICTED' if verdict['contradicted'] else ''}: {fact}")
+    print(f"correct {mark(grade['correct'])}, grounded {mark(grade['grounded'])}, "
+          f"citation exact {mark(grade['citation_exact'])}, refused {'yes' if grade['refused'] else 'no'}")
+    print(f"grader: {grade['reason']}")
+
+
 def show_diagnosis(diagnosis: dict) -> None:
     title("Diagnosis: ask in order, stop at the first no")
     for step in diagnosis["steps"]:
@@ -159,6 +180,8 @@ def show(trace: dict) -> None:
     show_journey(trace)
     show_stages(trace)
     show_answer(trace)
+    if "grade" in trace:
+        show_grade(trace)
     if "diagnosis" in trace:
         show_diagnosis(trace["diagnosis"])
     show_cost(trace)
