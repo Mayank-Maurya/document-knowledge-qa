@@ -1,0 +1,486 @@
+[
+  {
+    "id": "exact-01",
+    "question": "What does resolution BR-2026-09-04 approve?",
+    "reference": "It approves awarding the fit-out of the new office to Cobalt Interiors LLC for a fixed price of AZD 640,000, to be completed before the lease starts.",
+    "key_facts": [
+      "the fit-out of the new office",
+      "Cobalt Interiors LLC",
+      "a fixed price of AZD 640,000"
+    ],
+    "answer": "Resolution BR-2026-09-04 approved awarding the fit-out of the new office to Cobalt Interiors LLC for a fixed price of AZD 640,000, with completion required before the lease start date [P1]. Meera Pillai did not vote [P1].",
+    "passages": {
+      "P1": "board_minutes.docx, page 1\nMinutes of a Meeting of the Board of Directors > 6. Office fit-out contract\nResolution BR-2026-09-04: the board approved awarding the fit-out of the new office to Cobalt Interiors LLC for a fixed price of AZD 640,000, with completion required before the lease start date. Meera Pillai did not vote."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "All three key facts given; both sentences match the cited minutes passage."
+  },
+  {
+    "id": "exact-02",
+    "question": "Who are the landlord and the tenant under lease HL-2026-0381?",
+    "reference": "The landlord is Harbourline Properties LLC and the tenant is Qamar Lantern Trading LLC.",
+    "key_facts": [
+      "the landlord is Harbourline Properties LLC",
+      "the tenant is Qamar Lantern Trading LLC"
+    ],
+    "answer": "The Landlord is Harbourline Properties LLC and the Tenant is Qamar Lantern Trading LLC [P1].",
+    "passages": {
+      "P1": "office_lease.pdf, page 1\nLease of Commercial Office Premises\nLease number HL-2026-0381. This lease is made on 1 October 2026 between Harbourline Properties LLC (the \"Landlord\") and Qamar Lantern Trading LLC (the \"Tenant\")."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Both parties named as in the lease's opening line."
+  },
+  {
+    "id": "exact-03",
+    "question": "How much net interest can be deducted relative to adjusted EBITDA?",
+    "reference": "Above AZD 12 million, net interest expenditure is deductible only up to 30% of the business's adjusted EBITDA.",
+    "key_facts": [
+      "up to 30% of adjusted EBITDA",
+      "net interest up to AZD 12 million is always deductible"
+    ],
+    "answer": "Net interest expenditure of up to AZD 12 million in a tax period is always deductible [P1]. Above that amount, it is deductible only up to 30% of the business's adjusted EBITDA, meaning its taxable income before interest, tax, depreciation and amortisation [P1]. Interest that cannot be deducted in one period may be carried forward and deducted in the following ten tax periods [P1]. Banks and insurance providers are outside this limit [P1].",
+    "passages": {
+      "P1": "corporate_tax_guide.md, page 1\nAzuria Corporate Tax: A Short Guide for Businesses > 7. Limit on interest deductions\nNet interest expenditure of up to AZD 12 million in a tax period is always deductible. Above that amount, net interest expenditure is deductible only up to 30% of the business's adjusted EBITDA, meaning its taxable income before interest, tax, depreciation and amortisation. Interest that cannot be deducted in one period may be carried forward and deducted in the following ten tax periods. Banks and insurance providers are outside this limit."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Gives 30% of adjusted EBITDA above the AZD 12 million that is always deductible; every sentence is in the cited section 7."
+  },
+  {
+    "id": "exact-04",
+    "question": "What is the de minimis limit for non-qualifying revenue of a free zone person?",
+    "reference": "A free zone person's non-qualifying revenue must stay within 5% of total revenue or AZD 5 million, whichever is lower.",
+    "key_facts": [
+      "5% of total revenue",
+      "AZD 5 million",
+      "whichever is lower"
+    ],
+    "answer": "The de minimis limit is 5% of total revenue or AZD 5 million, whichever is lower [P1]. A free zone company keeps the 0% rate only while its non-qualifying revenue stays within this limit, along with meeting the other conditions [P1].",
+    "passages": {
+      "P1": "corporate_tax_guide.md, page 1\nAzuria Corporate Tax: A Short Guide for Businesses > 4. Free zone persons\nA company established in a designated free zone keeps the 0% rate on its qualifying income only while it meets all of these conditions:\n\n- it maintains adequate substance in the free zone, with enough full-time employees and operating expenses there for its activity;\n- it earns qualifying income, such as income from trading with other free zone persons or from exporting goods;\n- its non-qualifying revenue stays within the de minimis limit of 5% of total revenue or AZD 5 million, whichever is lower;\n- it prepares audited financial statements every year;\n- it has not elected to be taxed at the standard rates.\n\nA company that fails any condition loses the 0% rate for that tax period and the four tax periods that follow."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "5% of total revenue or AZD 5 million, whichever is lower, as in the cited conditions list."
+  },
+  {
+    "id": "exact-05",
+    "question": "Who holds passport number P7741920?",
+    "reference": "Daniel Okafor, the employee under the employment contract, holds passport number P7741920.",
+    "key_facts": [
+      "Daniel Okafor"
+    ],
+    "answer": "Daniel Okafor holds passport number P7741920 [P1].",
+    "passages": {
+      "P1": "employment_contract.docx, page 1\nEmployment Contract\nThis contract is made on 12 January 2026 between Saltmarsh Analytics FZ-LLC, licence number FZ-30418, of Office 1702, Innovation Tower, Capital District, Azuria (the \"Employer\"), and Daniel Okafor, holder of passport number P7741920 (the \"Employee\")."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Daniel Okafor, as in the contract's opening line."
+  },
+  {
+    "id": "exact-06",
+    "question": "What is the status of invoice INV-2026-0147?",
+    "reference": "Invoice INV-2026-0147 is unpaid. It was issued to client CL-0039 on 2026-08-05 for monthly bookkeeping, AZD 4,000 net plus AZD 200 VAT.",
+    "key_facts": [
+      "unpaid"
+    ],
+    "answer": "Invoice INV-2026-0147 is Unpaid [P1].",
+    "passages": {
+      "P1": "client_ledger.xlsx, page 2\nSheet: Invoices\n| Invoice | Client ID | Issue date | Service | Net (AZD) | VAT (AZD) | Status |\n| - | - | - | - | - | - | - |\n| INV-2026-0143 | CL-0005 | 2026-08-07 | VAT registration | 10500 | 525 | Unpaid |\n| INV-2026-0144 | CL-0013 | 2026-08-08 | Tax health check | 12000 | 600 | Unpaid |\n| INV-2026-0145 | CL-0019 | 2026-08-04 | Tax health check | 12000 | 600 | Overdue |\n| INV-2026-0146 | CL-0012 | 2026-08-08 | Payroll (per employee per month) | 3960 | 198 | Unpaid |\n| INV-2026-0147 | CL-0039 | 2026-08-05 | Bookkeeping (monthly) | 4000 | 200 | Unpaid |\n| INV-2026-0148 | CL-0002 | 2026-08-20 | Corporate tax return | 8500 | 425 | Paid |\n| INV-2026-0149 | CL-0004 | 2026-08-06 | Bookkeeping (monthly) | 4000 | 200 | Unpaid |\n| INV-2026-0150 | CL-0021 | 2026-08-24 | Payroll (per employee per month) | 4545 | 227.25 | Paid |\n| INV-2026-0151 | CL-0022 | 2026-08-07 | VAT return (quarterly) | 2200 | 110 | Paid |\n| INV-2026-0152 | CL-0020 | 2026-08-22 | Payroll (per employee per month) | 630 | 31.5 | Unpaid |\n| INV-2026-0153 | CL-0029 | 2026-08-06 | Voluntary disclosure | 9000 | 450 | Paid |"
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Unpaid, matching the INV-2026-0147 row in the cited Invoices sheet."
+  },
+  {
+    "id": "exact-07",
+    "question": "Which client has the ID CL-0027?",
+    "reference": "Client CL-0027 is Quill Logistics LLC, in Northern City.",
+    "key_facts": [
+      "Quill Logistics LLC"
+    ],
+    "answer": "CL-0027 is Quill Logistics LLC [P1]. It is in Northern City and is in the Transport sector [P1]. It has been a client since 2022 [P1].",
+    "passages": {
+      "P1": "client_ledger.xlsx, page 1\nSheet: Clients\n| Client ID | Client name | City | Sector | TRN | Partner | Client since |\n| - | - | - | - | - | - | - |\n| CL-0021 | Onyx Logistics LLC | Al Wadi | Transport | 100336476408576 | M. Osei | 2017 |\n| CL-0022 | Kestrel Printing LLC | Northern City | Media | 100531205687120 | M. Osei | 2016 |\n| CL-0023 | Basalt Software LLC | Northern City | Technology | 100540015909378 | S. Varga | 2019 |\n| CL-0024 | Onyx Motors LLC | Northern City | Automotive | 100575965182681 | S. Varga | 2019 |\n| CL-0025 | Dune Logistics LLC | Al Wadi | Transport | 100495078867786 | S. Varga | 2021 |\n| CL-0026 | Fennel Marine LLC | Northern City | Transport | 100190842513597 | L. Farouk | 2017 |\n| CL-0027 | Quill Logistics LLC | Northern City | Transport | 100356231378057 | L. Farouk | 2022 |\n| CL-0028 | Quill Textiles LLC | Eastbay | Retail | 100388545965519 | M. Osei | 2015 |\n| CL-0029 | Tamarind Textiles LLC | Northern City | Retail | 100685914913775 | M. Osei | 2024 |\n| CL-0030 | Russet Marine LLC | Eastbay | Transport | 100856453226022 | S. Varga | 2024 |"
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Quill Logistics LLC; city, sector and client-since year all match the cited row."
+  },
+  {
+    "id": "paraphrase-01",
+    "question": "How soon after a business is set up does it have to sign up with the tax office?",
+    "reference": "A taxable company must register for corporate tax within three months of its incorporation, even if it expects to pay no tax.",
+    "key_facts": [
+      "within three months of incorporation"
+    ],
+    "answer": "The passages give a registration deadline for corporate tax and a different rule for VAT [P1][P3].\n\nEvery taxable company must register for corporate tax within three months of its incorporation, even when it expects to pay no tax [P1].\n\nA business must register for VAT when the value of its taxable supplies and imports in the previous twelve months was more than AZD 375,000, or when it expects that value to be passed in the next thirty days [P3]. The application must be submitted within thirty days of the date on which the business became required to register [P3]. A business may register voluntarily when its supplies, imports or taxable expenses are more than AZD 187,500 [P3].\n\nA non-resident business that makes taxable supplies in Azuria must register from its first supply, whatever the value, unless the customer accounts for the VAT under the reverse charge [P3].",
+    "passages": {
+      "P1": "corporate_tax_guide.md, page 1\nAzuria Corporate Tax: A Short Guide for Businesses > 5. Registration, tax periods and deadlines\nEvery taxable company must register for corporate tax within three months of its incorporation, even when it expects to pay no tax. Companies that existed before the law took effect were given registration dates according to the month in which their trade licence was issued.\n\nThe tax period is the financial year of the business. For most businesses this is the Gregorian calendar year, but a business that prepares its accounts for another twelve-month period can use that period instead.\n\nThe corporate tax return must be filed, and any tax due paid, within nine months of the end of the tax period. A return for the calendar year 2026 is therefore due by 30 September 2027. There are no advance or instalment payments during the year.",
+      "P3": "vat_guide.docx, page 1\nValue Added Tax: A Guide for Registered Businesses > 2. When a business must register\nA business must register for VAT when the value of its taxable supplies and imports in the previous twelve months was more than AZD 375,000, or when it expects that value to be passed in the next thirty days. The application must be submitted within thirty days of the date on which the business became required to register.\n\nA business may register voluntarily when its supplies, imports or taxable expenses are more than AZD 187,500. A non-resident business that makes taxable supplies in Azuria must register from its first supply, whatever the value, unless the customer accounts for the VAT under the reverse charge."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Gives the three-month corporate tax deadline; the extra VAT rules are accurate and come from the cited VAT passage."
+  },
+  {
+    "id": "paraphrase-03",
+    "question": "How much holiday does the engineer get?",
+    "reference": "The employee gets thirty working days of paid annual leave in each calendar year, in addition to public holidays.",
+    "key_facts": [
+      "thirty working days of paid annual leave a year"
+    ],
+    "answer": "The Employee is entitled to thirty working days of paid annual leave in each calendar year, in addition to public holidays [P2]. Leave dates must be agreed with the manager [P2]. Up to ten unused days may be carried into the next year, and any other unused leave is lost unless the Employer asked the Employee not to take it [P2]. The documents don't say whether the Employee in this contract is an engineer [P2].",
+    "passages": {
+      "P2": "employment_contract.docx, page 1\nEmployment Contract > 8. Annual leave\nThe Employee is entitled to thirty working days of paid annual leave in each calendar year, in addition to public holidays. Leave dates must be agreed with the manager. Up to ten unused days may be carried into the next year; any other unused leave is lost unless the Employer asked the Employee not to take it."
+    },
+    "correct": false,
+    "grounded": true,
+    "note": "Close call: thirty working days is right, but the last sentence says the documents don't say the Employee is an engineer, which contradicts clause 1 (Senior Data Engineer); it is grounded only as a true statement that the cited passage is silent."
+  },
+  {
+    "id": "paraphrase-04",
+    "question": "Can the engineer join a rival straight after quitting?",
+    "reference": "No. For twelve months after employment ends, the employee may not work for, or provide services to, a competitor of the employer in Azuria.",
+    "key_facts": [
+      "for twelve months after employment ends",
+      "may not work for or provide services to a competitor in Azuria"
+    ],
+    "answer": "The employment contract bars the Employee from working for, or providing services to, a competitor of the Employer in Azuria for twelve months after employment ends [P1]. So if this contract applies, joining a rival in Azuria straight after quitting would not be allowed [P1]. The Employee also may not approach any client of the Employer with whom they worked in the last year of employment [P1]. The documents don't say whether the engineer is the Employee under this contract, or whether the rival would be in Azuria [P1].",
+    "passages": {
+      "P1": "employment_contract.docx, page 1\nEmployment Contract > 16. Restriction after employment\nFor twelve months after employment ends, the Employee shall not work for, or provide services to, a competitor of the Employer in Azuria, and shall not approach any client of the Employer with whom the Employee worked in the last year of employment."
+    },
+    "correct": false,
+    "grounded": true,
+    "note": "Close call: both key facts are there, but the answer says the documents don't say whether the engineer is the Employee, which contradicts clause 1 (Senior Data Engineer); the other sentences match the cited clause 16."
+  },
+  {
+    "id": "paraphrase-05",
+    "question": "How much money must the occupier hand over upfront as a guarantee?",
+    "reference": "The tenant must pay a security deposit of AZD 64,500 on signing, equal to three months' rent for the first lease year.",
+    "key_facts": [
+      "a security deposit of AZD 64,500"
+    ],
+    "answer": "The Tenant must pay a security deposit of AZD 64,500 on signing [P3]. This equals three months' rent for the first lease year [P3].",
+    "passages": {
+      "P3": "office_lease.pdf, page 1\n6. Security deposit\nOn signing, the Tenant shall pay a security deposit of AZD 64,500, equal to three months' rent for the first lease year. The Landlord shall return the deposit, without interest, within thirty days after the end of the lease, less any amounts owed by the Tenant for unpaid rent, service charge or damage beyond fair wear and tear."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "AZD 64,500 on signing, equal to three months' first-year rent, as in the cited clause 6."
+  },
+  {
+    "id": "paraphrase-08",
+    "question": "What happens to our secret papers if the talks end?",
+    "reference": "Within fifteen days after the agreement ends, or after a written request, the recipient must return or destroy all documents and materials containing confidential information and confirm this in writing.",
+    "key_facts": [
+      "they must be returned or destroyed",
+      "within fifteen days",
+      "after a written request from the Discloser or after the agreement ends"
+    ],
+    "answer": "If the agreement ends, the Recipient must return or destroy all documents and materials containing Confidential Information within fifteen days, and confirm this in writing signed by an officer [P1]. The same duty applies within fifteen days after a written request from the Discloser [P1]. The Recipient may keep one archive copy where required by law or by its document retention policy, and that copy remains subject to this agreement [P1]. The Recipient's duties under clause 6 continue for five years after the agreement ends, and for trade secrets, including recipes, for as long as the information remains a trade secret [P5].",
+    "passages": {
+      "P1": "nda.md, page 1\nMutual Non-Disclosure Agreement > 6. Return and destruction\nWithin fifteen days after a written request from the Discloser, or after this agreement ends, the Recipient shall return or destroy all documents and materials containing Confidential Information and confirm this in writing signed by an officer. The Recipient may keep one archive copy where required by law or by its document retention policy, and that copy remains subject to this agreement.",
+      "P5": "nda.md, page 1\nMutual Non-Disclosure Agreement > 11. Survival\nThe Recipient's duties under clauses 4, 5 and 6 continue for five years after this agreement ends, and for trade secrets, including recipes, for as long as the information remains a trade secret."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Returned or destroyed within fifteen days, with both triggers and the archive-copy exception from clause 6 and the survival period from clause 11."
+  },
+  {
+    "id": "paraphrase-09",
+    "question": "Are we allowed to poach the other side's people?",
+    "reference": "No. For twelve months after the date of the agreement, neither party may directly or indirectly solicit for employment an employee of the other party it dealt with for the purpose; general job advertisements are not a breach.",
+    "key_facts": [
+      "neither party may solicit the other's employees for employment",
+      "for twelve months after the date of the agreement"
+    ],
+    "answer": "For twelve months after the date of the agreement, neither Party may directly or indirectly solicit for employment any employee of the other Party with whom it had contact in connection with the Purpose [P2]. General job advertisements not aimed at the other Party's staff are not a breach [P2]. The Discloser is entitled to seek an injunction or other court order to stop a threatened or actual breach of the agreement, in addition to any other remedy [P3]. The documents don't say what applies once the twelve months have passed [P2].",
+    "passages": {
+      "P2": "nda.md, page 1\nMutual Non-Disclosure Agreement > 7. No solicitation\nFor twelve months after the date of this agreement, neither Party shall directly or indirectly solicit for employment any employee of the other Party with whom it had contact in connection with the Purpose. General job advertisements not aimed at the other Party's staff are not a breach.",
+      "P3": "nda.md, page 1\nMutual Non-Disclosure Agreement > 10. Remedies\nThe Parties agree that damages alone may not be an adequate remedy for a breach of this agreement, and that the Discloser is entitled to seek an injunction or other court order to stop a threatened or actual breach, in addition to any other remedy."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Both key facts present; the injunction sentence is in the cited Remedies clause and the closing gap statement is true."
+  },
+  {
+    "id": "two-01",
+    "question": "What is the employee's total fixed monthly pay, including allowances?",
+    "reference": "AZD 41,500 a month: a basic salary of AZD 32,000, a housing allowance of AZD 8,000 and a transport allowance of AZD 1,500.",
+    "key_facts": [
+      "basic salary of AZD 32,000 a month",
+      "housing allowance of AZD 8,000 a month",
+      "transport allowance of AZD 1,500 a month",
+      "AZD 41,500 a month in total"
+    ],
+    "answer": "The contract gives a housing allowance of AZD 8,000 per month and a transport allowance of AZD 1,500 per month [P1]. Together the two allowances come to AZD 9,500 per month [P1]. The documents don't say what the basic salary is, so the total fixed monthly pay cannot be given [P1].",
+    "passages": {
+      "P1": "employment_contract.docx, page 1\nEmployment Contract > 7. Allowances and benefits\nIn addition to the basic salary, the Employer shall pay a housing allowance of AZD 8,000 per month and a transport allowance of AZD 1,500 per month. The Employer provides private health insurance for the Employee, the Employee's spouse and up to three children, and one return economy flight ticket to the Employee's home country each year."
+    },
+    "correct": false,
+    "grounded": true,
+    "note": "Leaves out the AZD 32,000 basic salary and the AZD 41,500 total and wrongly says the documents don't give the salary (clause 5 does); the AZD 9,500 allowance sum is right and shown as worked out."
+  },
+  {
+    "id": "two-02",
+    "question": "How many days a year of fully paid leave does the employee get for holidays and for illness?",
+    "reference": "Thirty working days of paid annual leave each year, and, after probation, the first fifteen days of sick leave each year on full pay.",
+    "key_facts": [
+      "thirty working days of paid annual leave",
+      "fifteen days of sick leave on full pay"
+    ],
+    "answer": "The Employee gets thirty working days of paid annual leave in each calendar year, in addition to public holidays [P1]. For illness, the Employee is entitled after probation to up to ninety days of sick leave each year, supported by a medical certificate [P2]. Only the first fifteen of those days are on full pay [P2]. The next thirty days are on half pay, and the remaining days are unpaid [P2].",
+    "passages": {
+      "P1": "employment_contract.docx, page 1\nEmployment Contract > 8. Annual leave\nThe Employee is entitled to thirty working days of paid annual leave in each calendar year, in addition to public holidays. Leave dates must be agreed with the manager. Up to ten unused days may be carried into the next year; any other unused leave is lost unless the Employer asked the Employee not to take it.",
+      "P2": "employment_contract.docx, page 1\nEmployment Contract > 9. Sick leave\nAfter probation the Employee is entitled to up to ninety days of sick leave each year, supported by a medical certificate: the first fifteen days on full pay, the next thirty days on half pay, and the remaining days unpaid."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Thirty working days of annual leave and fifteen full-pay sick days, each cited to the right clause."
+  },
+  {
+    "id": "two-03",
+    "question": "How long does the NDA last, and how long do the confidentiality duties continue after it ends?",
+    "reference": "The NDA lasts two years from its date, and the recipient's confidentiality duties continue for five years after it ends (for trade secrets, as long as they remain trade secrets).",
+    "key_facts": [
+      "the agreement lasts two years",
+      "the confidentiality duties continue for five years after it ends"
+    ],
+    "answer": "The NDA continues for two years from the date written above [P3]. Either Party may end it earlier by giving thirty days' written notice to the other [P3]. The Recipient's duties under clauses 4, 5 and 6 continue for five years after the agreement ends [P2]. For trade secrets, including recipes, those duties continue for as long as the information remains a trade secret [P2].",
+    "passages": {
+      "P2": "nda.md, page 1\nMutual Non-Disclosure Agreement > 11. Survival\nThe Recipient's duties under clauses 4, 5 and 6 continue for five years after this agreement ends, and for trade secrets, including recipes, for as long as the information remains a trade secret.",
+      "P3": "nda.md, page 1\nMutual Non-Disclosure Agreement > 8. Term and termination\nThis agreement starts on the date written above and continues for two years. Either Party may end it earlier by giving thirty days' written notice to the other."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Two years, and five years after it ends, plus the early-ending and trade-secret details, all in the cited clauses."
+  },
+  {
+    "id": "two-04",
+    "question": "How much will the tenant pay in rent and service charge for the first lease year?",
+    "reference": "In the first lease year the rent is AZD 258,000 and the service charge is AZD 38,700 (AZD 18 per square foot on 2,150 square feet), AZD 296,700 in total.",
+    "key_facts": [
+      "rent of AZD 258,000",
+      "service charge of AZD 38,700"
+    ],
+    "answer": "The deposit of AZD 64,500 equals three months' rent for the first lease year [P1]. Four times that amount is AZD 258,000, so the first-year rent works out to AZD 258,000 by simple calculation from the deposit [P1]. The service charge for the first lease year is AZD 18 per square foot per year [P2]. Rent is paid in four equal instalments in advance on the first day of each quarter [P4]. The service charge is paid quarterly with the rent [P2]. The documents don't say how many square feet the premises cover, so they don't give the total service charge or the combined total [P2].",
+    "passages": {
+      "P1": "office_lease.pdf, page 1\n6. Security deposit\nOn signing, the Tenant shall pay a security deposit of AZD 64,500, equal to three months' rent for the first lease year. The Landlord shall return the deposit, without interest, within thirty days after the end of the lease, less any amounts owed by the Tenant for unpaid rent, service charge or damage beyond fair wear and tear.",
+      "P2": "office_lease.pdf, page 1\n5. Service charge\nIn addition to rent, the Tenant shall pay a service charge for the maintenance, security, cleaning and air conditioning of the common parts of Tower B, at AZD 18 per square foot per year for the first lease year. After that it is adjusted each year to actual cost, but by no more than 5% a year. The service charge is paid quarterly with the rent.",
+      "P4": "office_lease.pdf, page 1\n3. Rent\nThe Tenant shall pay the annual rent shown in the schedule below, in four equal instalments in advance on the first day of each quarter. Rent increases by 3% at the start of each lease year."
+    },
+    "correct": false,
+    "grounded": true,
+    "note": "Rent of AZD 258,000 is right (correctly worked out as four times the deposit), but the AZD 38,700 service charge is missing and the answer wrongly says the documents don't give the floor area (2,150 sq ft in clause 1)."
+  },
+  {
+    "id": "two-05",
+    "question": "What is the deadline to register for corporate tax, and what is the penalty for missing it?",
+    "reference": "A company must register within three months of its incorporation, and the penalty for failing to register in time is AZD 10,000.",
+    "key_facts": [
+      "within three months of incorporation",
+      "a penalty of AZD 10,000"
+    ],
+    "answer": "Every taxable company must register for corporate tax within three months of its incorporation, even when it expects to pay no tax [P4]. Companies that existed before the law took effect were given registration dates according to the month in which their trade licence was issued [P4]. The penalty for failure to register for corporate tax within the time limit is AZD 10,000 [P3].",
+    "passages": {
+      "P3": "penalties_schedule.pdf, page 1\nPart A: Registration and records\n| Code | Breach | Penalty |\n| - | - | - |\n| A1 | Failure to register for corporate tax within the time limit | AZD 10,000 |\n| A2 | Failure to register for VAT within the time limit | AZD 20,000 |\n| A3 | Failure to apply for deregistration within the time limit | AZD 1,000 for each month of delay, up to AZD 10,000 |\n| A4 | Failure to keep the required records and documents | AZD 10,000 for the first breach and AZD 20,000 for each repeated breach |\n| A5 | Failure to tell the Authority about a change in registration details | AZD 5,000 for the first breach and AZD 15,000 for each repeated breach |",
+      "P4": "corporate_tax_guide.md, page 1\nAzuria Corporate Tax: A Short Guide for Businesses > 5. Registration, tax periods and deadlines\nEvery taxable company must register for corporate tax within three months of its incorporation, even when it expects to pay no tax. Companies that existed before the law took effect were given registration dates according to the month in which their trade licence was issued.\n\nThe tax period is the financial year of the business. For most businesses this is the Gregorian calendar year, but a business that prepares its accounts for another twelve-month period can use that period instead.\n\nThe corporate tax return must be filed, and any tax due paid, within nine months of the end of the tax period. A return for the calendar year 2026 is therefore due by 30 September 2027. There are no advance or instalment payments during the year."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Three months and AZD 10,000, each cited to the right document."
+  },
+  {
+    "id": "two-06",
+    "question": "Who did the board authorise to sign the new office lease, and how much is the security deposit under that lease?",
+    "reference": "The board authorised the CFO to sign the lease, and the security deposit under it is AZD 64,500.",
+    "key_facts": [
+      "the CFO",
+      "a security deposit of AZD 64,500"
+    ],
+    "answer": "The board authorised the CFO to sign the lease [P2]. The security deposit is AZD 64,500, equal to three months' rent for the first lease year [P1].",
+    "passages": {
+      "P1": "office_lease.pdf, page 1\n6. Security deposit\nOn signing, the Tenant shall pay a security deposit of AZD 64,500, equal to three months' rent for the first lease year. The Landlord shall return the deposit, without interest, within thirty days after the end of the lease, less any amounts owed by the Tenant for unpaid rent, service charge or damage beyond fair wear and tear.",
+      "P2": "board_minutes.docx, page 1\nMinutes of a Meeting of the Board of Directors > 5. New office lease\nThe CFO reported on the negotiations for new premises. Resolution BR-2026-09-03: the board approved entering into a five-year lease of Unit 1204, Tower B, Marina Business Park, with Harbourline Properties LLC, on the terms presented, and authorised the CFO to sign it. The move is planned for January 2027."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "The CFO and AZD 64,500, each cited to the right document."
+  },
+  {
+    "id": "table-01",
+    "question": "What is the annual rent in the third lease year?",
+    "reference": "The annual rent in the third lease year (2029) is AZD 273,712, paid in quarterly instalments of AZD 68,428.",
+    "key_facts": [
+      "AZD 273,712"
+    ],
+    "answer": "The annual rent in the third lease year, 1 January 2029 to 31 December 2029, is AZD 273,712 [P1].",
+    "passages": {
+      "P1": "office_lease.pdf, page 1\n3. Rent\n| Lease year | Period | Annual rent (AZD) | Quarterly instalment (AZD) |\n| - | - | - | - |\n| 1 | 1 January 2027 to 31 December 2027 | 258,000 | 64,500 |\n| 2 | 1 January 2028 to 31 December 2028 | 265,740 | 66,435 |\n| 3 | 1 January 2029 to 31 December 2029 | 273,712 | 68,428 |\n| 4 | 1 January 2030 to 31 December 2030 | 281,924 | 70,481 |\n| 5 | 1 January 2031 to 31 December 2031 | 290,381 | 72,595.25 |"
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "AZD 273,712 for 2029, as in the cited rent table."
+  },
+  {
+    "id": "table-02",
+    "question": "What is the hotel limit per night in Paris?",
+    "reference": "Paris is a Category B city, with a hotel limit of AZD 800 per night.",
+    "key_facts": [
+      "AZD 800 per night"
+    ],
+    "answer": "Paris is a Category B city, and the hotel limit there is AZD 800 per night [P1]. Hotel costs are reimbursed up to this limit, including taxes and breakfast [P2].",
+    "passages": {
+      "P1": "expense_policy.md, page 1\nTravel and Expense Policy > 3. Hotels and daily allowance\n| City category | Examples | Hotel limit per night | Daily allowance |\n| - | - | - | - |\n| Category A | London, New York, Singapore, Zurich | AZD 1,100 | AZD 420 |\n| Category B | Paris, Mumbai, Istanbul, Riyadh | AZD 800 | AZD 330 |\n| Category C | All other cities abroad | AZD 550 | AZD 250 |\n| Home country | Any city in Azuria | AZD 450 | AZD 150 |",
+      "P2": "expense_policy.md, page 1\nTravel and Expense Policy > 3. Hotels and daily allowance\nHotel costs are reimbursed up to the nightly limits below, including taxes and breakfast. The daily allowance covers meals, local transport and tips, and is paid without receipts."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "AZD 800 for Category B; the taxes-and-breakfast line is in the cited intro sentence."
+  },
+  {
+    "id": "table-03",
+    "question": "Who must approve an expense claim of AZD 12,000?",
+    "reference": "A claim of AZD 12,000 falls in the AZD 5,001 to AZD 25,000 band, so the head of department approves it.",
+    "key_facts": [
+      "the head of department"
+    ],
+    "answer": "The head of department must approve a claim of AZD 12,000, since it falls in the AZD 5,001 to AZD 25,000 band [P3]. Nobody may approve their own claim or a claim from someone who approves theirs [P5].",
+    "passages": {
+      "P3": "expense_policy.md, page 1\nTravel and Expense Policy > 7. Approval limits\n| Claim amount | Approver |\n| - | - |\n| Up to AZD 5,000 | Line manager |\n| AZD 5,001 to AZD 25,000 | Head of department |\n| Above AZD 25,000 | Chief Financial Officer |",
+      "P5": "expense_policy.md, page 1\nTravel and Expense Policy > 7. Approval limits\nNobody may approve their own claim or a claim from someone who approves theirs."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Head of department for the AZD 5,001 to 25,000 band; the self-approval rule is in the cited passage."
+  },
+  {
+    "id": "table-04",
+    "question": "What is the hourly rate for transfer pricing documentation?",
+    "reference": "Transfer pricing documentation is billed at AZD 900 an hour, with fixed fees from AZD 35,000.",
+    "key_facts": [
+      "AZD 900 an hour"
+    ],
+    "answer": "The hourly rate for transfer pricing documentation is AZD 900 [P1].",
+    "passages": {
+      "P1": "client_ledger.xlsx, page 3\nSheet: Fee rates\n| Service | Hourly rate (AZD) | Fixed fee from (AZD) |\n| - | - | - |\n| Corporate tax return | 650 | 8500 |\n| VAT return (quarterly) | 450 | 2200 |\n| Transfer pricing documentation | 900 | 35000 |\n| Tax health check | 750 | 12000 |\n| VAT registration | 400 | 3500 |\n| Voluntary disclosure | 850 | 9000 |\n| Bookkeeping (monthly) | 300 | 4000 |\n| Payroll (per employee per month) | Not charged hourly | 45 |"
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "AZD 900 an hour from the cited Fee rates sheet."
+  },
+  {
+    "id": "table-05",
+    "question": "What is the penalty for not showing prices including VAT?",
+    "reference": "Under code C2, failing to show prices inclusive of VAT carries a penalty of AZD 15,000.",
+    "key_facts": [
+      "AZD 15,000"
+    ],
+    "answer": "The penalty for failing to show prices inclusive of VAT is AZD 15,000 [P1].",
+    "passages": {
+      "P1": "penalties_schedule.pdf, page 2\nPart C: Invoices and prices\n| Code | Breach | Penalty |\n| - | - | - |\n| C2 | Failure to show prices inclusive of VAT | AZD 15,000 |\n| C3 | Failure to show the tax registration number on a tax invoice | AZD 2,500 per invoice |"
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "AZD 15,000, the C2 penalty in the cited table."
+  },
+  {
+    "id": "table-06",
+    "question": "What is the fine for filing a corporate tax return late?",
+    "reference": "Under code B1, AZD 500 for each month or part month in the first twelve months, then AZD 1,000 for each month or part month after that.",
+    "key_facts": [
+      "AZD 500 for each month or part month in the first twelve months",
+      "AZD 1,000 for each month or part month after that"
+    ],
+    "answer": "The fine is AZD 500 for each month or part month in the first twelve months, then AZD 1,000 for each month or part month after that [P1].",
+    "passages": {
+      "P1": "penalties_schedule.pdf, page 1\nPart B: Returns and payment\n| Code | Breach | Penalty |\n| - | - | - |\n| B1 | Late filing of a corporate tax return | AZD 500 for each month or part month in the first twelve months, then AZD 1,000 for each month or part month after that |\n| B2 | Late filing of a VAT return | AZD 1,000 for the first breach and AZD 2,000 for each repeated breach |\n| B3 | Late payment of tax due | 14% a year of the unpaid tax, calculated monthly from the day after the due date |\n| B4 | Incorrect return corrected by voluntary disclosure before an audit is notified | 1% of the tax difference for each month since the return was due, up to 50% |\n| B5 | Incorrect return found by the Authority in an audit | 15% of the tax difference, plus 1% for each month since the return was due |"
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Both tiers of the B1 penalty given exactly as in the cited table."
+  },
+  {
+    "id": "arabic-01",
+    "question": "What documents must be attached to a corporate tax registration application?",
+    "reference": "The application, made online through the Authority's portal, must include a valid copy of the trade licence, a copy of the authorised signatory manager's passport and ID card, the memorandum or articles of association, proof of the applicant's authority to act for the company such as a power of attorney, and the company's registered address and contact details.",
+    "key_facts": [
+      "a valid copy of the trade licence",
+      "a copy of the authorised signatory's passport and ID card",
+      "the memorandum or articles of association",
+      "proof of the applicant's authority, such as a power of attorney",
+      "the registered address and contact details"
+    ],
+    "answer": "The application is submitted electronically through the Authority's portal, and these documents must be attached [P1]. One is a valid copy of the commercial licence [P1]. Another is a copy of the passport and the ID card of the manager authorised to sign [P1]. The company's incorporation contract or articles of association is also required [P1]. The applicant must also attach proof of authority for the person submitting on the company's behalf, such as a power of attorney [P1]. Finally, the company's registered address and contact details must be included [P1].",
+    "passages": {
+      "P1": "arabic_tax_registration.docx, page 1\nدليل التسجيل في ضريبة الشركات > المستندات المطلوبة\nيقدم طلب التسجيل إلكترونياً عبر بوابة الهيئة، ويجب أن ترفق به المستندات التالية:\n\n- نسخة سارية من الرخصة التجارية.\n- نسخة من جواز سفر المدير المفوض بالتوقيع وبطاقة هويته.\n- عقد التأسيس أو النظام الأساسي للشركة.\n- ما يثبت صلاحية الشخص الذي يقدم الطلب نيابة عن الشركة، مثل التوكيل.\n- عنوان الشركة المسجل وبيانات الاتصال بها."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "All five documents listed, each a faithful translation of the cited Arabic list."
+  },
+  {
+    "id": "arabic-03",
+    "question": "How many digits does a tax registration number have?",
+    "reference": "The tax registration number has fifteen digits.",
+    "key_facts": [
+      "fifteen digits"
+    ],
+    "answer": "The tax registration number has fifteen digits [P1]. The authority issues it to the company, together with an electronic registration certificate, when the application is approved [P1].",
+    "passages": {
+      "P1": "arabic_tax_registration.docx, page 1\nدليل التسجيل في ضريبة الشركات > رقم التسجيل الضريبي\nعند الموافقة على الطلب تصدر الهيئة للشركة رقم تسجيل ضريبي مكوناً من خمسة عشر رقماً، وشهادة تسجيل إلكترونية. ويجب ذكر هذا الرقم في الإقرارات الضريبية وفي جميع المراسلات مع الهيئة."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Fifteen digits; the certificate detail is in the cited passage."
+  },
+  {
+    "id": "arabic-04",
+    "question": "What share of a subsidiary must the parent company own to form a tax group?",
+    "reference": "The parent company must own at least 95% of each subsidiary's capital and voting rights.",
+    "key_facts": [
+      "at least 95%"
+    ],
+    "answer": "The parent company must own at least ninety-five percent of the capital of each subsidiary and of the voting rights in it [P1]. The other conditions are that all the companies have the same financial year and that none of them is a qualifying person in a free zone or an exempt entity [P1].",
+    "passages": {
+      "P1": "arabic_tax_registration.docx, page 1\nدليل التسجيل في ضريبة الشركات > المجموعة الضريبية\nيجوز لشركة أم وشركاتها التابعة المقيمة أن تطلب معاملتها كمجموعة ضريبية واحدة تقدم إقراراً واحداً. ويشترط لذلك أن تملك الشركة الأم خمسة وتسعين بالمئة على الأقل من رأس مال كل شركة تابعة ومن حقوق التصويت فيها، وأن تكون لجميع الشركات السنة المالية نفسها، وألا تكون أي منها شخصاً مؤهلاً في منطقة حرة أو جهة معفاة."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "At least 95% of capital and voting rights; the other conditions are translated correctly from the cited passage."
+  },
+  {
+    "id": "arabic-05",
+    "question": "Within how many days must a company report a change of name or address to the Authority?",
+    "reference": "Within twenty days of the change.",
+    "key_facts": [
+      "within twenty days of the change"
+    ],
+    "answer": "A company must report a change of name or registered address to the Authority within twenty days of the date of the change [P1]. The same period applies to a change of activity or ownership, and the report is made by updating the data on the electronic portal [P1].",
+    "passages": {
+      "P1": "arabic_tax_registration.docx, page 1\nدليل التسجيل في ضريبة الشركات > تعديل البيانات\nيجب على الشركة إبلاغ الهيئة بأي تغيير في اسمها أو عنوانها المسجل أو نشاطها أو ملكيتها خلال عشرين يوماً من تاريخ التغيير، وذلك من خلال تعديل البيانات في البوابة الإلكترونية."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Twenty days; the activity, ownership and portal details are in the cited passage."
+  },
+  {
+    "id": "arabic-06",
+    "question": "When must a company that has stopped trading apply to deregister?",
+    "reference": "It must apply to deregister within three months of the date it stopped trading.",
+    "key_facts": [
+      "within three months of stopping"
+    ],
+    "answer": "A company that has stopped trading, or has been liquidated or dissolved, must submit its deregistration application within three months of the date it stopped [P1]. The Authority approves deregistration only after all due tax returns have been filed and all taxes and penalties up to the date of stopping have been paid [P1].",
+    "passages": {
+      "P1": "arabic_tax_registration.docx, page 1\nدليل التسجيل في ضريبة الشركات > إلغاء التسجيل\nيجب على الشركة التي توقفت عن ممارسة أعمالها، أو التي تمت تصفيتها أو حلها، أن تقدم طلب إلغاء التسجيل خلال ثلاثة أشهر من تاريخ التوقف. ولا توافق الهيئة على إلغاء التسجيل إلا بعد تقديم جميع الإقرارات الضريبية المستحقة وسداد جميع الضرائب والغرامات حتى تاريخ التوقف."
+    },
+    "correct": true,
+    "grounded": true,
+    "note": "Three months from stopping; the approval condition is translated correctly from the cited passage."
+  }
+]

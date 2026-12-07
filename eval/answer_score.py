@@ -2,6 +2,7 @@
 
     python -m eval.answer_score                          # all 48 eval questions
     python -m eval.answer_score office_lease.pdf table   # only some: a question id, a type, or a document name
+    python -m eval.answer_score check-judge [file]       # the grader against hand grades (eval/answer_grades.json)
 
 Each question goes through the whole pipeline with a trace (step 11), and its answer gets four scores:
 - correct: it states every key fact in eval/questions.json and contradicts none (the grader model decides);
@@ -18,6 +19,7 @@ import sys
 import time
 from collections import defaultdict
 from datetime import datetime
+from pathlib import Path
 
 import httpx
 
@@ -32,6 +34,8 @@ from eval.trace import RUNS, record_calls, run, save
 
 JUDGE_MODEL = "anthropic/claude-haiku-5.5"    # grades the answers: cheap, and its own constant so it can be swapped
 MAX_GRADE_TOKENS = 3000       # Haiku 5.5 reasons before replying, and that counts too
+EVAL = Path(__file__).parent
+LABELS = EVAL / "answer_grades.json"          # answers graded by hand, to check the grader against
 
 GRADER_RULES = """You grade an answer to a question about a set of documents.
 
@@ -169,7 +173,40 @@ def previous_run() -> dict[str, dict]:
     return json.loads(summaries[-1].read_text())["questions"] if summaries else {}
 
 
+def check_judge(path: Path, model: Model = call_model) -> tuple[dict[str, list[bool]], list[str]]:
+    """Grade the hand-graded answers in the file again, and count how often the grader agrees on correct and on
+    grounded. Each entry has id, answer, passages (marker -> text), and your correct, grounded and note.
+    Returns the agreements and the disagreements, and prints them."""
+    questions = {question["id"]: question for question in json.loads((EVAL / "questions.json").read_text())}
+    labels = json.loads(path.read_text())
+    ungraded = [label["id"] for label in labels if "correct" not in label or "grounded" not in label]
+    if ungraded:
+        sys.exit(f"Grade these by hand first (correct, grounded and a note): {', '.join(ungraded)}")
+    agreed, disagreements = {"correct": [], "grounded": []}, []
+    for label in labels:
+        result = grade_answer(questions[label["id"]], label["answer"], label["passages"], model)
+        for score in ("correct", "grounded"):
+            if result[score] is None or label[score] is None:      # a refusal has nothing to be grounded
+                continue
+            agreed[score].append(result[score] == label[score])
+            if result[score] != label[score]:
+                disagreements.append(f"{label['id']} {score}: you said {label[score]}, the grader {result[score]}\n"
+                                     f"    you: {label.get('note', '')}\n    grader: {result['reason']}")
+    for score, agreements in agreed.items():
+        print(f"{score}: the grader agrees with you on {sum(agreements)} of {len(agreements)}")
+    print("\n".join(disagreements))
+    return agreed, disagreements
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["check-judge"]:
+        path = Path(sys.argv[2]) if len(sys.argv) > 2 else LABELS
+        if not path.exists():
+            sys.exit(f"No hand grades yet: {path}")
+        check_judge(path)
+        print(f"\n{usage['calls']} grader calls, ${usage['cost']:.4f}")
+        sys.exit()
+
     documents = load_documents()
     chunks = [chunk for document in documents for chunk in chunk_document(document)]
     by_id, names = {chunk.id: chunk for chunk in chunks}, {document.id: document.name for document in documents}

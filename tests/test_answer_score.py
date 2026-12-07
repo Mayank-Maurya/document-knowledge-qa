@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from eval.answer_score import JUDGE_MODEL, flips, grade, grade_answer, select
+from eval.answer_score import JUDGE_MODEL, check_judge, flips, grade, grade_answer, select
 from shapes import Chunk
 
 QUESTIONS = json.loads((Path(__file__).parent.parent / "eval" / "questions.json").read_text())
@@ -111,6 +111,25 @@ def test_flips_are_only_counted_for_questions_in_both_runs():
     current = {"a": {"correct": False}, "b": {"correct": True}, "c": {"correct": True}, "d": {"correct": False},
                "e": {"error": "cut off"}}
     assert flips(previous, current) == ["a: correct → wrong", "b: wrong → correct"]
+
+
+def test_check_judge_counts_agreement_and_lists_each_disagreement(tmp_path):
+    # The shape of the file sent to the labeller, with the labeller's grades added.
+    labels = [{"id": "paraphrase-05", "question": DEPOSIT["question"], "reference": DEPOSIT["reference"],
+               "key_facts": DEPOSIT["key_facts"], "answer": "The deposit is AZD 64,500 [P1].", "passages": PASSAGE,
+               "correct": True, "grounded": True, "note": ""},
+              {"id": "paraphrase-06", "question": NOTICE["question"], "reference": NOTICE["reference"],
+               "key_facts": NOTICE["key_facts"], "answer": "It may end on 31 December 2029 [P1].", "passages": PASSAGE,
+               "correct": False, "grounded": False, "note": "leaves out the notice; P1 is the deposit"}]
+    path = tmp_path / "answer_grades.json"
+    path.write_text(json.dumps(labels))
+    # check_judge reads the key facts from questions.json, so the fake finds every one of them.
+    all_found = [(True, False)] * len(BY_ID["paraphrase-06"]["key_facts"])
+    grader = FakeGrader(verdict((True, False)), verdict(*all_found, grounded=False))
+    agreed, disagreements = check_judge(path, grader)
+    assert agreed == {"correct": [True, False], "grounded": [True, True]}
+    assert disagreements == ["paraphrase-06 correct: you said False, the grader True\n"
+                             "    you: leaves out the notice; P1 is the deposit\n    grader: because"]
 
 
 live = pytest.mark.skipif(not os.environ.get("OPENROUTER_API_KEY"), reason="needs OPENROUTER_API_KEY in .env")
