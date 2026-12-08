@@ -8,8 +8,12 @@ The documents in eval/documents/ and the questions in eval/questions.json are ma
 Each answer is stored as a document name and an exact quote, not a chunk id, so the chunker can change:
 the quote is looked up in the parsed text to get its character range.
 
-Follow-up questions (type follow_up) are left out: "And in the third year?" means nothing without the turns before
-it, and making it standalone is the rewrite's job (step 13), which needs a model. eval.answer_score scores them.
+A worked-out answer (type table_math: a count or a sum, step 15) has no quote. It names the sheets it is worked out
+from instead, and its range is each sheet's characters.
+
+Two kinds of question are left out here, and eval.answer_score scores them: follow-ups (type follow_up), because
+"And in the third year?" means nothing without the turns before it and making it standalone is the rewrite's job
+(step 13), which needs a model; and worked-out answers, because no passage holds them.
 """
 import json
 import time
@@ -45,19 +49,34 @@ def answer_range(document: Document, quote: str) -> Range:
     return document.id, start, start + len(quote)
 
 
+def sheet_range(document: Document, sheet: str) -> Range:
+    """Where a sheet of a spreadsheet is in the document's text. Fails loudly if there is no such sheet."""
+    if sheet not in document.sheets():
+        raise ValueError(f"no sheet named {sheet!r} in {document.name}")
+    return document.id, *document.sheets()[sheet]
+
+
 def load_questions(documents: list[Document]) -> list[dict]:
-    """The golden questions, each with a 'ranges' list: one Range per answer passage (empty if unanswerable)."""
+    """The golden questions, each with a 'ranges' list: one Range per answer passage or sheet (empty if
+    unanswerable)."""
     by_name = {document.name: document for document in documents}
     questions = json.loads((EVAL / "questions.json").read_text())
     for question in questions:
-        question["ranges"] = [answer_range(by_name[answer["document"]], answer["quote"])
+        question["ranges"] = [answer_range(by_name[answer["document"]], answer["quote"]) if "quote" in answer
+                              else sheet_range(by_name[answer["document"]], answer["sheet"])
                               for answer in question["answers"]]
     return questions
 
 
+def computed(question: dict) -> bool:
+    """Is the answer worked out from whole sheets (a count or a sum, step 15), not quoted from a passage?"""
+    return any("sheet" in answer for answer in question["answers"])
+
+
 def searchable(question: dict) -> bool:
-    """Can search be scored on this question as it is typed? Not a follow-up: it needs the turns before it."""
-    return not question.get("history")
+    """Can search be scored on this question as it is typed? Not a follow-up, which needs the turns before it, and
+    not a worked-out answer, which no passage holds."""
+    return not question.get("history") and not computed(question)
 
 
 def overlaps(chunk: Chunk, answer: Range) -> bool:
@@ -120,7 +139,8 @@ if __name__ == "__main__":
     documents = load_documents()
     chunks = [chunk for document in documents for chunk in chunk_document(document)]
     questions = [question for question in load_questions(documents) if searchable(question)]
-    print(f"{len(documents)} documents, {len(chunks)} chunks, {len(questions)} questions, follow-ups left out "
+    print(f"{len(documents)} documents, {len(chunks)} chunks, {len(questions)} questions, follow-ups and worked-out "
+          f"answers left out "
           f"(parsed in {time.perf_counter() - started:.1f} s)")
 
     started = time.perf_counter()

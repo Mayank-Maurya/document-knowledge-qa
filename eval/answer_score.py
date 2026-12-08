@@ -3,7 +3,7 @@
     python -m eval.answer_score                          # every eval question
     python -m eval.answer_score office_lease.pdf table   # only some: a question id, a type, or a document name
     python -m eval.answer_score --no-rewrite follow_up   # search each question as typed, as before step 13
-    python -m eval.answer_score --agent multi_hop        # the agent loop (step 14) instead of one search
+    python -m eval.answer_score --agent multi_hop        # the agent loop (step 14), with the tables tool (15)
     python -m eval.answer_score check-judge [file]       # the grader against hand grades (eval/answer_grades.json)
 
 Each question goes through the whole pipeline with a trace (step 11), and its answer gets four scores:
@@ -27,6 +27,7 @@ import httpx
 
 from answer.ask import build_search
 from answer.model import Model, call_model, usage
+from answer.tables import Tables
 from answer.writer import is_refusal
 from chunking.chunker import chunk_document
 from eval.diagnose import chunks_of, diagnose, gold_rank, ranges_found
@@ -237,6 +238,7 @@ if __name__ == "__main__":
         sys.exit(f"Nothing matches {', '.join(unknown)}: use a question id, a type or a document name.")
     questions = select(questions, selectors)
     search = build_search(chunks)
+    tables = Tables(sorted((EVAL / "documents").iterdir()), documents) if mode == "agent" else None
     previous, folder = previous_run(mode), RUNS / f"{datetime.now():%Y-%m-%d-%H%M%S}-{mode}"
 
     results = {}
@@ -246,7 +248,7 @@ if __name__ == "__main__":
         try:
             if mode == "agent":
                 trace = run_agent(question["question"], search, documents, by_id, golden=question,
-                                  history=question.get("history", []))
+                                  history=question.get("history", []), tables=tables)
             else:
                 trace = run(question["question"], search, by_id, names, golden=question,
                             history=question.get("history", []), rewrite_question=mode == "rewrite")

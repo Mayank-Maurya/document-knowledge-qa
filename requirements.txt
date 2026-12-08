@@ -2,3 +2,4 @@ docling==2.151.1
 pytest
 httpx
 python-dotenv
+duckdb

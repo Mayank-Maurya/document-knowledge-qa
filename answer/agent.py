@@ -6,6 +6,8 @@ until the model answers in text or a stopping rule makes it answer from what it 
 same marker check (step 9) and checker (step 10) as a one-search answer.
 
     python -m answer.ask --agent "Who takes over from the person who signed the office lease for the tenant?"
+
+With spreadsheets among the files, it also gets the tables tool (step 15): SQL on every sheet.
 """
 import json
 from typing import Callable
@@ -13,6 +15,7 @@ from typing import Callable
 from answer.checker import check_answer
 from answer.citations import MARKER, cite
 from answer.model import WRITER_MODEL, Model, ToolModel, call_model, call_with_tools, usage
+from answer.tables import Tables
 from answer.writer import CONTEXT_BUDGET, INSTRUCTIONS, MAX_ANSWER_TOKENS, passage
 from shapes import Answer, Chunk, Document, Hit
 
@@ -32,6 +35,9 @@ You don't see any passages yet: find them with the tools.
 - list_documents(): the documents, their pages, and the sheet on each page of a spreadsheet.
 Each passage comes with a marker such as [P3], numbered across the whole conversation: cite those. When one fact tells you what to look for next, search for that. Answer as soon as the passages answer the question."""
 
+TABLE_RULES = """
+For a spreadsheet, use query_table(sql) to count, add up, filter or join its rows: never count or add up rows by reading them. A query's result is a passage with its own marker: cite it."""
+
 FINISH = "You have no tool steps left. Answer now from the passages you have, following every rule."
 
 
@@ -47,6 +53,13 @@ TOOLS = [tool("search", "The best passages for a query, from all the documents."
               document={"type": "string", "description": "the document's name, as list_documents gives it"},
               pages={"type": "array", "items": {"type": "integer"}, "description": "page numbers, from 1"}),
          tool("list_documents", "The documents' names and pages, and the sheet on each page of a spreadsheet.")]
+
+
+def query_tool(tables: Tables) -> dict:
+    """The tables tool (step 15). Its description holds every table's columns and first rows, to write SQL from."""
+    return tool("query_table", "Run one read-only SQL SELECT (DuckDB) on these spreadsheet tables. Include _row when "
+                "you list rows, so the answer can point to them. A mistake comes back as the result: fix the query and "
+                "try again.\n\n" + tables.describe(), sql={"type": "string", "description": "one SELECT statement"})
 
 
 def list_documents(documents: list[Document]) -> str:
@@ -71,13 +84,16 @@ def read(name: str, pages: list, documents: list[Document], chunks: list[Chunk])
 
 
 def answer(question: str, search: Callable[..., list[Hit]], documents: list[Document], by_id: dict[str, Chunk],
-           history: list[dict] = (), model: ToolModel = call_with_tools, judge: Model = call_model,
-           trace: dict | None = None) -> Answer:
+           history: list[dict] = (), tables: Tables | None = None, model: ToolModel = call_with_tools,
+           judge: Model = call_model, trace: dict | None = None) -> Answer:
     """Let the model search, read and list until it answers, then check the markers and every cited sentence.
-    history is the earlier turns of a conversation. Given a trace, each tool call goes in trace["steps"], each search
-    in trace["searches"], every passage shown in trace["passages"], and the step count and stop reason in
-    trace["agent"]."""
+    history is the earlier turns of a conversation; tables the spreadsheets' sheets, which add the tables tool. A query
+    result is added to by_id as a chunk, so its citation is mapped and checked like any other. Given a trace, each tool
+    call goes in trace["steps"], each search in trace["searches"], every passage shown in trace["passages"], and the
+    step count and stop reason in trace["agent"]."""
     names = {document.id: document.name for document in documents}
+    with_tables = bool(tables and tables.tables)
+    tools = TOOLS + [query_tool(tables)] if with_tables else TOOLS
     shown = []          # chunk ids in the order the model first saw them: [P1] is shown[0]
 
     def show(chunks: list[Chunk]) -> tuple[str, str]:
@@ -110,6 +126,14 @@ def answer(question: str, search: Callable[..., list[Hit]], documents: list[Docu
             return text, note
         if name == "list_documents":
             return list_documents(documents), f"{len(documents)} documents"
+        if name == "query_table" and with_tables and isinstance(arguments.get("sql"), str):
+            found = tables.query(arguments["sql"])
+            if isinstance(found, str):
+                return found, found
+            by_id[found.id] = found
+            text, note = show([found])
+            rows = sum(line.startswith("|") for line in found.text.splitlines()) - 2      # less the header and its rule
+            return text, f"{note}: {rows} row{'s' if rows != 1 else ''}"
         mistake = f"{name} is not a tool, or its arguments are wrong: {json.dumps(arguments)}"
         return mistake, mistake
 
@@ -119,10 +143,11 @@ def answer(question: str, search: Callable[..., list[Hit]], documents: list[Docu
 
     earlier = "".join(f"Earlier question: {turn['question']}\nEarlier answer: {MARKER.sub('', turn['answer'])}\n\n"
                       for turn in history)
-    messages = [{"role": "system", "content": RULES}, {"role": "user", "content": f"{earlier}Question: {question}"}]
+    messages = [{"role": "system", "content": RULES + (TABLE_RULES if with_tables else "")},
+                {"role": "user", "content": f"{earlier}Question: {question}"}]
     started = usage["prompt_tokens"] + usage["completion_tokens"]
     steps, stop = 0, "it answered"
-    reply = model(WRITER_MODEL, messages, MAX_ANSWER_TOKENS, TOOLS)
+    reply = model(WRITER_MODEL, messages, MAX_ANSWER_TOKENS, tools)
     while reply.get("tool_calls"):
         steps += 1
         messages.append(reply)
@@ -147,7 +172,7 @@ def answer(question: str, search: Callable[..., list[Hit]], documents: list[Docu
             messages.append({"role": "user", "content": FINISH})
             reply = {"role": "assistant", "content": without_tools(WRITER_MODEL, messages, MAX_ANSWER_TOKENS)}
             break
-        reply = model(WRITER_MODEL, messages, MAX_ANSWER_TOKENS, TOOLS)
+        reply = model(WRITER_MODEL, messages, MAX_ANSWER_TOKENS, tools)
 
     if trace is not None:
         trace["passages"] = {f"P{number}": chunk_id for number, chunk_id in enumerate(shown, start=1)}

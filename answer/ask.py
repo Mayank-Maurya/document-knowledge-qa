@@ -5,7 +5,8 @@
     python -m answer.ask --agent "Who takes over from the person who signed the lease?"   # the agent (step 14)
 
 Rewrite (step 13) -> search (hybrid + rerank) -> write (step 8) -> cite (step 9) -> check (step 10). With --agent,
-the model searches, reads and lists the files itself until it can answer (step 14), and is cited and checked the same.
+the model searches, reads and lists the files itself until it can answer (step 14), and queries the spreadsheets with
+SQL (step 15); its answer is cited and checked the same way.
 """
 import sys
 import time
@@ -18,6 +19,7 @@ from answer.checker import check_answer
 from answer.citations import write_cited
 from answer.model import Model, call_model, usage
 from answer.rewrite import rewrite
+from answer.tables import Tables
 from answer.writer import CONTEXT_BUDGET
 from chunking.chunker import chunk_document
 from parsing.parser import Parser
@@ -106,7 +108,10 @@ if __name__ == "__main__":
     search = build_search(chunks)
 
     started = time.perf_counter()
-    answer = agent.answer(question, search, documents, by_id) if use_agent else ask(question, search, by_id, names)
+    if use_agent:
+        answer = agent.answer(question, search, documents, by_id, tables=Tables(paths, documents))
+    else:
+        answer = ask(question, search, by_id, names)
     show(answer, by_id, names)
     print(f"\n{time.perf_counter() - started:.1f} s, {usage['calls']} model calls, {usage['prompt_tokens']:,} tokens in, "
           f"{usage['completion_tokens']:,} out, ${usage['cost']:.4f}")

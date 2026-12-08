@@ -3,9 +3,13 @@
 For an eval question, ask the plan's eight questions in order and stop at the first "no". Each "no" names the
 step to fix. A question with several answer passages needs every one, so a partial result reads "1 of 2". A question
 that was rewritten into parts (step 13) ran several searches: a chunk counts as found if any of them found it.
+
+A worked-out answer (a count or a sum, step 15) has no quote, so the steps about chunks don't apply ("—"); instead,
+step 5 asks whether a query on its sheets reached the writer, and a wrong answer blames the agent's SQL or the writer.
 """
+from answer.tables import QUERY
 from answer.writer import is_refusal
-from eval.score import Range, overlaps
+from eval.score import Range, computed, overlaps
 from shapes import Chunk
 
 # The eight questions, in order, each with the step to blame when its answer is "no".
@@ -19,6 +23,9 @@ QUESTIONS = [
     ("Is the citation on the right passage?", "citations (9)"),
     ("Did the checker judge it correctly?", "checker (10)"),
 ]
+# For a worked-out answer, the steps that fail mean something else.
+COMPUTED_CAUSES = {5: "the tables tool (15): no query on the sheet reached the writer",
+                   6: "the agent's SQL (15) or the writer (8): read the query and its result"}
 
 
 def chunks_of(trace: dict) -> dict[str, Chunk]:
@@ -55,7 +62,8 @@ def result(found: int, total: int) -> str:
 
 def walk(trace: dict, question: dict, grade: dict | None):
     """Answer the eight questions in order, one (result, note) at a time. The result is "yes", "no", a partial
-    "1 of 2", or "?" when it can't be told without a grade (step 12); "?" doesn't stop the walk."""
+    "1 of 2", "?" when it can't be told without a grade (step 12), or "—" when it doesn't apply; "?" and "—" don't
+    stop the walk."""
     ranges, chunks = question["ranges"], chunks_of(trace)
     refused = is_refusal(trace["answer"])
     if not ranges:
@@ -66,6 +74,22 @@ def walk(trace: dict, question: dict, grade: dict | None):
             yield "no", "no document answers it, but the writer answered"
         return
     yield "yes", "it is an eval question with an answer"
+    markers = [marker for marker, chunk_id in trace["passages"].items() if ranges_found(ranges, [chunk_id], chunks)]
+    if computed(question):
+        yield "yes", "it is worked out from whole sheets, which are in the parsed text"
+        yield "—", "a worked-out answer has no quote for a chunk to hold"
+        yield "—", "search returns passages, and no passage holds a worked-out answer"
+        queries = [marker for marker, chunk_id in trace["passages"].items() if QUERY in chunk_id]
+        found = ranges_found(ranges, [trace["passages"][marker] for marker in queries], chunks)
+        yield result(found, len(ranges)), (f"query results shown as {', '.join(queries)}" if found
+                                           else "no query on the sheet was shown")
+    else:
+        yield from searched_steps(trace, ranges, chunks, markers)
+    yield from answered_steps(trace, ranges, chunks, markers, grade, refused)
+
+
+def searched_steps(trace: dict, ranges: list[Range], chunks: dict[str, Chunk], markers: list[str]):
+    """Steps 2 to 5 for a quoted answer: the parsed text, the chunk, the searches, the prompt."""
     yield "yes", "its quote was found in the parsed text"          # load_questions stops with an error otherwise
 
     whole = sum(any(chunk.doc_id == doc_id and chunk.start <= start and end <= chunk.end for chunk in chunks.values())
@@ -89,9 +113,12 @@ def walk(trace: dict, question: dict, grade: dict | None):
             rank = gold_rank(trace, "reranked", [answer])
             where = f"reranked to {rank}, not among the {len(shown)} shown" if rank else "not in the fused top 50"
             lost.append(where if len(ranges) == 1 else f"quote {number} {where}")
-    markers = [marker for marker, chunk_id in trace["passages"].items() if ranges_found(ranges, [chunk_id], chunks)]
     yield result(len(ranges) - len(lost), len(ranges)), "; ".join(lost) or f"shown as {', '.join(markers)}"
 
+
+def answered_steps(trace: dict, ranges: list[Range], chunks: dict[str, Chunk], markers: list[str], grade: dict | None,
+                   refused: bool):
+    """Steps 6 to 8: the answer, its citations, the checker."""
     if grade:
         yield ("yes" if grade["correct"] else "no"), grade["reason"]
     elif refused:
@@ -122,10 +149,12 @@ def diagnose(trace: dict, question: dict, grade: dict | None = None) -> dict:
     for number, (answer, note) in enumerate(walk(trace, question, grade), start=1):
         text, cause = QUESTIONS[number - 1]
         steps.append({"number": number, "question": text, "result": answer, "note": note})
-        if answer not in ("yes", "?"):
-            if number == 4 and trace.get("rewrite", {}).get("question", trace["question"]) != trace["question"]:
+        if answer not in ("yes", "?", "—"):
+            if computed(question):
+                cause = COMPUTED_CAUSES.get(number, cause)
+            elif number == 4 and trace.get("rewrite", {}).get("question", trace["question"]) != trace["question"]:
                 cause += ", or the rewrite changed the question (13)"
-            if number in (4, 5) and "agent" in trace:
+            if number in (4, 5) and "agent" in trace and not computed(question):
                 cause += ", or the agent searched for the wrong thing or stopped too early (14)"
             return {"steps": steps, "stop": number, "cause": cause}
     return {"steps": steps, "stop": None, "cause": "nothing failed"}

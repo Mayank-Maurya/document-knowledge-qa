@@ -82,7 +82,8 @@ def show_question(trace: dict) -> None:
     if not golden:
         return
     for answer, (_, start, end) in zip(golden["answers"], golden["ranges"]):
-        print(f'  the answer is in {answer["document"]}, characters {start} to {end}: "{answer["quote"][:100]}"')
+        what = f'"{answer["quote"][:100]}"' if "quote" in answer else f"worked out from the sheet {answer['sheet']}"
+        print(f"  the answer is in {answer['document']}, characters {start} to {end}: {what}")
     if not golden["answers"]:
         print('  no document answers it: the right reply is "The documents don\'t say."')
 

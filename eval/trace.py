@@ -23,6 +23,7 @@ from answer.ask import build_search, retrieve
 from answer.checker import check_answer
 from answer.citations import write_cited
 from answer.model import Model, ToolModel, call_model, call_with_tools, usage
+from answer.tables import Tables
 from answer.writer import CONTEXT_BUDGET
 from chunking.chunker import chunk_document
 from eval.diagnose import diagnose
@@ -83,13 +84,14 @@ def run(question: str, search: Callable[..., list], by_id: dict[str, Chunk], nam
 
 def run_agent(question: str, search: Callable[..., list], documents: list[Document], by_id: dict[str, Chunk],
               model: ToolModel = call_with_tools, judge: Model = call_model, golden: dict | None = None,
-              history: list[dict] = ()) -> dict:
+              history: list[dict] = (), tables: Tables | None = None) -> dict:
     """Answer the question with the agent loop (step 14) and return the trace: every model call, each tool it ran,
-    each search among them, and every passage it was shown."""
+    each search among them, and every passage it was shown. tables adds the tables tool (step 15)."""
     trace = {"question": question, "golden": golden, "seconds": {}, "calls": [], "searches": [], "steps": []}
     started = time.perf_counter()
-    answer = agent.answer(question, search, documents, by_id, history, model=record_calls(model, trace, "agent"),
-                          judge=record_calls(judge, trace, "check"), trace=trace)
+    answer = agent.answer(question, search, documents, by_id, history, tables,
+                          model=record_calls(model, trace, "agent"), judge=record_calls(judge, trace, "check"),
+                          trace=trace)
     # The searches add up their own stages' seconds; the rest is the agent's: its model calls, its other tools and
     # the checker.
     trace["seconds"]["agent"] = time.perf_counter() - started - sum(trace["seconds"].values())

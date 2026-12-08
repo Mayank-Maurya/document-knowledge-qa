@@ -1,7 +1,7 @@
 import pytest
 
 from chunking.chunker import chunk_document
-from eval.score import answer_range, load_documents, load_questions, overlaps, score, searchable
+from eval.score import answer_range, load_documents, load_questions, overlaps, score, searchable, sheet_range
 from shapes import Chunk, Document, Hit
 
 
@@ -99,6 +99,16 @@ def test_every_golden_answer_is_found_once_and_sits_inside_a_chunk():
             # Separate facts, or one fact leading to the next: no one chunk may hold them all.
             holders = [{chunk.id for chunk in chunks if overlaps(chunk, answer)} for answer in golden["ranges"]]
             assert not set.intersection(*holders), golden["id"]
+
+
+def test_a_worked_out_answer_is_left_out_of_search_scoring_and_its_range_is_its_sheet():
+    assert not searchable({"question": "How many invoices are overdue?",
+                           "answers": [{"document": "ledger.xlsx", "sheet": "Invoices"}]})
+    clients, invoices = "## Sheet: Clients\n\n| ID |\n\n", "## Sheet: Invoices\n\n| Invoice |\n\n"
+    document = Document(id="ledger", name="ledger.xlsx", text=clients + invoices, page_starts=[0, len(clients)])
+    assert sheet_range(document, "Invoices") == ("ledger", len(clients), len(clients + invoices))
+    with pytest.raises(ValueError, match="no sheet named 'Fees' in ledger.xlsx"):
+        sheet_range(document, "Fees")
 
 
 def test_follow_ups_are_left_out_of_search_scoring():

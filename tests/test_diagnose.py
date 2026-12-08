@@ -25,7 +25,8 @@ def make_trace(keyword=(2,), vector=(), fused=(2,), reranked=(2,), cited=("P1",)
 
 
 def question(*ranges) -> dict:
-    return {"id": "q", "type": "paraphrase", "ranges": list(ranges)}
+    return {"id": "q", "type": "paraphrase", "answers": [{"document": "d", "quote": "..."}] * len(ranges),
+            "ranges": list(ranges)}
 
 
 def stop(trace: dict, gold: dict, grade: dict | None = None) -> tuple:
@@ -138,3 +139,23 @@ def test_a_search_miss_after_the_rewrite_changed_the_question_also_blames_the_re
     assert diagnose(missed, question(IN_C2))["cause"] == "search (3, 5), or the rewrite changed the question (13)"
     lost = make_trace(keyword=(5, 2), fused=(5,), reranked=(5,)) | {"rewrite": missed["rewrite"]}
     assert diagnose(lost, question(IN_C2))["cause"] == "ranking (6, 7) or the context budget (8)"
+
+
+def test_a_worked_out_answer_skips_the_chunk_steps_and_needs_a_query_on_its_sheet():
+    worked_out = {"id": "q", "type": "table_math", "answers": [{"document": "d", "sheet": "Invoices"}],
+                  "ranges": [("d", 1000, 2000)]}                    # the sheet: chunks c10 to c19
+    rows_only = make_trace(keyword=(12,), fused=(12,), reranked=(12,))       # one search found a row, but no query ran
+    diagnosis = diagnose(rows_only, worked_out, {"correct": False, "grounded": True, "reason": "it counted 3 rows"})
+    assert [step["result"] for step in diagnosis["steps"]] == ["yes", "yes", "—", "—", "no"]
+    assert (diagnosis["stop"], diagnosis["cause"]) == (5, "the tables tool (15): no query on the sheet reached the writer")
+
+    queried = make_trace(keyword=(12,), fused=(12,), reranked=(12,), cited=())
+    queried["passages"]["P2"] = "d-sql-1a2b3c4d"
+    queried["chunks"] = CHUNKS | {"d-sql-1a2b3c4d": asdict(Chunk(id="d-sql-1a2b3c4d", doc_id="d", start=1000, end=2000,
+                                                                 page=1, heading="Query on Invoices", table_header="",
+                                                                 text="SQL: SELECT count(*) FROM invoices"))}
+    queried["citations"] = {"P2": "d-sql-1a2b3c4d"}
+    wrong = diagnose(queried, worked_out, {"correct": False, "grounded": True, "reason": "said 36, not 37"})
+    assert wrong["steps"][4]["note"] == "query results shown as P2"
+    assert (wrong["stop"], wrong["cause"]) == (6, "the agent's SQL (15) or the writer (8): read the query and its result")
+    assert diagnose(queried, worked_out, RIGHT)["stop"] is None
