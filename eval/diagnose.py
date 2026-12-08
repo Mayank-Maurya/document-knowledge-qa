@@ -76,6 +76,8 @@ def walk(trace: dict, question: dict, grade: dict | None):
         yield result(whole, len(ranges)), "a quote is split across chunks"
 
     searched = [hit["chunk_id"] for search in trace["searches"] for stage in ("keyword", "vector") for hit in search[stage]]
+    if "agent" in trace:            # the agent also finds chunks by reading whole pages (step 14)
+        searched += list(trace["passages"].values())
     keyword, vector = gold_rank(trace, "keyword", ranges), gold_rank(trace, "vector", ranges)
     note = f"best rank: keyword {keyword or '—'}, vector {vector or '—'}"
     yield result(ranges_found(ranges, searched, chunks), len(ranges)), note
@@ -123,5 +125,7 @@ def diagnose(trace: dict, question: dict, grade: dict | None = None) -> dict:
         if answer not in ("yes", "?"):
             if number == 4 and trace.get("rewrite", {}).get("question", trace["question"]) != trace["question"]:
                 cause += ", or the rewrite changed the question (13)"
+            if number in (4, 5) and "agent" in trace:
+                cause += ", or the agent searched for the wrong thing or stopped too early (14)"
             return {"steps": steps, "stop": number, "cause": cause}
     return {"steps": steps, "stop": None, "cause": "nothing failed"}

@@ -1,4 +1,6 @@
-"""One call to a language model through OpenRouter, written out by hand: a POST request with JSON in and JSON out."""
+"""One call to a language model through OpenRouter, written out by hand: a POST request with JSON in and JSON out.
+
+Step 14 adds tools: the same request with tool definitions, and the reply may be a request to run some of them."""
 import os
 import sys
 from pathlib import Path
@@ -18,15 +20,19 @@ load_dotenv(Path(__file__).parent.parent / ".env")      # reads OPENROUTER_API_K
 # Running totals for this run, added to by every call. "cost" is in US dollars, as OpenRouter reports it.
 usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost": 0.0}
 Model = Callable[[str, list[dict], int], str]    # (model name, messages, max_tokens) -> reply; tests pass a fake
+ToolModel = Callable[[str, list[dict], int, list[dict]], dict]    # the same plus tools -> the assistant's message
 
 
-def call_model(model: str, messages: list[dict], max_tokens: int) -> str:
-    """Send a conversation to the model and return the text of its reply."""
+def call_with_tools(model: str, messages: list[dict], max_tokens: int, tools: list[dict] = ()) -> dict:
+    """Send a conversation, and the tools the model may ask for, and return the assistant's message: its text in
+    "content", or the tools it wants run in "tool_calls" (each with an id, a name and its arguments as a JSON
+    string), or both. Tools are definitions in OpenAI's shape, which OpenRouter accepts. Given no tools, the model can
+    only answer in text, even when the conversation holds earlier tool calls (tried on OpenRouter, 8 Dec 2026)."""
     key = os.environ.get("OPENROUTER_API_KEY")
     if not key:
         sys.exit("No OpenRouter key: create a file named .env in the repo folder containing OPENROUTER_API_KEY=...")
-    response = httpx.post(URL, headers={"Authorization": f"Bearer {key}"},
-                          json={"model": model, "messages": messages, "max_tokens": max_tokens}, timeout=120)
+    request = {"model": model, "messages": messages, "max_tokens": max_tokens} | ({"tools": tools} if tools else {})
+    response = httpx.post(URL, headers={"Authorization": f"Bearer {key}"}, json=request, timeout=120)
     if response.is_error:
         raise RuntimeError(f"OpenRouter said {response.status_code}: {response.text}")
     reply = response.json()
@@ -34,11 +40,18 @@ def call_model(model: str, messages: list[dict], max_tokens: int) -> str:
     for name in ("prompt_tokens", "completion_tokens", "cost"):
         usage[name] += reply["usage"][name]
     choice = reply["choices"][0]
+    message = choice["message"]
     # The model's hidden reasoning counts toward max_tokens, so a reply can stop half-written or come back empty.
-    # Fail loudly: a half-written answer would otherwise be cited and checked as if it were whole.
-    if not choice["message"]["content"] or choice.get("finish_reason") == "length":
+    # Fail loudly: a half-written answer would otherwise be cited and checked as if it were whole. A reply that only
+    # asks for tools has no text, and that is not empty.
+    if not (message.get("content") or message.get("tool_calls")) or choice.get("finish_reason") == "length":
         raise RuntimeError(f"{model} ran out of tokens before finishing its reply (max_tokens={max_tokens})")
-    return choice["message"]["content"]
+    return message
+
+
+def call_model(model: str, messages: list[dict], max_tokens: int) -> str:
+    """Send a conversation to the model and return the text of its reply."""
+    return call_with_tools(model, messages, max_tokens)["content"]
 
 
 if __name__ == "__main__":

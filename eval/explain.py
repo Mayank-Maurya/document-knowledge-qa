@@ -5,9 +5,12 @@
    marker it was shown to the writer under. ★ marks the chunks that hold the answer. When there were several
    searches (one per part of the question), each chunk's best rank in any of them.
 3. Each search's top 10 in each stage, with the start of each chunk's text.
-4. The prompt sent to the writer, its reply (and the retry, if there was one), the citations and the checker.
+4. The prompt sent to the writer, its reply (and the retry, if there was one), the citations and the checker. For
+   the agent (step 14): its instructions, then each step, with the tools it ran and what they returned.
 5. The diagnosis, then the time, tokens and cost.
 """
+import json
+
 from answer.writer import is_refusal
 from eval.diagnose import chunks_of, gold_chunks
 from shapes import Chunk
@@ -115,18 +118,39 @@ def show_stages(trace: dict) -> None:
                 print(f"{'':<16}{snippet(chunk)}")
 
 
-def show_answer(trace: dict) -> None:
-    """The writer's prompt and reply, the citations and the checker's verdicts."""
-    chunks, names, gold = chunks_of(trace), trace["documents"], gold_chunks(trace)
-    writes = [call for call in trace["calls"] if call["step"] == "write"]
-    title("The prompt sent to the writer")
-    for message in writes[0]["messages"]:
+def show_agent(trace: dict) -> None:
+    """The agent's instructions and question, then each of its model calls: the tools it asked for, with their
+    arguments and a short result, or the text it answered with."""
+    calls = [call for call in trace["calls"] if call["step"] == "agent"]
+    title("The agent's instructions and question")
+    for message in calls[0]["messages"][:2]:
         print(f"[{message['role']}]\n{message['content']}\n")
-    title("The writer's reply")
-    print(writes[0]["reply"])
-    if len(writes) > 1:
-        title("Its markers broke the rules, so the writer was asked once more")
-        print(writes[1]["messages"][-1]["content"] + "\n\nReply:\n" + writes[1]["reply"])
+    title(f"Agent steps: {trace['agent']['steps']} with tools, stopped because {trace['agent']['stop']}")
+    for number, call in enumerate(calls, start=1):
+        print(f"{number}. {call['seconds']:.1f} s, {call['prompt_tokens']:,} tokens in, {call['completion_tokens']:,} out,"
+              f" ${call['cost']:.4f}")
+        if not call["reply"].get("tool_calls"):
+            print("   answered: " + call["reply"]["content"].replace("\n", "\n   "))
+        for step in trace["steps"]:
+            if step["step"] == number:          # step n's tools were asked for by call n
+                print(f"   {step['tool']}({json.dumps(step['arguments'], ensure_ascii=False)}) → {step['result']}")
+
+
+def show_answer(trace: dict) -> None:
+    """The writer's prompt and reply (or the agent's steps), the citations and the checker's verdicts."""
+    chunks, names, gold = chunks_of(trace), trace["documents"], gold_chunks(trace)
+    if "agent" in trace:
+        show_agent(trace)
+    else:
+        writes = [call for call in trace["calls"] if call["step"] == "write"]
+        title("The prompt sent to the writer")
+        for message in writes[0]["messages"]:
+            print(f"[{message['role']}]\n{message['content']}\n")
+        title("The writer's reply")
+        print(writes[0]["reply"])
+        if len(writes) > 1:
+            title("Its markers broke the rules, so the writer was asked once more")
+            print(writes[1]["messages"][-1]["content"] + "\n\nReply:\n" + writes[1]["reply"])
 
     title("Citations")
     for marker, chunk_id in trace["citations"].items():

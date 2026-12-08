@@ -19,11 +19,15 @@ Rules:
 7. Answer in English, in short plain sentences: no headings, lists or bold text."""
 
 
+def passage(number: int, chunk: Chunk, names: dict[str, str]) -> str:
+    """One passage as the model sees it: its marker, where it comes from (document and page), then its text, whose
+    first line is its heading."""
+    return f"[P{number}] {names[chunk.doc_id]}, page {chunk.page}\n{chunk.search_text}"
+
+
 def build_prompt(question: str, chunks: list[Chunk], names: dict[str, str]) -> list[dict]:
     """The messages sent to the model: the rules, then the numbered passages, then the question last."""
-    # Each passage says where it comes from (document and page); its first line is its heading.
-    passages = "\n\n".join(f"[P{number}] {names[chunk.doc_id]}, page {chunk.page}\n{chunk.search_text}"
-                           for number, chunk in enumerate(chunks, start=1))
+    passages = "\n\n".join(passage(number, chunk, names) for number, chunk in enumerate(chunks, start=1))
     return [{"role": "system", "content": INSTRUCTIONS},
             {"role": "user", "content": f"Passages:\n\n{passages}\n\nQuestion: {question}"}]
 

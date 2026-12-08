@@ -6,7 +6,8 @@
 
 A trace is a plain dict, saved as JSON under eval/runs/: the question's rewrite (step 13), the hits of each stage of
 every search run, the passages shown to the writer, every model call (the exact messages, the reply, seconds, tokens
-and cost), the citations, the checker's verdicts and the seconds each stage took. It keeps every chunk it mentions, so a saved trace can be shown on its
+and cost), the citations, the checker's verdicts and the seconds each stage took. An agent's trace (step 14) also has
+each tool it ran, with the arguments and a short result. It keeps every chunk it mentions, so a saved trace can be shown on its
 own. For an eval question it also keeps the question with its answer ranges, and the diagnosis.
 """
 import json
@@ -17,17 +18,18 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
+from answer import agent
 from answer.ask import build_search, retrieve
 from answer.checker import check_answer
 from answer.citations import write_cited
-from answer.model import Model, call_model, usage
+from answer.model import Model, ToolModel, call_model, call_with_tools, usage
 from answer.writer import CONTEXT_BUDGET
 from chunking.chunker import chunk_document
 from eval.diagnose import diagnose
 from eval.explain import STAGES, show
 from eval.score import load_questions, overlaps
 from parsing.parser import Parser
-from shapes import Chunk, Verdict
+from shapes import Answer, Chunk, Document, Verdict
 
 EVAL = Path(__file__).parent
 RUNS = EVAL / "runs"        # git ignores this folder
@@ -36,11 +38,12 @@ RUNS = EVAL / "runs"        # git ignores this folder
 def record_calls(model: Model, trace: dict, step: str) -> Model:
     """The same model, but every call is added to trace["calls"]: what was sent, the reply, the seconds, and the
     tokens and cost of that one call."""
-    def recorded(model_name: str, messages: list[dict], max_tokens: int) -> str:
+    def recorded(model_name: str, messages: list[dict], max_tokens: int, *tools: list[dict]) -> str | dict:
         before = dict(usage)          # call_model adds each call's tokens and cost to these running totals
         started = time.perf_counter()
-        reply = model(model_name, messages, max_tokens)
-        trace["calls"].append({"step": step, "model": model_name, "messages": messages, "reply": reply,
+        reply = model(model_name, messages, max_tokens, *tools)
+        # A copy of the messages: the agent (step 14) goes on adding to its list after the call.
+        trace["calls"].append({"step": step, "model": model_name, "messages": list(messages), "reply": reply,
                                "seconds": time.perf_counter() - started,
                                "prompt_tokens": usage["prompt_tokens"] - before["prompt_tokens"],
                                "completion_tokens": usage["completion_tokens"] - before["completion_tokens"],
@@ -75,12 +78,33 @@ def run(question: str, search: Callable[..., list], by_id: dict[str, Chunk], nam
     started = time.perf_counter()
     check_answer(answer, by_id, record_calls(model, trace, "check"))
     trace["seconds"]["check"] = time.perf_counter() - started
+    return finish(trace, answer, by_id, names)
 
+
+def run_agent(question: str, search: Callable[..., list], documents: list[Document], by_id: dict[str, Chunk],
+              model: ToolModel = call_with_tools, judge: Model = call_model, golden: dict | None = None,
+              history: list[dict] = ()) -> dict:
+    """Answer the question with the agent loop (step 14) and return the trace: every model call, each tool it ran,
+    each search among them, and every passage it was shown."""
+    trace = {"question": question, "golden": golden, "seconds": {}, "calls": [], "searches": [], "steps": []}
+    started = time.perf_counter()
+    answer = agent.answer(question, search, documents, by_id, history, model=record_calls(model, trace, "agent"),
+                          judge=record_calls(judge, trace, "check"), trace=trace)
+    # The searches add up their own stages' seconds; the rest is the agent's: its model calls, its other tools and
+    # the checker.
+    trace["seconds"]["agent"] = time.perf_counter() - started - sum(trace["seconds"].values())
+    return finish(trace, answer, by_id, {document.id: document.name for document in documents})
+
+
+def finish(trace: dict, answer: Answer, by_id: dict[str, Chunk], names: dict[str, str]) -> dict:
+    """Add the answer, its citations and verdicts, and every chunk the trace mentions, so it can be shown on its own."""
+    golden = trace["golden"]
     trace["answer"], trace["citations"], trace["problems"] = answer.text, answer.citations, answer.problems
     trace["verdicts"] = [asdict(verdict) | {"decided_by": decided_by(verdict)} for verdict in answer.verdicts]
-    # Every chunk the trace mentions: the search hits (the passages and citations are among them), and the
-    # chunks that hold the eval answer, even when no search found them.
+    # Every chunk the trace mentions: the search hits, every passage shown (an agent can read pages without
+    # searching), and the chunks that hold the eval answer, even when no search found them.
     mentioned = {hit["chunk_id"] for search in trace["searches"] for stage in STAGES for hit in search[stage]}
+    mentioned |= set(trace["passages"].values())
     if golden:
         mentioned |= {chunk.id for chunk in by_id.values() if any(overlaps(chunk, answer) for answer in golden["ranges"])}
     trace["chunks"] = {chunk_id: asdict(by_id[chunk_id]) for chunk_id in sorted(mentioned)}

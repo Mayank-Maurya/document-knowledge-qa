@@ -1,5 +1,8 @@
+import re
 from bisect import bisect_right
 from dataclasses import dataclass
+
+SHEET = re.compile(r"## Sheet: (.+)")       # the parser starts each sheet's page with this heading
 
 @dataclass
 class Document:
@@ -11,6 +14,12 @@ class Document:
     def page_at(self, position: int) -> int:
         """"Return the page number that holds this character position."""
         return bisect_right(self.page_starts, position)
+
+    def sheets(self) -> dict[str, tuple[int, int]]:
+        """For a spreadsheet, each sheet's name and its characters (start, end): one page each. Empty otherwise."""
+        ends = self.page_starts[1:] + [len(self.text)]
+        return {match.group(1): (start, end) for start, end in zip(self.page_starts, ends)
+                if (match := SHEET.match(self.text, start))}
 
 @dataclass
 class Chunk:

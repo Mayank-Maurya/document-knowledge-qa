@@ -3,6 +3,7 @@
     python -m eval.answer_score                          # every eval question
     python -m eval.answer_score office_lease.pdf table   # only some: a question id, a type, or a document name
     python -m eval.answer_score --no-rewrite follow_up   # search each question as typed, as before step 13
+    python -m eval.answer_score --agent multi_hop        # the agent loop (step 14) instead of one search
     python -m eval.answer_score check-judge [file]       # the grader against hand grades (eval/answer_grades.json)
 
 Each question goes through the whole pipeline with a trace (step 11), and its answer gets four scores:
@@ -31,7 +32,7 @@ from chunking.chunker import chunk_document
 from eval.diagnose import chunks_of, diagnose, gold_rank, ranges_found
 from eval.explain import mark
 from eval.score import load_documents, load_questions
-from eval.trace import RUNS, record_calls, run, save
+from eval.trace import RUNS, record_calls, run, run_agent, save
 
 JUDGE_MODEL = "anthropic/claude-haiku-5.5"    # grades the answers: cheap, and its own constant so it can be swapped
 MAX_GRADE_TOKENS = 3000       # Haiku 5.5 reasons before replying, and that counts too
@@ -136,7 +137,8 @@ def summarise(trace: dict) -> dict:
             "refused": result["refused"], "correct": result["correct"], "grounded": result["grounded"],
             "citation_exact": result["citation_exact"], "stop": trace["diagnosis"]["stop"],
             "cost": sum(call["cost"] for call in trace["calls"] if call["step"] != "grade"),
-            "seconds": sum(seconds for stage, seconds in trace["seconds"].items() if stage != "grade")}
+            "seconds": sum(seconds for stage, seconds in trace["seconds"].items() if stage != "grade"),
+            "steps": trace["agent"]["steps"] if "agent" in trace else None}
 
 
 def average(values: list, form: str) -> str:
@@ -160,7 +162,7 @@ def print_scores(results: dict[str, dict]) -> None:
             groups[result["type"]].append(result)
     groups["all"] = [result for rows in list(groups.values()) for result in rows]
     print(f"{'type':<14}{'n':>3}  {'correct':<9}{'grounded':<10}{'citation exact':<16}{'refused when it should':<24}"
-          f"{'wrongly refused':<17}{'cost':>8}{'seconds':>9}")
+          f"{'wrongly refused':<17}{'cost':>8}{'seconds':>9}{'steps':>7}")
     for kind, rows in groups.items():
         answerable = [row for row in rows if row["answerable"]]
         unanswerable = [row for row in rows if not row["answerable"]]
@@ -168,7 +170,8 @@ def print_scores(results: dict[str, dict]) -> None:
               f"{count([row['grounded'] for row in rows]):<10}{count([row['citation_exact'] for row in rows]):<16}"
               f"{count([row['refused'] for row in unanswerable]):<24}{count([row['refused'] for row in answerable]):<17}"
               f"{average([row.get('cost') for row in rows], '${:.4f}'):>8}"
-              f"{average([row.get('seconds') for row in rows], '{:.1f}'):>9}")
+              f"{average([row.get('seconds') for row in rows], '{:.1f}'):>9}"
+              f"{average([row.get('steps') for row in rows], '{:.1f}'):>7}")
 
 
 def flips(previous: dict[str, dict], current: dict[str, dict]) -> list[str]:
@@ -223,7 +226,7 @@ if __name__ == "__main__":
         print(f"\n{usage['calls']} grader calls, ${usage['cost']:.4f}")
         sys.exit()
 
-    mode = "no-rewrite" if "--no-rewrite" in sys.argv else "rewrite"
+    mode = "agent" if "--agent" in sys.argv else "no-rewrite" if "--no-rewrite" in sys.argv else "rewrite"
     selectors = [arg for arg in sys.argv[1:] if not arg.startswith("--")]
     documents = load_documents()
     chunks = [chunk for document in documents for chunk in chunk_document(document)]
@@ -241,8 +244,12 @@ if __name__ == "__main__":
     print(HEADER)
     for question in questions:
         try:
-            trace = run(question["question"], search, by_id, names, golden=question,
-                        history=question.get("history", []), rewrite_question=mode == "rewrite")
+            if mode == "agent":
+                trace = run_agent(question["question"], search, documents, by_id, golden=question,
+                                  history=question.get("history", []))
+            else:
+                trace = run(question["question"], search, by_id, names, golden=question,
+                            history=question.get("history", []), rewrite_question=mode == "rewrite")
             trace["grade"] = grade(trace, question)
             trace["diagnosis"] = diagnose(trace, question, trace["grade"])
         except (RuntimeError, ValueError, httpx.HTTPError) as error:

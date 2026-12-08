@@ -2,8 +2,10 @@
 
     python -m answer.ask "How much is the security deposit on the office lease?"     # the eval documents
     python -m answer.ask "What is the notice period?" contract.docx nda.pdf          # your own files
+    python -m answer.ask --agent "Who takes over from the person who signed the lease?"   # the agent (step 14)
 
-Rewrite (step 13) -> search (hybrid + rerank) -> write (step 8) -> cite (step 9) -> check (step 10).
+Rewrite (step 13) -> search (hybrid + rerank) -> write (step 8) -> cite (step 9) -> check (step 10). With --agent,
+the model searches, reads and lists the files itself until it can answer (step 14), and is cited and checked the same.
 """
 import sys
 import time
@@ -11,6 +13,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Callable
 
+from answer import agent
 from answer.checker import check_answer
 from answer.citations import write_cited
 from answer.model import Model, call_model, usage
@@ -93,7 +96,9 @@ def show(answer: Answer, by_id: dict[str, Chunk], names: dict[str, str]) -> None
 
 
 if __name__ == "__main__":
-    question, paths = sys.argv[1], [Path(path) for path in sys.argv[2:]] or sorted(EVAL_DOCUMENTS.iterdir())
+    use_agent = "--agent" in sys.argv
+    arguments = [argument for argument in sys.argv[1:] if argument != "--agent"]
+    question, paths = arguments[0], [Path(path) for path in arguments[1:]] or sorted(EVAL_DOCUMENTS.iterdir())
     parser = Parser(ocr_lang=["eng"])
     documents = [parser.parse(path) for path in paths]
     chunks = [chunk for document in documents for chunk in chunk_document(document)]
@@ -101,7 +106,7 @@ if __name__ == "__main__":
     search = build_search(chunks)
 
     started = time.perf_counter()
-    answer = ask(question, search, by_id, names)
+    answer = agent.answer(question, search, documents, by_id) if use_agent else ask(question, search, by_id, names)
     show(answer, by_id, names)
     print(f"\n{time.perf_counter() - started:.1f} s, {usage['calls']} model calls, {usage['prompt_tokens']:,} tokens in, "
           f"{usage['completion_tokens']:,} out, ${usage['cost']:.4f}")

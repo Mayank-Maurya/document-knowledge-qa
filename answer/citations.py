@@ -35,20 +35,26 @@ def marker_problems(text: str, shown: int) -> list[str]:
     return problems
 
 
+def cite(text: str, messages: list[dict], chunk_ids: list[str], model: Model = call_model) -> Answer:
+    """Check the answer's markers against the passages shown ([P1] is chunk_ids[0]), ask once more if they are wrong,
+    and map each marker to its chunk. messages is the conversation the answer replied to."""
+    problems = marker_problems(text, len(chunk_ids))
+    if problems:
+        # The same conversation again, plus the model's answer and what was wrong with it.
+        messages = messages + [
+            {"role": "assistant", "content": text},
+            {"role": "user", "content": RETRY.format(problems="\n".join(f"- {problem}" for problem in problems))}]
+        text = model(WRITER_MODEL, messages, MAX_ANSWER_TOKENS)
+        problems = marker_problems(text, len(chunk_ids))
+    # [P1] is the first passage shown, so marker n points at chunk n - 1. Never-shown markers get no citation.
+    used = sorted({int(number) for number in MARKER.findall(text) if 1 <= int(number) <= len(chunk_ids)})
+    return Answer(text=text, citations={f"P{number}": chunk_ids[number - 1] for number in used},
+                  problems=problems, verdicts=[])
+
+
 def write_cited(question: str, hits: list[Hit], by_id: dict[str, Chunk], names: dict[str, str],
                 model: Model = call_model) -> Answer:
     """Write the answer, check its markers, ask once more if they are wrong, and map each marker to its chunk."""
     hits = hits[:CONTEXT_BUDGET]
-    text = write(question, hits, by_id, names, model)
-    problems = marker_problems(text, len(hits))
-    if problems:
-        # The same conversation again, plus the model's answer and what was wrong with it.
-        messages = build_prompt(question, [by_id[hit.chunk_id] for hit in hits], names) + [
-            {"role": "assistant", "content": text},
-            {"role": "user", "content": RETRY.format(problems="\n".join(f"- {problem}" for problem in problems))}]
-        text = model(WRITER_MODEL, messages, MAX_ANSWER_TOKENS)
-        problems = marker_problems(text, len(hits))
-    # [P1] is the first passage shown, so marker n points at hit n - 1. Never-shown markers get no citation.
-    used = sorted({int(number) for number in MARKER.findall(text) if 1 <= int(number) <= len(hits)})
-    return Answer(text=text, citations={f"P{number}": hits[number - 1].chunk_id for number in used},
-                  problems=problems, verdicts=[])
+    messages = build_prompt(question, [by_id[hit.chunk_id] for hit in hits], names)
+    return cite(write(question, hits, by_id, names, model), messages, [hit.chunk_id for hit in hits], model)

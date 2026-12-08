@@ -5,10 +5,10 @@ import pytest
 from answer.ask import build_search
 from answer.model import WRITER_MODEL, JUDGE_MODEL, usage
 from eval.explain import journey, show
-from eval.trace import record_calls, run
+from eval.trace import record_calls, run, run_agent
 from search.hybrid import fuse
 from search.keyword import KeywordIndex
-from shapes import Chunk, Hit
+from shapes import Chunk, Document, Hit
 
 
 def make_chunk(number: int, text: str = "", heading: str = "") -> Chunk:
@@ -167,3 +167,36 @@ def test_a_trace_saved_before_step_13_with_one_search_is_still_shown(capsys):
     show(old)
     shown = capsys.readouterr().out
     assert f"Search 1 of 1: {QUESTION}" in shown and "lease.pdf p1 200-300" in shown
+
+
+def test_an_agent_run_records_each_step_every_call_its_searches_and_the_passages_shown(capsys):
+    replies = [{"role": "assistant", "content": None, "tool_calls": [
+                   {"id": "call-1", "type": "function", "function": {"name": "search", "arguments": '{"query": "deposit"}'}}]},
+               {"role": "assistant", "content": "The deposit is AZD 64,500 [P2]."}]
+
+    def tool_model(model_name: str, messages: list[dict], max_tokens: int, tools: list[dict]) -> dict:
+        return replies.pop(0)
+    documents = [Document(id="doc1", name="lease.pdf", text="x" * 500, page_starts=[0])]
+    trace = run_agent(QUESTION, fake_search, documents, BY_ID, tool_model,
+                      FakeModel('{"supported": true, "reason": "It says so."}'))
+    assert [call["step"] for call in trace["calls"]] == ["agent", "agent", "check"]
+    # each call keeps the messages it was sent, not the list the agent went on adding to
+    assert [len(call["messages"]) for call in trace["calls"][:2]] == [2, 4]
+    assert trace["steps"] == [{"step": 1, "tool": "search", "arguments": {"query": "deposit"}, "result": "P1, P2, P3"}]
+    assert [search["query"] for search in trace["searches"]] == ["deposit"]
+    assert trace["passages"] == {"P1": "c1", "P2": "c2", "P3": "c3"} and trace["citations"] == {"P2": "c2"}
+    assert trace["agent"] == {"steps": 1, "stop": "it answered"} and "agent" in trace["seconds"]
+    assert sorted(trace["chunks"]) == ["c1", "c2", "c3"] and trace["documents"] == NAMES
+    show(trace)
+    shown = capsys.readouterr().out
+    assert 'search({"query": "deposit"}) → P1, P2, P3' in shown and "answered: The deposit is AZD 64,500 [P2]." in shown
+
+
+def test_an_agent_trace_keeps_the_chunks_it_read_without_searching():
+    replies = [{"role": "assistant", "content": None, "tool_calls": [{"id": "call-1", "type": "function", "function": {
+                   "name": "read", "arguments": '{"document": "lease.pdf", "pages": [1]}'}}]},
+               {"role": "assistant", "content": "The deposit is AZD 64,500 [P2]."}]
+    documents = [Document(id="doc1", name="lease.pdf", text="x" * 500, page_starts=[0])]
+    trace = run_agent(QUESTION, fake_search, documents, BY_ID, lambda *arguments: replies.pop(0),
+                      FakeModel('{"supported": true, "reason": "It says so."}'))
+    assert trace["searches"] == [] and sorted(trace["chunks"]) == ["c1", "c2", "c3", "c4"]

@@ -109,6 +109,26 @@ def test_a_chunk_found_by_any_of_the_searches_counts_and_the_note_gives_its_best
     assert diagnose(trace, question(IN_C2))["steps"][3]["note"] == "best rank: keyword 2, vector 1"
 
 
+def test_a_chunk_the_agent_read_without_searching_counts_as_found():
+    read_only = make_trace(keyword=(5,), fused=(5,), reranked=(5,))
+    read_only["passages"]["P2"] = "c2"                                   # shown by read, found by no search
+    assert diagnose(read_only, question(IN_C2))["stop"] == 4
+    steps = diagnose(read_only | {"agent": {"steps": 1, "stop": "it answered"}}, question(IN_C2))["steps"]
+    assert [step["result"] for step in steps[3:5]] == ["yes", "yes"]
+
+
+def test_for_the_agent_a_search_or_ranking_miss_also_blames_its_searches():
+    agent = {"agent": {"steps": 2, "stop": "it answered"}}
+    missed = make_trace(keyword=(5,), fused=(5,), reranked=(5,)) | agent
+    assert diagnose(missed, question(IN_C2))["cause"] == (
+        "search (3, 5), or the agent searched for the wrong thing or stopped too early (14)")
+    lost = make_trace(keyword=(5, 2), fused=(5,), reranked=(5,)) | agent
+    assert diagnose(lost, question(IN_C2))["cause"] == (
+        "ranking (6, 7) or the context budget (8), or the agent searched for the wrong thing or stopped too early (14)")
+    wrong = make_trace() | agent
+    assert diagnose(wrong, question(IN_C2), {"correct": False, "grounded": True, "reason": ""})["cause"] == "writer (8)"
+
+
 def test_a_search_miss_after_the_rewrite_changed_the_question_also_blames_the_rewrite():
     missed = make_trace(keyword=(5,), fused=(5,), reranked=(5,))
     assert diagnose(missed, question(IN_C2))["cause"] == "search (3, 5)"

@@ -95,8 +95,8 @@ def test_every_golden_answer_is_found_once_and_sits_inside_a_chunk():
     for golden in questions:
         for answer in golden["ranges"]:
             assert any(overlaps(chunk, answer) for chunk in chunks), golden["id"]
-        if golden["type"] == "two_parts":
-            # Two separate facts: no one chunk may hold both.
+        if golden["type"] in ("two_parts", "multi_hop"):
+            # Separate facts, or one fact leading to the next: no one chunk may hold them all.
             holders = [{chunk.id for chunk in chunks if overlaps(chunk, answer)} for answer in golden["ranges"]]
             assert not set.intersection(*holders), golden["id"]
 

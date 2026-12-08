@@ -121,7 +121,8 @@ def test_citation_exact_means_every_answer_passage_is_cited_and_the_grader_call_
 def test_a_selector_is_a_question_id_a_type_or_a_document():
     assert select(QUESTIONS, []) == QUESTIONS
     assert [question["id"] for question in select(QUESTIONS, ["office_lease.pdf"])] == [
-        "exact-02", "paraphrase-05", "paraphrase-06", "two-04", "two-06", "table-01", "follow-01", "parts-03"]
+        "exact-02", "paraphrase-05", "paraphrase-06", "two-04", "two-06", "table-01", "follow-01", "parts-03",
+        "multi-03"]
     picked = [question["id"] for question in select(QUESTIONS, ["arabic", "two-03", "none-02"])]
     assert picked == ["two-03"] + [f"arabic-0{n}" for n in range(1, 8)] + ["none-02"]
     assert select(QUESTIONS, ["no-such-thing"]) == []
@@ -157,6 +158,8 @@ def test_the_summary_keeps_the_answers_own_cost_and_seconds_without_the_grading(
              "seconds": {"rewrite": 1.0, "write": 4.0, "grade": 9.0}}
     result = summarise(trace)
     assert result["cost"] == pytest.approx(0.012) and result["seconds"] == pytest.approx(5.0)
+    assert result["steps"] is None
+    assert summarise(trace | {"agent": {"steps": 3, "stop": "it answered"}})["steps"] == 3
 
 
 def test_check_judge_counts_agreement_and_lists_each_disagreement(tmp_path):
