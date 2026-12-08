@@ -126,6 +126,24 @@ def test_sql_cannot_read_files_or_turn_file_access_back_on(tables, tmp_path):
         tables.database.execute("SET enable_external_access = true")
 
 
+def test_table_names_match_in_any_case(tables):
+    assert tables.query("SELECT count(*) FROM Clients").text.endswith("| 3 |")
+
+
+def test_sheets_named_like_sql_words_or_with_clashing_names_still_load(tmp_path):
+    workbook = Workbook()
+    workbook.active.title = "Order"
+    for sheet in [workbook.active] + [workbook.create_sheet(title) for title in ("Data 2026", "Data-2026", "Data_2026")]:
+        sheet.append(["Item"])
+        sheet.append([sheet.title])
+    workbook.save(tmp_path / "odd.xlsx")
+    tables = Tables([tmp_path / "odd.xlsx"], [Document(id="odd", name="odd.xlsx", text="x", page_starts=[0])])
+    assert list(tables.tables) == ["order", "data_2026", "data_2026_2", "data_2026_3"]
+    assert "Table order: odd.xlsx, sheet Order, 1 rows" in tables.describe()
+    assert tables.query('SELECT item FROM "Order"').text.endswith("| Order |")
+    assert tables.query("SELECT item FROM data_2026_3").text.endswith("| Data_2026 |")
+
+
 def test_mistakes_come_back_as_text_for_the_model_to_fix(tables):
     assert tables.query("SELECT nope FROM clients").startswith("The query failed: Binder Error")
     assert tables.query("SELECT 1 + 1") == "The query reads none of the tables: clients, invoices_2026, rates."

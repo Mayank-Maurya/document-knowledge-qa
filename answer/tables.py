@@ -110,12 +110,14 @@ class Tables:
         types = [column_type([values[i] for values in cells]) for i in range(len(names))]
         cells = [[str(value) if kind == "VARCHAR" and value is not None else value for value, kind in zip(values, types)]
                  for values in cells]
-        table = snake(sheet, "sheet")
-        if table in self.tables:                       # two files with a sheet of the same name
-            table = snake(f"{Path(document.name).stem} {sheet}", "sheet")
-        self.database.execute(f"CREATE TABLE {table} (_row INTEGER, "
+        table = base = snake(sheet, "sheet")
+        number = 2
+        while table in self.tables:            # "Data 2026" and "Data-2026", or two files with a "Sheet1"
+            table, number = f"{base}_{number}", number + 1
+        # Names in quotes, so a sheet or column called "Order" or "Group" works too.
+        self.database.execute(f'CREATE TABLE "{table}" (_row INTEGER, '
                               + ", ".join(f'"{name}" {kind}' for name, kind in zip(names, types)) + ")")
-        self.database.executemany(f"INSERT INTO {table} VALUES ({', '.join(['?'] * (len(names) + 1))})",
+        self.database.executemany(f'INSERT INTO "{table}" VALUES ({", ".join(["?"] * (len(names) + 1))})',
                                   [[number, *values] for (number, _), values in zip(body, cells)])
         self.tables[table] = {"document": document, "sheet": sheet, "rows": len(body),
                               "columns": list(zip(names, types, [str(text or "") for text in header]))}
@@ -127,7 +129,7 @@ class Tables:
         for table, about in self.tables.items():
             columns = ", ".join(f"{name} {kind}" + (f' ("{header}")' if header.lower() != name else "")
                                 for name, kind, header in about["columns"])
-            sample = self.database.execute(f"SELECT * FROM {table} LIMIT {SAMPLE_ROWS}")
+            sample = self.database.execute(f'SELECT * FROM "{table}" LIMIT {SAMPLE_ROWS}')
             parts.append(f"Table {table}: {about['document'].name}, sheet {about['sheet']}, {about['rows']} rows\n"
                          f"Columns: _row INTEGER (the row number in the sheet), {columns}\n"
                          + markdown([column[0] for column in sample.description], sample.fetchall()))
@@ -142,7 +144,9 @@ class Tables:
             statements = self.database.extract_statements(sql)      # DuckDB's own parser, not a pattern
             if len(statements) != 1 or statements[0].type != duckdb.StatementType.SELECT:
                 return "Send exactly one SELECT statement, and nothing else."
-            used = [table for table in self.tables if table in self.database.get_table_names(sql)]
+            # SQL names are the same in any case: "FROM Clients" reads clients.
+            named = {name.lower() for name in self.database.get_table_names(sql)}
+            used = [table for table in self.tables if table in named]
             if not used:
                 return f"The query reads none of the tables: {', '.join(self.tables)}."
             timer.start()
