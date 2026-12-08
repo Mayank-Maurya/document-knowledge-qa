@@ -1,4 +1,5 @@
 import json
+import re
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -206,17 +207,19 @@ def test_every_table_math_key_fact_holds_the_value_worked_out_from_the_spreadshe
     top_service = max(by_service, key=by_service.get)
     unpaid_vat = round(sum(invoice["VAT (AZD)"] for invoice in invoices if invoice["Status"] == "Unpaid"), 2)
     expected = {
-        "math-01": [f"{sum(invoice['Status'] == 'Overdue' for invoice in invoices)} overdue invoices"],
+        "math-01": [str(sum(invoice["Status"] == "Overdue" for invoice in invoices))],
         "math-02": [f"AZD {sum(i['Net (AZD)'] for i in invoices if i['Issue date'].startswith('2026-03')):,}"],
-        "math-03": [f"{sum(client['Partner'] == 'M. Osei' for client in clients)} clients"],
+        "math-03": [str(sum(client["Partner"] == "M. Osei" for client in clients))],
         "math-04": [f"AZD {unpaid_vat:,.2f}".removesuffix(".00")],
         "math-05": [top_service, f"AZD {by_service[top_service]:,}"],
         "math-06": [f"{count} in {city}" for city, count in Counter(client["City"] for client in clients).items()],
         "math-07": [f"AZD {sum(i['Net (AZD)'] for i in invoices if sector[i['Client ID']] == 'Health care'):,}"],
-        "math-08": [f"{len({i['Client ID'] for i in invoices if i['Service'] == 'Tax health check'})} clients"]}
+        "math-08": [str(len({i["Client ID"] for i in invoices if i["Service"] == "Tax health check"}))]}
     math = [question for question in QUESTIONS.values() if question["type"] == "table_math"]
     assert sorted(question["id"] for question in math) == sorted(expected)
     for question in math:
-        facts = " | ".join(question["key_facts"])
-        assert all(value in facts for value in expected[question["id"]]), (question["id"], expected[question["id"]])
+        # Whole words only, so "37" doesn't match "137": in the key facts, and in the reference answer.
+        for text in (" | ".join(question["key_facts"]), question["reference"]):
+            missing = [value for value in expected[question["id"]] if not re.search(rf"\b{re.escape(value)}\b", text)]
+            assert not missing, (question["id"], missing, text)
         assert all("sheet" in answer and "quote" not in answer for answer in question["answers"]), question["id"]

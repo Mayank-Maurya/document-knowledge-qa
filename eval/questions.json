@@ -378,7 +378,7 @@
   {"id": "math-06", "type": "table_math",
    "question": "How many clients are there in each city?",
    "answers": [{"document": "client_ledger.xlsx", "sheet": "Clients"}],
-   "reference": "Capital District has 11 clients, Eastbay 9, Northern City 8, Port Sarim 6 and Al Wadi 6.",
+   "reference": "The 40 clients are in five cities: 11 in Capital District, 9 in Eastbay, 8 in Northern City, 6 in Port Sarim and 6 in Al Wadi.",
    "key_facts": ["11 in Capital District", "9 in Eastbay", "8 in Northern City", "6 in Port Sarim", "6 in Al Wadi"]},
   {"id": "math-07", "type": "table_math",
    "question": "What is the total net amount invoiced to clients in the Health care sector?",
