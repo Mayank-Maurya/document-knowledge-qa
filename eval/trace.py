@@ -88,6 +88,8 @@ def run_agent(question: str, search: Callable[..., list], documents: list[Docume
     """Answer the question with the agent loop (step 14) and return the trace: every model call, each tool it ran,
     each search among them, and every passage it was shown. tables adds the tables tool (step 15)."""
     trace = {"question": question, "golden": golden, "seconds": {}, "calls": [], "searches": [], "steps": []}
+    # A copy: the agent adds its query results to by_id, and they mustn't reach the next question's trace or reads.
+    by_id = dict(by_id)
     started = time.perf_counter()
     answer = agent.answer(question, search, documents, by_id, history, tables,
                           model=record_calls(model, trace, "agent"), judge=record_calls(judge, trace, "check"),

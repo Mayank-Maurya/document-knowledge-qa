@@ -4,6 +4,7 @@ import pytest
 
 from answer.ask import build_search
 from answer.model import WRITER_MODEL, JUDGE_MODEL, usage
+from answer.tables import QUERY, Tables
 from eval.explain import journey, show
 from eval.trace import record_calls, run, run_agent
 from search.hybrid import fuse
@@ -200,3 +201,20 @@ def test_an_agent_trace_keeps_the_chunks_it_read_without_searching():
     trace = run_agent(QUESTION, fake_search, documents, BY_ID, lambda *arguments: replies.pop(0),
                       FakeModel('{"supported": true, "reason": "It says so."}'))
     assert trace["searches"] == [] and sorted(trace["chunks"]) == ["c1", "c2", "c3", "c4"]
+
+
+def test_one_agent_runs_query_results_stay_out_of_the_next_runs_trace(tmp_path):
+    (tmp_path / "rates.csv").write_text("Service,Rate\nAudit,900\n")
+    rates = Document(id="rates", name="rates.csv", text="| Service | Rate |\n| - | - |\n| Audit | 900 |\n", page_starts=[0])
+    asks = {"role": "assistant", "content": None, "tool_calls": [{"id": "call-1", "type": "function", "function": {
+        "name": "query_table", "arguments": '{"sql": "SELECT rate FROM rates"}'}}]}
+    replies = [asks, {"role": "assistant", "content": "An audit costs 900 [P1]."},
+               {"role": "assistant", "content": "The documents don't say."}]
+    worked_out = {"id": "q", "type": "table_math", "answers": [{"document": "rates.csv", "sheet": "rates"}],
+                  "ranges": [("rates", 0, len(rates.text))]}
+    tables, by_id = Tables([tmp_path / "rates.csv"], [rates]), {}
+    runs = [run_agent(question, fake_search, [rates], by_id, lambda *arguments: replies.pop(0),
+                      FakeModel('{"supported": true, "reason": "It says so."}'), worked_out, tables=tables)
+            for question in ("What does an audit cost?", "What does payroll cost?")]
+    assert [any(QUERY in chunk_id for chunk_id in run["chunks"]) for run in runs] == [True, False]
+    assert by_id == {}
