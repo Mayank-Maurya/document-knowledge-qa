@@ -59,6 +59,8 @@ Measured on 48 made-up questions (`python -m eval.score`), each stored with the 
 - Hybrid does worse than vector alone because of those Arabic questions: keyword's wrong English chunks outvote the right Arabic one. The reranker fixes that.
 - Tuning BM25's two settings moved the result by about 2 questions, so the defaults stay.
 
+With the 11 questions section 6 adds (two separate facts, or one fact leading to the next), 54 are counted: keyword 62%, vector 74%, hybrid 69%, hybrid + reranker 78% in the top 5.
+
 ## 4. Write an answer you can prove
 
 ```mermaid
@@ -138,6 +140,70 @@ Grounded counts only the answers that weren't refusals.
 - In 5 of the 6 paraphrase misses, hybrid search had the answer in its top 6 and the reranker pushed it down, to between 9 and 33. For "Who will examine the company's books for 2026?" it filled its top 10 with invoice rows from the ledger, and the answer fell from hybrid rank 3 to 20.
 - Checked against 30 answers graded by reading the documents (`eval/answer_grades.json`, run with `python -m eval.answer_score check-judge`), the grader agrees on 28 of 30 for correct and 30 of 30 for grounded. Both misses are answers that wrongly said "the documents don't say" whether the employee is an engineer: the hand grade counts that as wrong, the grader let it pass.
 
+## 6. Harder questions
+
+```bash
+python -m answer.chat                                                   # a conversation: follow-ups work
+python -m answer.ask --agent "Who takes over from the person who signed the office lease for the tenant?"
+python -m eval.answer_score --no-rewrite follow_up                      # or --agent multi_hop table_math
+```
+
+Three kinds of question one search can't answer:
+
+- **A follow-up.** "And in the third year?" means nothing on its own. A **rewrite** (Haiku 5.5, on every question) turns it into "What is the annual rent in the third lease year?" from the turns before it, and splits a question that asks two separate things into parts. Each part is searched, and each part's top 5 are merged.
+- **One fact leading to the next.** "Who takes over from the person who signed the office lease?" needs the signer's name before it can look for her successor. The **agent** (Sonnet 5.5, `--agent`) gets tools instead of passages: search, read pages, list the documents. It asks for them; the code runs them and sends the results back as numbered passages, until it answers, or after 8 steps or 60,000 tokens.
+- **A count or a sum.** The **tables tool** puts every sheet into DuckDB, and the agent writes SQL. Only a single SELECT runs, with no file access and at most 50 rows back. The result is a passage like any other, so it is cited and checked.
+
+A real agent run (16 s, 3 cents):
+
+```text
+1. list_documents() → 10 documents
+   search("office lease signed for the tenant; successor takes over") → P1 to P5
+2. search("Priya Raman Chief Financial Officer successor appointed effective") → P6, P2 again, P7, P8, P5 again
+   read("board_minutes.docx", pages [1]) → P9 to P17
+
+Ahmed Karimi takes over from Priya Raman, but only as interim Chief Financial Officer [P6]. She signed the office
+lease for the tenant, Qamar Lantern Trading LLC, as Chief Financial Officer [P2][P4]. ...
+```
+
+And a count, where one search listed the 14 overdue invoices it could see:
+
+```text
+[P1] client_ledger.xlsx, page 2
+Query on Invoices
+SQL: SELECT status, COUNT(*) FROM invoices GROUP BY status
+
+| status | count_star() |
+| - | - |
+| Unpaid | 41 |
+| Paid | 102 |
+| Overdue | 37 |
+
+There are 37 invoices with the status "Overdue" in the client ledger [P1].
+```
+
+Measured with `python -m eval.answer_score` on 24 new questions (5 follow-ups, 5 with two separate facts, 6 multi-hop, 8 counts and sums on the spreadsheet), plus the earlier ones:
+
+| Questions | Searched as typed | Rewritten |
+|---|---|---|
+| Follow-ups | 1 of 5 | **5 of 5** |
+| Two separate facts | 3 of 5 | **5 of 5** |
+| The 48 earlier questions | 39 of 48 | 39 of 47 graded |
+
+| Questions | One search | Agent |
+|---|---|---|
+| Two passages | 4 of 6 graded | **7 of 7** |
+| Multi-hop | 1 of 6 | **5 of 6** |
+| Counts and sums (agent with the tables tool) | 2 of 8 | **8 of 8** |
+| Cost and time per question, passages and multi-hop | $0.008, 9 s | $0.029, 15 s, 1.5 tool steps |
+| Cost and time per question, counts and sums | $0.023, 21 s | $0.015, 8 s, 1.1 tool steps |
+
+- The rewrite fixes follow-ups and two-part questions for about 1 s and $0.0001 a question, and leaves standalone questions alone: it reworded 1 of 47 (adding "loss", which helped). The first version merged each part's whole top 50, and the passages that were fair for both parts pushed out one part's best; merging only each part's top 5 fixed it.
+- The agent answers what one search can't, at 3.6 times the cost and 1.7 times the time, because the whole conversation is sent again at every step. It never needed the 8-step limit. Its one miss read the passage it needed and left the fact out.
+- A model can't count rows it isn't shown. One search got only the two questions about the 40-client sheet right, which fits in 5 passages; the 180 invoices don't. With SQL all 8 were right, and cheaper, because the answer no longer lists rows.
+
+Honest limits: 5 to 8 questions a kind, and answers vary between runs. 2 answers went ungraded because a judge's or the grader's JSON couldn't be read. 10 of 13 agent answers opened with a sentence without a marker and needed the retry. A sum cites the whole sheet and its SQL, not each row it added. The rewrite sees only the last 3 turns.
+
 ## Where things are
 
 | Folder | What it holds |
@@ -145,6 +211,6 @@ Grounded counts only the answers that weren't refusals.
 | `parsing/` | step 1: Docling parser |
 | `chunking/` | step 2: chunker |
 | `search/` | step 3: keyword, vector, hybrid, reranker |
-| `answer/` | step 4: model call, writer, citations, checker, local judge, and the `ask` command |
-| `eval/` | the made-up documents, labelled questions and sentences, the scoring scripts, and the trace with its explain view; runs are saved in `eval/runs/` |
+| `answer/` | steps 4 and 6: model call, writer, citations, checker, local judge, rewrite, agent, tables tool, and the `ask` and `chat` commands |
+| `eval/` | the made-up documents, labelled questions and sentences, the scoring scripts, and the trace with its explain view; runs are saved in `eval/runs/`, one folder per run and mode |
 | `tests/` | `pytest`, also run on GitHub for every push |
