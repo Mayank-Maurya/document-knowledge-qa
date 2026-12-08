@@ -151,7 +151,7 @@ python -m eval.answer_score --no-rewrite follow_up                      # or --a
 Three kinds of question one search can't answer:
 
 - **A follow-up.** "And in the third year?" means nothing on its own. A **rewrite** (Haiku 5.5, on every question) turns it into "What is the annual rent in the third lease year?" from the turns before it, and splits a question that asks two separate things into parts. Each part is searched, and each part's top 5 are merged.
-- **One fact leading to the next.** "Who takes over from the person who signed the office lease?" needs the signer's name before it can look for her successor. The **agent** (Sonnet 5.5, `--agent`) gets tools instead of passages: search, read pages, list the documents. It asks for them; the code runs them and sends the results back as numbered passages, until it answers, or after 8 steps or 60,000 tokens.
+- **One fact leading to the next.** "Who takes over from the person who signed the office lease?" needs the signer's name before it can look for her successor. The **agent** (Sonnet 5.5, `--agent`) gets tools instead of passages: search, read pages, list the documents. It asks for them; the code runs them and sends the results back as numbered passages, until it answers, or after 8 steps or about 60,000 tokens. The budget is checked after each step, so the final answer and its one retry can go past it.
 - **A count or a sum.** The **tables tool** puts every sheet into DuckDB, and the agent writes SQL. Only a single SELECT runs, with no file access and at most 50 rows back. The result is a passage like any other, so it is cited and checked.
 
 A real agent run (16 s, 3 cents):
