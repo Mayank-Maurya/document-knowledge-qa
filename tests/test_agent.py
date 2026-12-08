@@ -122,14 +122,19 @@ def test_read_gives_the_passages_on_those_pages_and_mistakes_go_back_as_the_resu
     assert result.citations == {"P1": "c3"} and trace["agent"]["steps"] == 6
 
 
-def test_read_returns_at_most_a_few_passages_and_says_how_many_it_left_out():
-    many = {f"r{n}": make_chunk(f"r{n}", 1, f"Row {n}.") for n in range(MAX_READ + 3)}
-    model = ScriptedModel([tool_call("read", document="lease.pdf", pages=[1])], "Row 0 [P1].")
-    trace = {}
-    agent.answer("q", search, DOCUMENTS, many, model=model, judge=judge, trace=trace)
-    result, = tool_results(model.calls[1])
-    assert f"[P{MAX_READ}] lease.pdf" in result and f"[P{MAX_READ + 1}]" not in result
-    assert result.endswith("3 more passages on these pages were left out: read fewer pages at a time.")
+def test_read_returns_at_most_a_few_passages_and_says_how_to_get_the_rest():
+    many = {f"r{n}": make_chunk(f"r{n}", 1 + n % 2, f"Row {n}.") for n in range(2 * MAX_READ + 6)}   # 13 on each page
+
+    def read_pages(pages: list[int]) -> str:
+        model = ScriptedModel([tool_call("read", document="lease.pdf", pages=pages)], "Row 0 [P1].")
+        agent.answer("q", search, DOCUMENTS, many, model=model, judge=judge)
+        result, = tool_results(model.calls[1])
+        return result
+    one_page = read_pages([1])
+    assert f"[P{MAX_READ}] lease.pdf" in one_page and f"[P{MAX_READ + 1}]" not in one_page
+    assert one_page.endswith("3 more passages on this page were left out: search for those you need.")
+    assert read_pages([1, 2]).endswith(f"{MAX_READ + 6} more passages on these pages were left out: read fewer pages "
+                                       "at a time.")
 
 
 def test_after_the_last_step_the_model_must_answer_without_tools():

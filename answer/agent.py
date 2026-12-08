@@ -122,6 +122,8 @@ def answer(question: str, search: Callable[..., list[Hit]], documents: list[Docu
             text, note = show(found[:MAX_READ])
             if len(found) > MAX_READ:
                 left = f"{len(found) - MAX_READ} more passages on these pages were left out: read fewer pages at a time."
+                if len(set(arguments["pages"])) == 1:        # one page can't be split further
+                    left = f"{len(found) - MAX_READ} more passages on this page were left out: search for those you need."
                 return f"{text}\n\n{left}", f"{note}; {left}"
             return text, note
         if name == "list_documents":
