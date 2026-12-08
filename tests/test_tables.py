@@ -1,4 +1,5 @@
 import json
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -7,7 +8,8 @@ import pytest
 from openpyxl import Workbook, load_workbook
 
 import answer.agent as agent
-from answer.tables import MAX_ROWS, Tables
+import answer.tables
+from answer.tables import MAX_CHARACTERS, MAX_ROWS, Tables
 from shapes import Chunk, Document, Hit
 
 EVAL = Path(__file__).parent.parent / "eval"
@@ -93,6 +95,29 @@ def test_a_long_result_is_cut_with_a_note(tables):
 def test_only_one_select_is_run(tables, sql):
     assert tables.query(sql).startswith("Send exactly one SELECT statement")
     assert tables.database.execute("SELECT count(*) FROM clients").fetchone() == (3,)
+
+
+def test_a_query_that_runs_too_long_is_stopped_and_the_database_still_works(tables, monkeypatch):
+    monkeypatch.setattr(answer.tables, "QUERY_SECONDS", 0.5)
+    started = time.perf_counter()
+    assert tables.query("SELECT count(*) FROM clients, range(200000000000)").startswith("The query failed: INTERRUPT")
+    assert time.perf_counter() - started < 5
+    assert tables.query("SELECT count(*) FROM clients").text.endswith("| 3 |")
+
+
+def test_a_huge_result_is_cut_with_a_note(tables):
+    huge = tables.query("SELECT repeat('x', 5000000) AS big FROM clients")
+    assert len(huge.text) < MAX_CHARACTERS + 100
+    assert huge.text.endswith(f"The result was cut at {MAX_CHARACTERS:,} characters: ask for fewer or shorter values.")
+
+
+def test_sql_may_use_at_most_1_gb_of_memory(tables):
+    setting = "SELECT value FROM duckdb_settings() WHERE name = 'memory_limit'"
+    limited = duckdb.connect()
+    limited.execute("SET memory_limit = '1GB'")
+    assert tables.database.execute(setting).fetchone() == limited.execute(setting).fetchone()
+    with pytest.raises(duckdb.Error, match="locked"):
+        tables.database.execute("SET memory_limit = '50GB'")
 
 
 def test_sql_cannot_read_files_or_turn_file_access_back_on(tables, tmp_path):

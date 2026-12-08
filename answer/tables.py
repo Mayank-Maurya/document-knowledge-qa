@@ -10,6 +10,7 @@ import csv
 import hashlib
 import re
 import sys
+import threading
 from decimal import Decimal
 from pathlib import Path
 
@@ -22,6 +23,8 @@ SPREADSHEETS = {".xlsx", ".csv"}
 MAX_ROWS = 50             # rows of a result the model gets: enough for a listing, too few to read a whole sheet
 SAMPLE_ROWS = 3           # rows shown with each table's columns, so the model sees what the values look like
 QUERY = "-sql-"           # in the id of every query result's passage
+QUERY_SECONDS = 10        # a query still running after this is stopped, so a runaway join can't hang the agent
+MAX_CHARACTERS = 10_000   # a result's text is cut here: a huge cell, or string_agg over every row, can't flood the prompt
 
 
 def snake(text: str, fallback: str) -> str:
@@ -85,7 +88,9 @@ class Tables:
             if path.suffix.lower() in SPREADSHEETS:
                 for sheet, rows in sheets_of(path).items():
                     self.load(by_name[path.name], sheet, rows)
-        # Loaded: now no SQL may read or write a file, and the lock stops SQL from turning that back on.
+        # Loaded: now no SQL may read or write a file or use more than 1 GB (DuckDB's default is most of the machine's
+        # memory), and the lock stops SQL from changing either back.
+        self.database.execute("SET memory_limit = '1GB'")
         self.database.execute("SET enable_external_access = false")
         self.database.execute("SET lock_configuration = true")
 
@@ -130,7 +135,9 @@ class Tables:
 
     def query(self, sql: str) -> Chunk | str:
         """Run one SELECT and return its result as a passage: the file and sheet, the SQL, and at most MAX_ROWS rows.
-        Anything else, or a query that fails, returns a str saying what was wrong, for the model to fix its query."""
+        Anything else, or a query that fails or runs too long, returns a str saying what was wrong, for the model to fix
+        its query."""
+        timer = threading.Timer(QUERY_SECONDS, self.database.interrupt)
         try:
             statements = self.database.extract_statements(sql)      # DuckDB's own parser, not a pattern
             if len(statements) != 1 or statements[0].type != duckdb.StatementType.SELECT:
@@ -138,14 +145,21 @@ class Tables:
             used = [table for table in self.tables if table in self.database.get_table_names(sql)]
             if not used:
                 return f"The query reads none of the tables: {', '.join(self.tables)}."
+            timer.start()
             result = self.database.execute(sql)
             rows = result.fetchmany(MAX_ROWS + 1)
-        except duckdb.Error as error:
+        except duckdb.Error as error:               # a query the timer interrupted is one too
             return f"The query failed: {error}"
+        finally:
+            timer.cancel()
         columns = [column[0] for column in result.description]
-        text = f"SQL: {sql}\n\n{markdown(columns, rows[:MAX_ROWS])}"
+        text, notes = f"SQL: {sql}\n\n{markdown(columns, rows[:MAX_ROWS])}", []
+        if len(text) > MAX_CHARACTERS:
+            text = text[:MAX_CHARACTERS] + " …"
+            notes.append(f"The result was cut at {MAX_CHARACTERS:,} characters: ask for fewer or shorter values.")
         if len(rows) > MAX_ROWS:
-            text += f"\n\nOnly the first {MAX_ROWS} rows are shown: count or add up rows in SQL instead of listing them."
+            notes.append(f"Only the first {MAX_ROWS} rows are shown: count or add up rows in SQL instead of listing them.")
+        text += "".join(f"\n\n{note}" for note in notes)
         # The passage's place in the text is the sheets it reads. shortcut: a count or a sum cites the whole sheet and
         # the query, not each row it added up, and a query across two files points to the first file's sheets only;
         # cite each row a listing shows, by its _row, if answers need finer citations.
