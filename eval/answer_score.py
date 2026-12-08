@@ -1,7 +1,8 @@
 """Step 12: score whole answers, the way eval/score.py scores search.
 
-    python -m eval.answer_score                          # all 48 eval questions
+    python -m eval.answer_score                          # every eval question
     python -m eval.answer_score office_lease.pdf table   # only some: a question id, a type, or a document name
+    python -m eval.answer_score --no-rewrite follow_up   # search each question as typed, as before step 13
     python -m eval.answer_score check-judge [file]       # the grader against hand grades (eval/answer_grades.json)
 
 Each question goes through the whole pipeline with a trace (step 11), and its answer gets four scores:
@@ -11,8 +12,8 @@ Each question goes through the whole pipeline with a trace (step 11), and its an
 - refused when it should: an unanswerable question gets exactly "The documents don't say." (code decides).
 An answerable question that is refused is wrong, without asking the grader.
 
-Each question's trace, grade and diagnosis is saved to eval/runs/<date-time>/<id>.json (python -m eval.trace show
-<file> prints one), and the scores to summary.json beside them, to compare with the next run.
+Each question's trace, grade and diagnosis is saved to eval/runs/<date-time>-<mode>/<id>.json (python -m eval.trace
+show <file> prints one), and the scores to summary.json beside them, to compare with the next run of the same mode.
 """
 import json
 import sys
@@ -63,7 +64,10 @@ def grade_answer(question: dict, answer: str, passages: dict[str, str], model: M
 
     key_facts = "\n".join(f"{number}. {fact}" for number, fact in enumerate(question["key_facts"], start=1))
     cited = "\n\n".join(f"[{marker}] {text}" for marker, text in passages.items())
-    prompt = (f"Question: {question['question']}\n\nReference answer: {question['reference']}\n\n"
+    # A follow-up means nothing without the turns before it.
+    earlier = "".join(f"Earlier question: {turn['question']}\nEarlier answer: {turn['answer']}\n\n"
+                      for turn in question.get("history", []))
+    prompt = (f"{earlier}Question: {question['question']}\n\nReference answer: {question['reference']}\n\n"
               f"Key facts:\n{key_facts}\n\nAnswer to grade:\n{answer}\n\nPassages it cites:\n\n{cited}")
     reply = model(JUDGE_MODEL, [{"role": "system", "content": GRADER_RULES}, {"role": "user", "content": prompt}],
                   MAX_GRADE_TOKENS)
@@ -126,12 +130,20 @@ def line(trace: dict) -> str:
 
 
 def summarise(trace: dict) -> dict:
-    """What summary.json keeps of one question."""
+    """What summary.json keeps of one question. Its cost and seconds are the answer's own, without the grading."""
     result = trace["grade"]
     return {"type": trace["golden"]["type"], "answerable": bool(trace["golden"]["answers"]),
             "refused": result["refused"], "correct": result["correct"], "grounded": result["grounded"],
             "citation_exact": result["citation_exact"], "stop": trace["diagnosis"]["stop"],
-            "cost": sum(call["cost"] for call in trace["calls"])}
+            "cost": sum(call["cost"] for call in trace["calls"] if call["step"] != "grade"),
+            "seconds": sum(seconds for stage, seconds in trace["seconds"].items() if stage != "grade")}
+
+
+def average(values: list, form: str) -> str:
+    """The average of the values that are there, formatted, or "—" when none are (a summary from before they were
+    kept)."""
+    values = [value for value in values if value is not None]
+    return form.format(sum(values) / len(values)) if values else "—"
 
 
 def count(values: list) -> str:
@@ -148,13 +160,15 @@ def print_scores(results: dict[str, dict]) -> None:
             groups[result["type"]].append(result)
     groups["all"] = [result for rows in list(groups.values()) for result in rows]
     print(f"{'type':<14}{'n':>3}  {'correct':<9}{'grounded':<10}{'citation exact':<16}{'refused when it should':<24}"
-          f"wrongly refused")
+          f"{'wrongly refused':<17}{'cost':>8}{'seconds':>9}")
     for kind, rows in groups.items():
         answerable = [row for row in rows if row["answerable"]]
         unanswerable = [row for row in rows if not row["answerable"]]
         print(f"{kind:<14}{len(rows):>3}  {count([row['correct'] for row in rows]):<9}"
               f"{count([row['grounded'] for row in rows]):<10}{count([row['citation_exact'] for row in rows]):<16}"
-              f"{count([row['refused'] for row in unanswerable]):<24}{count([row['refused'] for row in answerable])}")
+              f"{count([row['refused'] for row in unanswerable]):<24}{count([row['refused'] for row in answerable]):<17}"
+              f"{average([row.get('cost') for row in rows], '${:.4f}'):>8}"
+              f"{average([row.get('seconds') for row in rows], '{:.1f}'):>9}")
 
 
 def flips(previous: dict[str, dict], current: dict[str, dict]) -> list[str]:
@@ -167,10 +181,12 @@ def flips(previous: dict[str, dict], current: dict[str, dict]) -> list[str]:
     return changed
 
 
-def previous_run() -> dict[str, dict]:
-    """The questions in the last run's summary, or nothing before the first run. Run folders sort by time."""
-    summaries = sorted(RUNS.glob("*/summary.json"))
-    return json.loads(summaries[-1].read_text())["questions"] if summaries else {}
+def previous_run(mode: str, runs: Path = RUNS) -> dict[str, dict]:
+    """The questions in the last summary of a run in the same mode, or nothing before the first. Run folders sort
+    by time. Runs from before step 13 have no mode: they searched each question as typed."""
+    summaries = [json.loads(path.read_text()) for path in sorted(runs.glob("*/summary.json"))]
+    same = [summary for summary in summaries if summary.get("mode", "no-rewrite") == mode]
+    return same[-1]["questions"] if same else {}
 
 
 def check_judge(path: Path, model: Model = call_model) -> tuple[dict[str, list[bool]], list[str]]:
@@ -207,23 +223,26 @@ if __name__ == "__main__":
         print(f"\n{usage['calls']} grader calls, ${usage['cost']:.4f}")
         sys.exit()
 
+    mode = "no-rewrite" if "--no-rewrite" in sys.argv else "rewrite"
+    selectors = [arg for arg in sys.argv[1:] if not arg.startswith("--")]
     documents = load_documents()
     chunks = [chunk for document in documents for chunk in chunk_document(document)]
     by_id, names = {chunk.id: chunk for chunk in chunks}, {document.id: document.name for document in documents}
     questions = load_questions(documents)
-    unknown = [selector for selector in sys.argv[1:] if not select(questions, [selector])]
+    unknown = [selector for selector in selectors if not select(questions, [selector])]
     if unknown:
         sys.exit(f"Nothing matches {', '.join(unknown)}: use a question id, a type or a document name.")
-    questions = select(questions, sys.argv[1:])
+    questions = select(questions, selectors)
     search = build_search(chunks)
-    previous, folder = previous_run(), RUNS / f"{datetime.now():%Y-%m-%d-%H%M%S}"
+    previous, folder = previous_run(mode), RUNS / f"{datetime.now():%Y-%m-%d-%H%M%S}-{mode}"
 
     results = {}
     started = time.perf_counter()
     print(HEADER)
     for question in questions:
         try:
-            trace = run(question["question"], search, by_id, names, golden=question)
+            trace = run(question["question"], search, by_id, names, golden=question,
+                        history=question.get("history", []), rewrite_question=mode == "rewrite")
             trace["grade"] = grade(trace, question)
             trace["diagnosis"] = diagnose(trace, question, trace["grade"])
         except (RuntimeError, ValueError, httpx.HTTPError) as error:
@@ -237,12 +256,12 @@ if __name__ == "__main__":
         results[question["id"]] = summarise(trace)
         print(line(trace))
     seconds = time.perf_counter() - started
-    save({"seconds": seconds, "cost": usage["cost"], "questions": results}, folder / "summary.json")
+    save({"mode": mode, "seconds": seconds, "cost": usage["cost"], "questions": results}, folder / "summary.json")
 
     print()
     print_scores(results)
     print(f"\n{len(questions)} questions in {seconds / 60:.1f} minutes, {usage['calls']} model calls, "
           f"{usage['prompt_tokens']:,} tokens in, {usage['completion_tokens']:,} out, ${usage['cost']:.4f}")
     changed = flips(previous, results)
-    print("Changed since the last run: " + (", ".join(changed) if changed else "nothing"))
+    print(f"Changed since the last {mode} run: " + (", ".join(changed) if changed else "nothing"))
     print(f"Saved to {folder}")

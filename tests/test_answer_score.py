@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from eval.answer_score import JUDGE_MODEL, check_judge, flips, grade, grade_answer, select
+from eval.answer_score import JUDGE_MODEL, check_judge, flips, grade, grade_answer, previous_run, select, summarise
 from shapes import Chunk
 
 QUESTIONS = json.loads((Path(__file__).parent.parent / "eval" / "questions.json").read_text())
@@ -38,6 +38,17 @@ def verdict(*facts: tuple[bool, bool], grounded: bool = True) -> str:
 
 def no_model(model: str, messages: list[dict], max_tokens: int) -> str:
     raise AssertionError("the grader should not have been asked")
+
+
+def test_every_follow_up_has_one_or_two_earlier_turns_and_every_two_part_question_two_answers():
+    for question in QUESTIONS:
+        if question["type"] == "follow_up":
+            assert 1 <= len(question["history"]) <= 2, question["id"]
+            assert all(turn["question"].strip() and turn["answer"].strip() for turn in question["history"])
+        else:
+            assert "history" not in question, question["id"]
+        if question["type"] == "two_parts":
+            assert len({answer["document"] for answer in question["answers"]}) == 2, question["id"]
 
 
 def test_every_answerable_question_has_a_reference_and_key_facts():
@@ -79,6 +90,16 @@ def test_the_grader_gets_the_question_reference_key_facts_answer_and_cited_passa
                       f"Passages it cites:\n\n[P1] {PASSAGE['P1']}")
 
 
+def test_a_follow_up_is_graded_with_the_turns_before_it():
+    follow_up = BY_ID["follow-01"]
+    grader = FakeGrader(verdict((True, False)))
+    grade_answer(follow_up, "In the third lease year the rent is AZD 273,712 [P1].", PASSAGE, grader)
+    (_, prompt), = grader.calls
+    turn, = follow_up["history"]
+    assert prompt.startswith(f"Earlier question: {turn['question']}\nEarlier answer: {turn['answer']}\n\n"
+                             f"Question: And in the third year?\n\nReference answer: ")
+
+
 def test_a_grader_that_skips_a_key_fact_fails_loudly():
     with pytest.raises(ValueError, match="judged 1 key facts instead of 2"):
         grade_answer(NOTICE, "The lease ends early [P1].", PASSAGE, FakeGrader(verdict((True, False))))
@@ -100,7 +121,7 @@ def test_citation_exact_means_every_answer_passage_is_cited_and_the_grader_call_
 def test_a_selector_is_a_question_id_a_type_or_a_document():
     assert select(QUESTIONS, []) == QUESTIONS
     assert [question["id"] for question in select(QUESTIONS, ["office_lease.pdf"])] == [
-        "exact-02", "paraphrase-05", "paraphrase-06", "two-04", "two-06", "table-01"]
+        "exact-02", "paraphrase-05", "paraphrase-06", "two-04", "two-06", "table-01", "follow-01", "parts-03"]
     picked = [question["id"] for question in select(QUESTIONS, ["arabic", "two-03", "none-02"])]
     assert picked == ["two-03"] + [f"arabic-0{n}" for n in range(1, 8)] + ["none-02"]
     assert select(QUESTIONS, ["no-such-thing"]) == []
@@ -111,6 +132,31 @@ def test_flips_are_only_counted_for_questions_in_both_runs():
     current = {"a": {"correct": False}, "b": {"correct": True}, "c": {"correct": True}, "d": {"correct": False},
                "e": {"error": "cut off"}}
     assert flips(previous, current) == ["a: correct → wrong", "b: wrong → correct"]
+
+
+def test_the_previous_run_is_the_last_one_in_the_same_mode(tmp_path):
+    def summary(folder: str, mode: str | None, correct: bool) -> None:
+        (tmp_path / folder).mkdir()
+        (tmp_path / folder / "summary.json").write_text(json.dumps(
+            ({"mode": mode} if mode else {}) | {"questions": {"q": {"correct": correct}}}))
+    assert previous_run("rewrite", tmp_path) == {}
+    summary("2026-12-07-154753", None, True)                  # before step 13: searched as typed
+    summary("2026-12-08-100000-rewrite", "rewrite", False)
+    summary("2026-12-08-110000-no-rewrite", "no-rewrite", False)
+    summary("2026-12-08-120000-rewrite", "rewrite", True)
+    assert previous_run("rewrite", tmp_path) == {"q": {"correct": True}}
+    assert previous_run("no-rewrite", tmp_path) == {"q": {"correct": False}}
+    (tmp_path / "2026-12-08-110000-no-rewrite" / "summary.json").unlink()
+    assert previous_run("no-rewrite", tmp_path) == {"q": {"correct": True}}
+
+
+def test_the_summary_keeps_the_answers_own_cost_and_seconds_without_the_grading():
+    trace = {"golden": DEPOSIT, "diagnosis": {"stop": None},
+             "grade": {"refused": False, "correct": True, "grounded": True, "citation_exact": True},
+             "calls": [{"step": "write", "cost": 0.01}, {"step": "check", "cost": 0.002}, {"step": "grade", "cost": 0.5}],
+             "seconds": {"rewrite": 1.0, "write": 4.0, "grade": 9.0}}
+    result = summarise(trace)
+    assert result["cost"] == pytest.approx(0.012) and result["seconds"] == pytest.approx(5.0)
 
 
 def test_check_judge_counts_agreement_and_lists_each_disagreement(tmp_path):

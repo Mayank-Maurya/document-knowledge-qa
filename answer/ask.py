@@ -3,7 +3,7 @@
     python -m answer.ask "How much is the security deposit on the office lease?"     # the eval documents
     python -m answer.ask "What is the notice period?" contract.docx nda.pdf          # your own files
 
-Search (hybrid + rerank) -> write (step 8) -> cite (step 9) -> check (step 10).
+Rewrite (step 13) -> search (hybrid + rerank) -> write (step 8) -> cite (step 9) -> check (step 10).
 """
 import sys
 import time
@@ -14,6 +14,8 @@ from typing import Callable
 from answer.checker import check_answer
 from answer.citations import write_cited
 from answer.model import Model, call_model, usage
+from answer.rewrite import rewrite
+from answer.writer import CONTEXT_BUDGET
 from chunking.chunker import chunk_document
 from parsing.parser import Parser
 from search.hybrid import fuse
@@ -30,7 +32,8 @@ def build_search(chunks: list[Chunk]) -> Callable[..., list[Hit]]:
     keyword, vector, reranker = KeywordIndex(chunks), VectorIndex(chunks, Embedder()), Reranker(chunks)
 
     def search(question: str, trace: dict | None = None) -> list[Hit]:
-        """The reranked hits. Given a trace (step 11), each stage's hits and seconds are recorded in it."""
+        """The reranked hits. Given a trace (step 11), each stage's hits are added to its list of searches, and each
+        stage's seconds to its running times."""
         started = time.perf_counter()
         keyword_hits = keyword.search(question, top_k=50)
         after_keyword = time.perf_counter()
@@ -40,21 +43,39 @@ def build_search(chunks: list[Chunk]) -> Callable[..., list[Hit]]:
         after_fusion = time.perf_counter()
         reranked = reranker.rerank(question, hybrid_hits)
         if trace is not None:
-            trace["search"] = {"keyword": [asdict(hit) for hit in keyword_hits],
-                               "vector": [asdict(hit) for hit in vector_hits],
-                               "hybrid": [asdict(hit) for hit in hybrid_hits],
-                               "reranked": [asdict(hit) for hit in reranked]}
-            trace.setdefault("seconds", {}).update({
-                "keyword": after_keyword - started, "vector": after_vector - after_keyword,
-                "fusion": after_fusion - after_vector, "rerank": time.perf_counter() - after_fusion})
+            trace.setdefault("searches", []).append({"query": question,
+                                                     "keyword": [asdict(hit) for hit in keyword_hits],
+                                                     "vector": [asdict(hit) for hit in vector_hits],
+                                                     "hybrid": [asdict(hit) for hit in hybrid_hits],
+                                                     "reranked": [asdict(hit) for hit in reranked]})
+            seconds = trace.setdefault("seconds", {})
+            for stage, spent in (("keyword", after_keyword - started), ("vector", after_vector - after_keyword),
+                                 ("fusion", after_fusion - after_vector), ("rerank", time.perf_counter() - after_fusion)):
+                seconds[stage] = seconds.get(stage, 0) + spent
         return reranked
     return search
 
 
-def ask(question: str, search: Callable[[str], list[Hit]], by_id: dict[str, Chunk], names: dict[str, str],
-        model: Model = call_model) -> Answer:
-    """Search, write a cited answer, then check every cited sentence."""
-    return check_answer(write_cited(question, search(question), by_id, names, model), by_id, model)
+def retrieve(question: str, search: Callable[..., list[Hit]], history: list[dict] = (), model: Model = call_model,
+             trace: dict | None = None, rewrite_question: bool = True) -> tuple[str, list[Hit]]:
+    """Rewrite the question (step 13) and search each of its parts. Returns the standalone question and the hits,
+    best first: one part's reranked hits as they are, or each part's best CONTEXT_BUDGET merged by rank (step 6), so
+    every part's best passage reaches the writer. rewrite_question=False searches the question as typed."""
+    rewritten = rewrite(history, question, model) if rewrite_question else {"question": question, "parts": [question]}
+    if trace is not None and rewrite_question:
+        trace["rewrite"] = rewritten
+    lists = [search(part, trace) for part in rewritten["parts"]]
+    # Only each part's best: merging whole top-50 lists lifts chunks that are middling for both parts above one part's
+    # best, and lost the penalty in two-05 ("the deadline to register for corporate tax, and the penalty for missing it").
+    return rewritten["question"], lists[0] if len(lists) == 1 else fuse([hits[:CONTEXT_BUDGET] for hits in lists])
+
+
+def ask(question: str, search: Callable[..., list[Hit]], by_id: dict[str, Chunk], names: dict[str, str],
+        model: Model = call_model, history: list[dict] = (), trace: dict | None = None) -> Answer:
+    """Rewrite the question with the conversation so far, search, write a cited answer, then check every cited
+    sentence. Given a trace, the rewrite and the searches are recorded in it."""
+    standalone, hits = retrieve(question, search, history, model, trace)
+    return check_answer(write_cited(standalone, hits, by_id, names, model), by_id, model)
 
 
 def show(answer: Answer, by_id: dict[str, Chunk], names: dict[str, str]) -> None:

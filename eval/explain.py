@@ -1,9 +1,10 @@
 """Step 11: the explain view. Prints one trace in pipeline order, to see what happened to a question.
 
-1. The question, and for an eval question where its answer is.
+1. The question, the turns before it and its rewrite (step 13), and for an eval question where its answer is.
 2. The chunk journey: one row per chunk, with its rank and score in keyword, vector, hybrid and reranked, and the
-   marker it was shown to the writer under. ★ marks the chunks that hold the answer.
-3. Each stage's top 10, with the start of each chunk's text.
+   marker it was shown to the writer under. ★ marks the chunks that hold the answer. When there were several
+   searches (one per part of the question), each chunk's best rank in any of them.
+3. Each search's top 10 in each stage, with the start of each chunk's text.
 4. The prompt sent to the writer, its reply (and the retry, if there was one), the citations and the checker.
 5. The diagnosis, then the time, tokens and cost.
 """
@@ -16,27 +17,28 @@ STAGES = ("keyword", "vector", "hybrid", "reranked")
 SCORE_FORMATS = {"keyword": "{:.2f}", "vector": "{:.3f}", "hybrid": "{:.4f}", "reranked": "{:.2f}"}
 
 
-def place(hits: list[dict], chunk_id: str) -> tuple[int, float] | None:
-    """The chunk's (rank, score) in one stage's hits, or None when it isn't there."""
-    for hit in hits:
-        if hit["chunk_id"] == chunk_id:
-            return hit["rank"], hit["score"]
-    return None
+def place(trace: dict, stage: str, chunk_id: str) -> tuple[int, float] | None:
+    """The chunk's best (rank, score) in one stage of any of the searches, or None when it isn't there."""
+    places = [(hit["rank"], hit["score"]) for search in trace["searches"] for hit in search[stage]
+              if hit["chunk_id"] == chunk_id]
+    return min(places, default=None)
 
 
 def journey(trace: dict) -> list[dict]:
     """One row per chunk worth following: the chunks that hold the answer, every chunk shown to the writer, the
     reranked top 10 and the top 5 of each other stage. Each row has the chunk's (rank, score) in every stage."""
-    search, gold = trace["search"], gold_chunks(trace)
-    picked = gold | set(trace["passages"].values()) | {hit["chunk_id"] for hit in search["reranked"][:10]}
-    for stage in ("keyword", "vector", "hybrid"):
-        picked |= {hit["chunk_id"] for hit in search[stage][:5]}
+    gold = gold_chunks(trace)
+    picked = gold | set(trace["passages"].values())
+    for search in trace["searches"]:
+        picked |= {hit["chunk_id"] for hit in search["reranked"][:10]}
+        for stage in ("keyword", "vector", "hybrid"):
+            picked |= {hit["chunk_id"] for hit in search[stage][:5]}
     markers = {chunk_id: marker for marker, chunk_id in trace["passages"].items()}
     rows = []
     for chunk_id in picked:
         row = {"chunk_id": chunk_id, "gold": chunk_id in gold, "marker": markers.get(chunk_id, "")}
         for stage in STAGES:
-            row[stage] = place(search[stage], chunk_id)
+            row[stage] = place(trace, stage, chunk_id)
         rows.append(row)
 
     def order(row: dict) -> tuple[int, int]:
@@ -64,10 +66,18 @@ def title(text: str) -> None:
 
 def show_question(trace: dict) -> None:
     golden = trace.get("golden")
+    for turn in (golden or {}).get("history", []):
+        print(f"Earlier question: {turn['question']}\nEarlier answer: {turn['answer']}")
+    print(f"{golden['id']} ({golden['type']}): {trace['question']}" if golden else f"Question: {trace['question']}")
+    rewritten = trace.get("rewrite")
+    if rewritten and rewritten["parts"] != [trace["question"]]:
+        print(f"  rewritten: {rewritten['question']}")
+        if len(rewritten["parts"]) > 1:
+            print("  searched as: " + " | ".join(rewritten["parts"]))
+    if rewritten and "failed" in rewritten:
+        print(f"  the rewrite failed, so the question was searched as typed: {rewritten['failed']}")
     if not golden:
-        print(f"Question: {trace['question']}")
         return
-    print(f"{golden['id']} ({golden['type']}): {trace['question']}")
     for answer, (_, start, end) in zip(golden["answers"], golden["ranges"]):
         print(f'  the answer is in {answer["document"]}, characters {start} to {end}: "{answer["quote"][:100]}"')
     if not golden["answers"]:
@@ -76,7 +86,8 @@ def show_question(trace: dict) -> None:
 
 def show_journey(trace: dict) -> None:
     chunks, names = chunks_of(trace), trace["documents"]
-    title("Chunk journey: rank and score in each stage (★ holds the answer, — not in that stage's top 50)")
+    best = f", best of {len(trace['searches'])} searches" if len(trace["searches"]) > 1 else ""
+    title(f"Chunk journey: rank and score in each stage{best} (★ holds the answer, — not in that stage's top 50)")
     print(f"   {'keyword':<14}{'vector':<14}{'hybrid':<15}{'reranked':<14}{'shown':<7}chunk")
     for row in journey(trace):
         cells = []
@@ -93,13 +104,15 @@ def show_journey(trace: dict) -> None:
 def show_stages(trace: dict) -> None:
     chunks, names, gold = chunks_of(trace), trace["documents"], gold_chunks(trace)
     markers = {chunk_id: marker for marker, chunk_id in trace["passages"].items()}
-    for stage in STAGES:
-        title(f"{stage} top 10")
-        for hit in trace["search"][stage][:10]:
-            chunk = chunks[hit["chunk_id"]]
-            mark = ("★" if chunk.id in gold else " ") + f"{markers.get(chunk.id, ''):<3}"
-            print(f"{mark} {hit['rank']:>2}  {SCORE_FORMATS[stage].format(hit['score']):>7}  {where(chunk, names)}")
-            print(f"{'':<16}{snippet(chunk)}")
+    for number, search in enumerate(trace["searches"], start=1):
+        print(f"\nSearch {number} of {len(trace['searches'])}: {search['query']}")
+        for stage in STAGES:
+            title(f"{stage} top 10")
+            for hit in search[stage][:10]:
+                chunk = chunks[hit["chunk_id"]]
+                mark = ("★" if chunk.id in gold else " ") + f"{markers.get(chunk.id, ''):<3}"
+                print(f"{mark} {hit['rank']:>2}  {SCORE_FORMATS[stage].format(hit['score']):>7}  {where(chunk, names)}")
+                print(f"{'':<16}{snippet(chunk)}")
 
 
 def show_answer(trace: dict) -> None:
@@ -176,6 +189,8 @@ def show_cost(trace: dict) -> None:
 
 def show(trace: dict) -> None:
     """Print the whole trace, in pipeline order."""
+    if "search" in trace:       # a trace saved before step 13 has one search, under "search"
+        trace["searches"] = [{"query": trace["question"]} | trace.pop("search")]
     show_question(trace)
     show_journey(trace)
     show_stages(trace)

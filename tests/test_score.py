@@ -1,7 +1,7 @@
 import pytest
 
 from chunking.chunker import chunk_document
-from eval.score import answer_range, load_documents, load_questions, overlaps, score
+from eval.score import answer_range, load_documents, load_questions, overlaps, score, searchable
 from shapes import Chunk, Document, Hit
 
 
@@ -95,3 +95,12 @@ def test_every_golden_answer_is_found_once_and_sits_inside_a_chunk():
     for golden in questions:
         for answer in golden["ranges"]:
             assert any(overlaps(chunk, answer) for chunk in chunks), golden["id"]
+        if golden["type"] == "two_parts":
+            # Two separate facts: no one chunk may hold both.
+            holders = [{chunk.id for chunk in chunks if overlaps(chunk, answer)} for answer in golden["ranges"]]
+            assert not set.intersection(*holders), golden["id"]
+
+
+def test_follow_ups_are_left_out_of_search_scoring():
+    assert searchable({"question": "What is the annual rent in the third lease year?", "answers": []})
+    assert not searchable({"question": "And in the third year?", "history": [{"question": "q", "answer": "a"}]})

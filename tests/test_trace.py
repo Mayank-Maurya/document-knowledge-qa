@@ -4,7 +4,7 @@ import pytest
 
 from answer.ask import build_search
 from answer.model import WRITER_MODEL, JUDGE_MODEL, usage
-from eval.explain import journey
+from eval.explain import journey, show
 from eval.trace import record_calls, run
 from search.hybrid import fuse
 from search.keyword import KeywordIndex
@@ -33,7 +33,8 @@ def test_search_records_each_stage_and_returns_what_it_returns_without_a_trace(s
     trace = {}
     hits = search(QUESTION, trace)
     assert hits == search(QUESTION)
-    stages = trace["search"]
+    stages, = trace["searches"]
+    assert stages["query"] == QUESTION
     assert stages["keyword"] == [asdict(hit) for hit in KeywordIndex(LEASE).search(QUESTION, top_k=50)]
     assert {hit["found_by"] for hit in stages["vector"]} == {"vector"} and len(stages["vector"]) == 4
     # hybrid is the fusion of the two recorded lists, and the reranker re-sorts exactly those chunks
@@ -42,6 +43,15 @@ def test_search_records_each_stage_and_returns_what_it_returns_without_a_trace(s
     assert stages["reranked"] == [asdict(hit) for hit in hits]
     assert sorted(hit["chunk_id"] for hit in stages["reranked"]) == sorted(hit["chunk_id"] for hit in stages["hybrid"])
     assert list(trace["seconds"]) == ["keyword", "vector", "fusion", "rerank"]
+
+
+def test_each_search_is_added_to_the_trace_and_its_seconds_to_the_running_times(search):
+    trace = {}
+    search(QUESTION, trace)
+    first = dict(trace["seconds"])
+    search("Who insures the fit-out?", trace)
+    assert [entry["query"] for entry in trace["searches"]] == [QUESTION, "Who insures the fit-out?"]
+    assert all(trace["seconds"][stage] > first[stage] for stage in first)
 
 
 def spending(*costs: float):
@@ -82,24 +92,31 @@ class FakeModel:
 def fake_search(question: str, trace: dict) -> list[Hit]:
     """Search as if the deposit chunk came second, with c4 found by nothing."""
     hits = [Hit(chunk_id, 1.0, rank, "test") for rank, chunk_id in enumerate(["c1", "c2", "c3"], start=1)]
-    trace["search"] = {stage: [asdict(hit) for hit in hits] for stage in ("keyword", "vector", "hybrid", "reranked")}
+    trace["searches"].append({"query": question} | {stage: [asdict(hit) for hit in hits]
+                                                    for stage in ("keyword", "vector", "hybrid", "reranked")})
     return hits
 
 
-def test_run_records_the_passages_calls_citations_verdicts_and_chunks():
-    model = FakeModel("The deposit is AZD 64,500 [P2]. The lease is for 6 years [P1].",
+def test_run_records_the_rewrite_passages_calls_citations_verdicts_and_chunks():
+    model = FakeModel('{"question": "How much is the security deposit on the lease?", "parts": '
+                      '["How much is the security deposit on the lease?"]}',
+                      "The deposit is AZD 64,500 [P2]. The lease is for 6 years [P1].",
                       '{"supported": true, "reason": "It says so."}')
     golden = {"id": "q", "type": "paraphrase", "answers": [], "ranges": [("doc1", 450, 460)]}     # inside c4
     trace = run(QUESTION, fake_search, BY_ID, NAMES, model, golden)
+    assert trace["question"] == QUESTION
+    assert trace["rewrite"]["parts"] == ["How much is the security deposit on the lease?"]
+    assert [search["query"] for search in trace["searches"]] == ["How much is the security deposit on the lease?"]
     assert trace["passages"] == {"P1": "c1", "P2": "c2", "P3": "c3"}
     assert trace["citations"] == {"P1": "c1", "P2": "c2"}
-    assert [call["step"] for call in trace["calls"]] == ["write", "check"]
-    assert [call["model"] for call in trace["calls"]] == [WRITER_MODEL, JUDGE_MODEL]
+    assert [call["step"] for call in trace["calls"]] == ["rewrite", "write", "check"]
+    assert [call["model"] for call in trace["calls"]] == [JUDGE_MODEL, WRITER_MODEL, JUDGE_MODEL]
+    assert trace["calls"][1]["messages"][1]["content"].endswith("Question: How much is the security deposit on the lease?")
     assert [(verdict["supported"], verdict["decided_by"]) for verdict in trace["verdicts"]] == [
         (True, "judge"), (False, "number check")]
     assert sorted(trace["chunks"]) == ["c1", "c2", "c3", "c4"]        # c4 holds the answer, though nothing found it
     assert trace["chunks"]["c2"] == asdict(BY_ID["c2"]) and trace["documents"] == NAMES
-    assert {"write", "check"} <= set(trace["seconds"])
+    assert {"rewrite", "write", "check"} <= set(trace["seconds"])
 
 
 def stage(*numbers: int) -> list[dict]:
@@ -111,9 +128,9 @@ def stage(*numbers: int) -> list[dict]:
 def test_the_journey_has_each_chunks_rank_and_score_in_every_stage():
     chunks = {f"c{n}": asdict(make_chunk(n)) for n in range(1, 40)}
     trace = {"golden": {"ranges": [("doc1", 3150, 3160)]},              # inside c31, which no search found
-             "search": {"keyword": stage(*range(1, 13)), "vector": stage(12, 11, 13, 14, 15, 16, 17, 18, 19, 2),
-                        "hybrid": stage(12, 2, 11, 13, 1, 3, 14, 4, 5, 15, 6, 16, 7, 17, 8),
-                        "reranked": stage(14, 2, 6, 13, 17, 12, 1, 3, 11, 16, 15, 4, 5, 7, 8)},
+             "searches": [{"keyword": stage(*range(1, 13)), "vector": stage(12, 11, 13, 14, 15, 16, 17, 18, 19, 2),
+                           "hybrid": stage(12, 2, 11, 13, 1, 3, 14, 4, 5, 15, 6, 16, 7, 17, 8),
+                           "reranked": stage(14, 2, 6, 13, 17, 12, 1, 3, 11, 16, 15, 4, 5, 7, 8)}],
              "passages": {"P1": "c14", "P2": "c2", "P3": "c6", "P4": "c13", "P5": "c17"},
              "chunks": chunks}
     rows = {row["chunk_id"]: row for row in journey(trace)}
@@ -125,3 +142,28 @@ def test_the_journey_has_each_chunks_rank_and_score_in_every_stage():
     assert set(rows) == {"c14", "c2", "c6", "c13", "c17", "c12", "c1", "c3", "c11", "c16", "c4", "c5", "c15", "c31"}
     assert [row["chunk_id"] for row in journey(trace)][:3] == ["c14", "c2", "c6"]
     assert journey(trace)[-3:] == [rows["c4"], rows["c5"], rows["c31"]]        # c31 was never reranked: last
+
+
+def test_with_several_searches_the_journey_gives_each_chunks_best_place_in_any_of_them():
+    chunks = {f"c{n}": asdict(make_chunk(n)) for n in range(1, 10)}
+    first = {"keyword": stage(1, 2), "vector": stage(2, 1), "hybrid": stage(1, 2), "reranked": stage(2, 1)}
+    second = {"keyword": stage(3, 2), "vector": stage(3), "hybrid": stage(3, 2, 4), "reranked": stage(3, 2, 4)}
+    trace = {"golden": None, "searches": [first, second], "passages": {"P1": "c2", "P2": "c3"}, "chunks": chunks}
+    rows = {row["chunk_id"]: row for row in journey(trace)}
+    assert set(rows) == {"c1", "c2", "c3", "c4"}                  # c4: in the second search's reranked top 10 only
+    assert rows["c2"]["keyword"][0] == 2 and rows["c2"]["reranked"][0] == 1      # rank 2 in both, then 1 in the first
+    assert rows["c3"]["reranked"][0] == 1 and rows["c3"]["vector"][0] == 1      # found by the second search only
+    assert rows["c1"]["reranked"][0] == 2
+
+
+def test_a_trace_saved_before_step_13_with_one_search_is_still_shown(capsys):
+    chunks = {f"c{n}": asdict(make_chunk(n, f"Text {n}.")) for n in range(1, 4)}
+    old = {"question": QUESTION, "golden": None, "passages": {"P1": "c2"}, "chunks": chunks, "documents": NAMES,
+           "search": {name: stage(2, 1, 3) for name in ("keyword", "vector", "hybrid", "reranked")},
+           "calls": [{"step": "write", "model": WRITER_MODEL, "messages": [{"role": "user", "content": "the prompt"}],
+                      "reply": "It is AZD 5 [P1].", "seconds": 1.0, "prompt_tokens": 10, "completion_tokens": 5,
+                      "cost": 0.001}],
+           "answer": "It is AZD 5 [P1].", "citations": {"P1": "c2"}, "problems": [], "verdicts": [], "seconds": {}}
+    show(old)
+    shown = capsys.readouterr().out
+    assert f"Search 1 of 1: {QUESTION}" in shown and "lease.pdf p1 200-300" in shown

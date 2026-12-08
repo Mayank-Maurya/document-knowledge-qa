@@ -18,8 +18,8 @@ def make_trace(keyword=(2,), vector=(), fused=(2,), reranked=(2,), cited=("P1",)
     """A trace in which search found the given chunk numbers, best first; the reranked top 5 were shown."""
     passages = {f"P{number}": f"c{n}" for number, n in enumerate(reranked[:5], start=1)}
     return {"question": "q", "answer": answer, "chunks": CHUNKS, "passages": passages,
-            "search": {"keyword": hits(*keyword), "vector": hits(*vector), "hybrid": hits(*fused),
-                       "reranked": hits(*reranked)},
+            "searches": [{"query": "q", "keyword": hits(*keyword), "vector": hits(*vector), "hybrid": hits(*fused),
+                          "reranked": hits(*reranked)}],
             "citations": {marker: passages[marker] for marker in cited},
             "verdicts": [{"sentence": answer, "supported": not flagged, "reason": "", "decided_by": "judge"}]}
 
@@ -60,7 +60,7 @@ def test_an_answer_lost_in_fusion_or_reranking_says_where():
     assert stop(make_trace(keyword=(5, 2), fused=(5,), reranked=(5,)), question(IN_C2)) == (
         5, "no", "not in the fused top 50")
     assert stop(make_trace(fused=(2, 3, 4, 5, 6, 7, 8), reranked=(3, 4, 5, 6, 7, 8, 2)), question(IN_C2)) == (
-        5, "no", "reranked to 7, below the 5 shown")
+        5, "no", "reranked to 7, not among the 5 shown")
 
 
 def test_without_a_grade_the_answer_and_checker_are_not_judged_and_the_walk_goes_on():
@@ -92,6 +92,29 @@ def test_a_two_passage_question_needs_every_passage_and_reports_partial_results(
     assert stop(make_trace(keyword=(2, 3)), question(IN_C2, IN_C9))[:2] == (4, "1 of 2")
     assert stop(make_trace(keyword=(5,)), question(IN_C2, IN_C9))[:2] == (4, "0 of 2")
     lost = make_trace(keyword=(2, 9), fused=(2, 3, 4, 5, 6, 7, 9), reranked=(2, 3, 4, 5, 6, 7, 9))
-    assert stop(lost, question(IN_C2, IN_C9)) == (5, "1 of 2", "quote 2 reranked to 7, below the 5 shown")
+    assert stop(lost, question(IN_C2, IN_C9)) == (5, "1 of 2", "quote 2 reranked to 7, not among the 5 shown")
     both = make_trace(keyword=(2, 9), fused=(2, 9), reranked=(2, 9), cited=("P1",))
     assert stop(both, question(IN_C2, IN_C9), RIGHT)[:2] == (7, "1 of 2")
+
+
+def test_a_chunk_found_by_any_of_the_searches_counts_and_the_note_gives_its_best_rank():
+    trace = make_trace(keyword=(5,), vector=(6,), fused=(5, 6), reranked=(5, 6))
+    trace["searches"].append({"query": "part 2", "keyword": hits(7, 2), "vector": hits(2), "hybrid": hits(2, 7),
+                              "reranked": hits(2, 7)})
+    trace["passages"] = {"P1": "c5", "P2": "c2"}
+    steps = diagnose(trace, question(IN_C2))["steps"]
+    assert (steps[3]["result"], steps[3]["note"]) == ("yes", "best rank: keyword 2, vector 1")
+    assert (steps[4]["result"], steps[4]["note"]) == ("yes", "shown as P2")
+    trace["searches"][0]["keyword"] = hits(5, 6, 9, 2)                       # found by both searches: the best rank
+    assert diagnose(trace, question(IN_C2))["steps"][3]["note"] == "best rank: keyword 2, vector 1"
+
+
+def test_a_search_miss_after_the_rewrite_changed_the_question_also_blames_the_rewrite():
+    missed = make_trace(keyword=(5,), fused=(5,), reranked=(5,))
+    assert diagnose(missed, question(IN_C2))["cause"] == "search (3, 5)"
+    missed["rewrite"] = {"question": "q", "parts": ["q"]}                    # left as it was typed
+    assert diagnose(missed, question(IN_C2))["cause"] == "search (3, 5)"
+    missed["rewrite"] = {"question": "What is the deposit?", "parts": ["What is the deposit?"]}
+    assert diagnose(missed, question(IN_C2))["cause"] == "search (3, 5), or the rewrite changed the question (13)"
+    lost = make_trace(keyword=(5, 2), fused=(5,), reranked=(5,)) | {"rewrite": missed["rewrite"]}
+    assert diagnose(lost, question(IN_C2))["cause"] == "ranking (6, 7) or the context budget (8)"

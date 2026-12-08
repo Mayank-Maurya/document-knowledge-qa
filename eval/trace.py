@@ -1,12 +1,12 @@
 """Step 11: record everything that happens to one question, then explain it.
 
-    python -m eval.trace paraphrase-05                               # an eval question, by its id
+    python -m eval.trace paraphrase-05                               # an eval question, by its id (a follow-up gets its turns)
     python -m eval.trace "What is the notice period?" contract.docx  # any question, on any files you name
     python -m eval.trace show eval/runs/<file>.json                  # print a saved trace again
 
-A trace is a plain dict, saved as JSON under eval/runs/: the hits of each search stage, the passages shown to the
-writer, every model call (the exact messages, the reply, seconds, tokens and cost), the citations, the checker's
-verdicts and the seconds each stage took. It keeps every chunk it mentions, so a saved trace can be shown on its
+A trace is a plain dict, saved as JSON under eval/runs/: the question's rewrite (step 13), the hits of each stage of
+every search run, the passages shown to the writer, every model call (the exact messages, the reply, seconds, tokens
+and cost), the citations, the checker's verdicts and the seconds each stage took. It keeps every chunk it mentions, so a saved trace can be shown on its
 own. For an eval question it also keeps the question with its answer ranges, and the diagnosis.
 """
 import json
@@ -17,14 +17,14 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
-from answer.ask import build_search
+from answer.ask import build_search, retrieve
 from answer.checker import check_answer
 from answer.citations import write_cited
 from answer.model import Model, call_model, usage
 from answer.writer import CONTEXT_BUDGET
 from chunking.chunker import chunk_document
 from eval.diagnose import diagnose
-from eval.explain import show
+from eval.explain import STAGES, show
 from eval.score import load_questions, overlaps
 from parsing.parser import Parser
 from shapes import Chunk, Verdict
@@ -56,15 +56,21 @@ def decided_by(verdict: Verdict) -> str:
 
 
 def run(question: str, search: Callable[..., list], by_id: dict[str, Chunk], names: dict[str, str],
-        model: Model = call_model, golden: dict | None = None) -> dict:
-    """Answer the question the way answer.ask does (search, write, cite, check) and return the trace.
-    golden is the eval question, with its answer ranges, when the question is one."""
-    trace = {"question": question, "golden": golden, "seconds": {}, "calls": []}
-    hits = search(question, trace)
+        model: Model = call_model, golden: dict | None = None, history: list[dict] = (),
+        rewrite_question: bool = True) -> dict:
+    """Answer the question the way answer.ask does (rewrite, search, write, cite, check) and return the trace.
+    golden is the eval question, with its answer ranges, when the question is one; history the turns before it.
+    rewrite_question=False searches the question as typed, as before step 13."""
+    trace = {"question": question, "golden": golden, "seconds": {}, "calls": [], "searches": []}
+    started = time.perf_counter()
+    standalone, hits = retrieve(question, search, history, record_calls(model, trace, "rewrite"), trace, rewrite_question)
+    if rewrite_question:
+        # The rewrite's own seconds: everything retrieve took, less the searches, which add up their own stages.
+        trace["seconds"]["rewrite"] = time.perf_counter() - started - sum(trace["seconds"].values())
     trace["passages"] = {f"P{number}": hit.chunk_id for number, hit in enumerate(hits[:CONTEXT_BUDGET], start=1)}
 
     started = time.perf_counter()
-    answer = write_cited(question, hits, by_id, names, record_calls(model, trace, "write"))
+    answer = write_cited(standalone, hits, by_id, names, record_calls(model, trace, "write"))
     trace["seconds"]["write"] = time.perf_counter() - started
     started = time.perf_counter()
     check_answer(answer, by_id, record_calls(model, trace, "check"))
@@ -74,7 +80,7 @@ def run(question: str, search: Callable[..., list], by_id: dict[str, Chunk], nam
     trace["verdicts"] = [asdict(verdict) | {"decided_by": decided_by(verdict)} for verdict in answer.verdicts]
     # Every chunk the trace mentions: the search hits (the passages and citations are among them), and the
     # chunks that hold the eval answer, even when no search found them.
-    mentioned = {hit["chunk_id"] for hits in trace["search"].values() for hit in hits}
+    mentioned = {hit["chunk_id"] for search in trace["searches"] for stage in STAGES for hit in search[stage]}
     if golden:
         mentioned |= {chunk.id for chunk in by_id.values() if any(overlaps(chunk, answer) for answer in golden["ranges"])}
     trace["chunks"] = {chunk_id: asdict(by_id[chunk_id]) for chunk_id in sorted(mentioned)}
@@ -103,7 +109,7 @@ if __name__ == "__main__":
     question = golden.get(sys.argv[1])
 
     text = question["question"] if question else sys.argv[1]
-    trace = run(text, build_search(chunks), by_id, names, golden=question)
+    trace = run(text, build_search(chunks), by_id, names, golden=question, history=(question or {}).get("history", []))
     if question:
         trace["diagnosis"] = diagnose(trace, question)
     show(trace)

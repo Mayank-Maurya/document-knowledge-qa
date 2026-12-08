@@ -1,9 +1,10 @@
 """Step 11: walk one traced answer back to the step that failed.
 
 For an eval question, ask the plan's eight questions in order and stop at the first "no". Each "no" names the
-step to fix. A question with several answer passages needs every one, so a partial result reads "1 of 2".
+step to fix. A question with several answer passages needs every one, so a partial result reads "1 of 2". A question
+that was rewritten into parts (step 13) ran several searches: a chunk counts as found if any of them found it.
 """
-from answer.writer import CONTEXT_BUDGET, is_refusal
+from answer.writer import is_refusal
 from eval.score import Range, overlaps
 from shapes import Chunk
 
@@ -37,12 +38,12 @@ def ranges_found(ranges: list[Range], chunk_ids: list[str], chunks: dict[str, Ch
 
 
 def gold_rank(trace: dict, stage: str, ranges: list[Range]) -> int | None:
-    """The best rank, in one search stage, of a chunk that overlaps the answer. None when no such chunk is there."""
+    """The best rank, in one search stage of any of the searches, of a chunk that overlaps the answer. None when no
+    such chunk is there."""
     chunks = chunks_of(trace)
-    for hit in trace["search"][stage]:          # best first
-        if any(overlaps(chunks[hit["chunk_id"]], answer) for answer in ranges):
-            return hit["rank"]
-    return None
+    ranks = [hit["rank"] for search in trace["searches"] for hit in search[stage]
+             if any(overlaps(chunks[hit["chunk_id"]], answer) for answer in ranges)]
+    return min(ranks, default=None)
 
 
 def result(found: int, total: int) -> str:
@@ -74,7 +75,7 @@ def walk(trace: dict, question: dict, grade: dict | None):
     else:
         yield result(whole, len(ranges)), "a quote is split across chunks"
 
-    searched = [hit["chunk_id"] for stage in ("keyword", "vector") for hit in trace["search"][stage]]
+    searched = [hit["chunk_id"] for search in trace["searches"] for stage in ("keyword", "vector") for hit in search[stage]]
     keyword, vector = gold_rank(trace, "keyword", ranges), gold_rank(trace, "vector", ranges)
     note = f"best rank: keyword {keyword or '—'}, vector {vector or '—'}"
     yield result(ranges_found(ranges, searched, chunks), len(ranges)), note
@@ -84,7 +85,7 @@ def walk(trace: dict, question: dict, grade: dict | None):
     for number, answer in enumerate(ranges, start=1):
         if not ranges_found([answer], shown, chunks):
             rank = gold_rank(trace, "reranked", [answer])
-            where = f"reranked to {rank}, below the {CONTEXT_BUDGET} shown" if rank else "not in the fused top 50"
+            where = f"reranked to {rank}, not among the {len(shown)} shown" if rank else "not in the fused top 50"
             lost.append(where if len(ranges) == 1 else f"quote {number} {where}")
     markers = [marker for marker, chunk_id in trace["passages"].items() if ranges_found(ranges, [chunk_id], chunks)]
     yield result(len(ranges) - len(lost), len(ranges)), "; ".join(lost) or f"shown as {', '.join(markers)}"
@@ -120,5 +121,7 @@ def diagnose(trace: dict, question: dict, grade: dict | None = None) -> dict:
         text, cause = QUESTIONS[number - 1]
         steps.append({"number": number, "question": text, "result": answer, "note": note})
         if answer not in ("yes", "?"):
+            if number == 4 and trace.get("rewrite", {}).get("question", trace["question"]) != trace["question"]:
+                cause += ", or the rewrite changed the question (13)"
             return {"steps": steps, "stop": number, "cause": cause}
     return {"steps": steps, "stop": None, "cause": "nothing failed"}

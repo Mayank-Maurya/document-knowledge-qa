@@ -7,6 +7,9 @@ Run from the repo folder:
 The documents in eval/documents/ and the questions in eval/questions.json are made up.
 Each answer is stored as a document name and an exact quote, not a chunk id, so the chunker can change:
 the quote is looked up in the parsed text to get its character range.
+
+Follow-up questions (type follow_up) are left out: "And in the third year?" means nothing without the turns before
+it, and making it standalone is the rewrite's job (step 13), which needs a model. eval.answer_score scores them.
 """
 import json
 import time
@@ -50,6 +53,11 @@ def load_questions(documents: list[Document]) -> list[dict]:
         question["ranges"] = [answer_range(by_name[answer["document"]], answer["quote"])
                               for answer in question["answers"]]
     return questions
+
+
+def searchable(question: dict) -> bool:
+    """Can search be scored on this question as it is typed? Not a follow-up: it needs the turns before it."""
+    return not question.get("history")
 
 
 def overlaps(chunk: Chunk, answer: Range) -> bool:
@@ -111,8 +119,8 @@ if __name__ == "__main__":
     started = time.perf_counter()
     documents = load_documents()
     chunks = [chunk for document in documents for chunk in chunk_document(document)]
-    questions = load_questions(documents)
-    print(f"{len(documents)} documents, {len(chunks)} chunks, {len(questions)} questions "
+    questions = [question for question in load_questions(documents) if searchable(question)]
+    print(f"{len(documents)} documents, {len(chunks)} chunks, {len(questions)} questions, follow-ups left out "
           f"(parsed in {time.perf_counter() - started:.1f} s)")
 
     started = time.perf_counter()
