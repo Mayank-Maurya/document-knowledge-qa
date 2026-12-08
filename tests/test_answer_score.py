@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from eval.answer_score import JUDGE_MODEL, check_judge, flips, grade, grade_answer, previous_run, select, summarise
+from answer.tables import QUERY
 from shapes import Chunk
 
 QUESTIONS = json.loads((Path(__file__).parent.parent / "eval" / "questions.json").read_text())
@@ -116,6 +117,19 @@ def test_citation_exact_means_every_answer_passage_is_cited_and_the_grader_call_
     assert [call["step"] for call in trace["calls"]] == ["grade"] and "grade" in trace["seconds"]
     trace["citations"] = {"P1": "c1", "P2": "c2"}
     assert not grade(trace, question, FakeGrader(verdict((True, False))))["citation_exact"]
+
+
+def test_a_worked_out_answer_is_cited_exactly_only_by_a_query_result():
+    row = Chunk(id="d-0003", doc_id="d", start=100, end=200, page=1, heading="", table_header="",
+                text="| INV-2026-0001 | CL-0006 | Overdue |")             # a row of the sheet: it doesn't show the count
+    query = Chunk(id=f"d{QUERY}1a2b3c4d", doc_id="d", start=0, end=1000, page=1, heading="Query on Invoices",
+                  table_header="", text="SQL: SELECT count(*) FROM invoices WHERE status = 'Overdue'\n\n| 37 |")
+    question = BY_ID["math-01"] | {"ranges": [("d", 0, 1000)]}               # the whole sheet
+    trace = {"answer": "37 invoices are overdue [P1].", "citations": {"P1": row.id}, "documents": {"d": "ledger.xlsx"},
+             "chunks": {chunk.id: asdict(chunk) for chunk in (row, query)}, "seconds": {}, "calls": []}
+    assert not grade(trace, question, FakeGrader(verdict((True, False))))["citation_exact"]
+    trace["citations"] = {"P1": query.id}
+    assert grade(trace, question, FakeGrader(verdict((True, False))))["citation_exact"]
 
 
 def test_a_selector_is_a_question_id_a_type_or_a_document():

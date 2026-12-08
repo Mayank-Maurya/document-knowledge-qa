@@ -159,3 +159,15 @@ def test_a_worked_out_answer_skips_the_chunk_steps_and_needs_a_query_on_its_shee
     assert wrong["steps"][4]["note"] == "query results shown as P2"
     assert (wrong["stop"], wrong["cause"]) == (6, "the agent's SQL (15) or the writer (8): read the query and its result")
     assert diagnose(queried, worked_out, RIGHT)["stop"] is None
+
+
+def test_a_worked_out_answer_that_cites_a_row_instead_of_its_query_stops_at_citations():
+    worked_out = {"id": "q", "type": "table_math", "answers": [{"document": "d", "sheet": "Invoices"}],
+                  "ranges": [("d", 1000, 2000)]}
+    trace = make_trace(keyword=(12,), fused=(12,), reranked=(12,))           # P1 is c12, a row of the sheet
+    trace["passages"]["P2"] = "d-sql-1a2b3c4d"
+    trace["chunks"] = CHUNKS | {"d-sql-1a2b3c4d": asdict(Chunk(id="d-sql-1a2b3c4d", doc_id="d", start=1000, end=2000,
+                                                               page=1, heading="Query on Invoices", table_header="",
+                                                               text="SQL: SELECT count(*) FROM invoices"))}
+    diagnosis = diagnose(trace, worked_out, RIGHT)
+    assert (diagnosis["stop"], diagnosis["cause"]) == (7, "citations (9)")

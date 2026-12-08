@@ -200,7 +200,7 @@ Measured with `python -m eval.answer_score` on 24 new questions (5 follow-ups, 5
 
 - The rewrite fixes follow-ups and two-part questions for about 1 s and $0.0001 a question, and leaves standalone questions alone: it reworded 1 of 47 (adding "loss", which helped). The first version merged each part's whole top 50, and the passages that were fair for both parts pushed out one part's best; merging only each part's top 5 fixed it.
 - The agent answers what one search can't, at 3.6 times the cost and 1.7 times the time, because the whole conversation is sent again at every step. It never needed the 8-step limit. Its one miss read the passage it needed and left the fact out.
-- A model can't count rows it isn't shown. One search got only the two questions about the 40-client sheet right, which fits in 5 passages; the 180 invoices don't. With SQL all 8 were right, and cheaper, because the answer no longer lists rows.
+- A model can't count rows it isn't shown. One search got only the two questions about the 40-client sheet right, which fits in 5 passages; the 180 invoices don't. With SQL all 8 were right, and cheaper, because the answer no longer lists rows. And only the agent cited where each number comes from, its query: 8 of 8 against 0 of 8 for one search, which cited rows.
 
 Honest limits: 5 to 8 questions a kind, and answers vary between runs. 2 answers went ungraded because a judge's or the grader's JSON couldn't be read. 10 of 13 agent answers opened with a sentence without a marker and needed the retry. A sum cites the whole sheet and its SQL, not each row it added. The rewrite sees only the last 3 turns.
 

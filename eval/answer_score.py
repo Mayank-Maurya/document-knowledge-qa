@@ -30,7 +30,7 @@ from answer.model import Model, call_model, usage
 from answer.tables import Tables
 from answer.writer import is_refusal
 from chunking.chunker import chunk_document
-from eval.diagnose import chunks_of, diagnose, gold_rank, ranges_found
+from eval.diagnose import cited_chunks, chunks_of, diagnose, gold_rank, ranges_found
 from eval.explain import mark
 from eval.score import load_documents, load_questions
 from eval.trace import RUNS, record_calls, run, run_agent, save
@@ -98,7 +98,7 @@ def grade(trace: dict, question: dict, model: Model = call_model) -> dict:
     started = time.perf_counter()
     result = grade_answer(question, trace["answer"], cited_passages(trace), record_calls(model, trace, "grade"))
     trace["seconds"]["grade"] = time.perf_counter() - started
-    ranges, cited = question["ranges"], list(trace["citations"].values())
+    ranges, cited = question["ranges"], cited_chunks(trace, question)
     result["citation_exact"] = ranges_found(ranges, cited, chunks_of(trace)) == len(ranges) if ranges else None
     return result
 

@@ -39,6 +39,13 @@ def gold_chunks(trace: dict) -> set[str]:
     return {chunk.id for chunk in chunks_of(trace).values() if any(overlaps(chunk, answer) for answer in ranges)}
 
 
+def cited_chunks(trace: dict, question: dict) -> list[str]:
+    """The chunks the answer cites that can show its answer. For a worked-out answer only query results count: a row
+    of the sheet doesn't show the count or the sum."""
+    cited = list(trace["citations"].values())
+    return [chunk_id for chunk_id in cited if QUERY in chunk_id] if computed(question) else cited
+
+
 def ranges_found(ranges: list[Range], chunk_ids: list[str], chunks: dict[str, Chunk]) -> int:
     """How many of the answer's ranges at least one of these chunks overlaps."""
     return sum(any(overlaps(chunks[chunk_id], answer) for chunk_id in chunk_ids) for answer in ranges)
@@ -85,7 +92,7 @@ def walk(trace: dict, question: dict, grade: dict | None):
                                            else "no query on the sheet was shown")
     else:
         yield from searched_steps(trace, ranges, chunks, markers)
-    yield from answered_steps(trace, ranges, chunks, markers, grade, refused)
+    yield from answered_steps(trace, ranges, chunks, markers, cited_chunks(trace, question), grade, refused)
 
 
 def searched_steps(trace: dict, ranges: list[Range], chunks: dict[str, Chunk], markers: list[str]):
@@ -116,8 +123,8 @@ def searched_steps(trace: dict, ranges: list[Range], chunks: dict[str, Chunk], m
     yield result(len(ranges) - len(lost), len(ranges)), "; ".join(lost) or f"shown as {', '.join(markers)}"
 
 
-def answered_steps(trace: dict, ranges: list[Range], chunks: dict[str, Chunk], markers: list[str], grade: dict | None,
-                   refused: bool):
+def answered_steps(trace: dict, ranges: list[Range], chunks: dict[str, Chunk], markers: list[str], cited: list[str],
+                   grade: dict | None, refused: bool):
     """Steps 6 to 8: the answer, its citations, the checker."""
     if grade:
         yield ("yes" if grade["correct"] else "no"), grade["reason"]
@@ -126,7 +133,6 @@ def answered_steps(trace: dict, ranges: list[Range], chunks: dict[str, Chunk], m
     else:
         yield "?", "not graded: read the answer"
 
-    cited = list(trace["citations"].values())
     note = f"the answer cites {', '.join(trace['citations']) or 'nothing'}; the answer is in {', '.join(markers)}"
     yield result(ranges_found(ranges, cited, chunks), len(ranges)), note
 
