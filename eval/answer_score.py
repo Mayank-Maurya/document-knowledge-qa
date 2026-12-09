@@ -52,8 +52,10 @@ Reply with JSON only, in this shape:
 {"facts": [{"fact": "the key fact", "found": true or false, "contradicted": true or false}], "grounded": true or false, "reason": "one short sentence"}"""
 
 
-def grade_answer(question: dict, answer: str, passages: dict[str, str], model: Model = call_model) -> dict:
-    """Grade one answer to an eval question. passages maps each marker the answer cites to the passage's text.
+def grade_answer(question: dict, answer: str, passages: dict[str, str] | None, model: Model = call_model,
+                 rules: str = GRADER_RULES) -> dict:
+    """Grade one answer to an eval question. passages maps each marker the answer cites to the passage's text; None
+    shows the grader the answer alone, with rules that don't ask for grounded (step 23's blind grading).
     Refusals are graded by code; anything else by the grader. Returns refused, correct, grounded (None for a
     refusal), the grader's verdict on each key fact, and a reason."""
     refused = is_refusal(answer)
@@ -65,13 +67,14 @@ def grade_answer(question: dict, answer: str, passages: dict[str, str], model: M
                 "reason": "refused, but the documents answer it"}
 
     key_facts = "\n".join(f"{number}. {fact}" for number, fact in enumerate(question["key_facts"], start=1))
-    cited = "\n\n".join(f"[{marker}] {text}" for marker, text in passages.items())
     # A follow-up means nothing without the turns before it.
     earlier = "".join(f"Earlier question: {turn['question']}\nEarlier answer: {turn['answer']}\n\n"
                       for turn in question.get("history", []))
     prompt = (f"{earlier}Question: {question['question']}\n\nReference answer: {question['reference']}\n\n"
-              f"Key facts:\n{key_facts}\n\nAnswer to grade:\n{answer}\n\nPassages it cites:\n\n{cited}")
-    reply = model(JUDGE_MODEL, [{"role": "system", "content": GRADER_RULES}, {"role": "user", "content": prompt}],
+              f"Key facts:\n{key_facts}\n\nAnswer to grade:\n{answer}")
+    if passages is not None:
+        prompt += "\n\nPassages it cites:\n\n" + "\n\n".join(f"[{marker}] {text}" for marker, text in passages.items())
+    reply = model(JUDGE_MODEL, [{"role": "system", "content": rules}, {"role": "user", "content": prompt}],
                   MAX_GRADE_TOKENS)
     # The first JSON object in the reply, read the way the checker reads its judge (answer/checker.py).
     verdict, _ = json.JSONDecoder().raw_decode(reply, reply.index("{"))
@@ -79,7 +82,7 @@ def grade_answer(question: dict, answer: str, passages: dict[str, str], model: M
     if len(facts) != len(question["key_facts"]):
         raise ValueError(f"the grader judged {len(facts)} key facts instead of {len(question['key_facts'])}")
     correct = all(fact["found"] and not fact["contradicted"] for fact in facts)
-    return {"refused": False, "correct": correct, "grounded": verdict["grounded"], "facts": facts,
+    return {"refused": False, "correct": correct, "grounded": verdict.get("grounded"), "facts": facts,
             "reason": verdict["reason"]}
 
 
