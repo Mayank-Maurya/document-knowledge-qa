@@ -15,14 +15,21 @@ correct when the answer says the documents don't give it. Code decides the right
 the question's "files". grade writes, beside the first results file, the judge's grades (grades.json), a sheet to
 grade by hand in which each question's answers are A and B in a seeded random order (hand_grades.csv), and the key to
 which app is A (key.json). Fill in "correct A" and "correct B" with y or n, then run check-hand.
+
+grade also writes report.md: each app's scores overall and per question type, the question-by-question split with its
+sign test, and, for an app with traces (ours), the step that failed on each question it got wrong (step 11's
+diagnosis).
 """
 import csv
 import json
+import math
 import random
 import re
 import sys
 import time
+from datetime import date
 from pathlib import Path
+from statistics import mean, median
 
 import httpx
 
@@ -31,6 +38,7 @@ from answer.model import Model, call_model, usage
 from answer.tables import Tables
 from chunking.chunker import chunk_document
 from eval.answer_score import JUDGE_MODEL, MAX_GRADE_TOKENS, grade_answer
+from eval.diagnose import diagnose
 from eval.score import document_paths, load_documents, load_questions
 from eval.trace import run_agent, save
 
@@ -40,7 +48,7 @@ NOT_FOUND = {"not_found", "unanswerable"}       # question types no document ans
 # A citation marker in either app's style: ours [P1], the other app's [[1]], [[2, 11]], [1] or [2-4]. Not a Markdown
 # link's text, [1](...).
 MARKER = re.compile(r"[ \t]*\[{1,2}P?\d+(?:\s*[,;\u2013\u2014-]\s*P?\d+)*\]{1,2}(?!\()")
-SHEET, KEY, GRADES = "hand_grades.csv", "key.json", "grades.json"
+SHEET, KEY, GRADES, REPORT = "hand_grades.csv", "key.json", "grades.json", "report.md"
 COLUMNS = ["id", "question", "reference", "key facts", "answer A", "files A", "answer B", "files B",
            "correct A", "correct B", "note"]
 YES, NO = {"y", "yes", "1", "true"}, {"n", "no", "0", "false"}
@@ -193,7 +201,103 @@ def grade(questions_path: Path, results_paths: list[Path], model: Model = call_m
     else:
         with (folder / SHEET).open("w", newline="") as file:
             csv.writer(file).writerows([COLUMNS, *rows])
+    (folder / REPORT).write_text(report(questions_path, questions, grades, results_paths))
     return folder
+
+
+def percent(values: list) -> str:
+    """"80% (8/10)": how many are true, of those that apply (None doesn't), or "—" when none apply."""
+    values = [value for value in values if value is not None]
+    return f"{sum(values) / len(values):.0%} ({sum(values)}/{len(values)})" if values else "—"
+
+
+def p90(values: list[float]) -> float:
+    """The 90th percentile by nearest rank: the value 90% of the values are at or under."""
+    return sorted(values)[math.ceil(0.9 * len(values)) - 1]
+
+
+def scores(grades: list[dict]) -> list[str]:
+    """A score table's cells for some answers: how many, correct, right file, not found, seconds, cost."""
+    seconds, costs = [grade["seconds"] for grade in grades], [grade["cost"] for grade in grades if grade["cost"] is not None]
+    return [str(len(grades)), percent([grade["correct"] for grade in grades]),
+            percent([grade["right_file"] for grade in grades]),
+            percent([grade["correct"] for grade in grades if grade["not_found"]]),
+            f"{median(seconds):.1f}", f"{p90(seconds):.1f}", f"${mean(costs):.4f}" if costs else "not measured"]
+
+
+def split(first: dict[str, dict], second: dict[str, dict]) -> tuple[list[str], list[str], list[str], list[str]]:
+    """The questions only the first app got right, only the second, both, and neither. A question the judge couldn't
+    grade for either app is left out."""
+    only_first, only_second, both, neither = [], [], [], []
+    for question_id, grade in first.items():
+        mine, theirs = grade["correct"], second[question_id]["correct"]
+        if mine is not None and theirs is not None:
+            (both if mine and theirs else only_first if mine else only_second if theirs else neither).append(question_id)
+    return only_first, only_second, both, neither
+
+
+def sign_test(wins: int, losses: int) -> float:
+    """Two-sided exact sign test: the chance of a split at least this uneven if, on each question only one app got
+    right, either app were as likely to be that one. Questions both or neither got right say nothing."""
+    n = wins + losses
+    if not n:
+        return 1.0
+    return min(1.0, 2 * sum(math.comb(n, k) for k in range(min(wins, losses) + 1)) / 2 ** n)
+
+
+def cause(path: Path, grade: dict) -> str:
+    """The step that failed on a wrong answer, walked through its trace (step 11), in one line."""
+    if not path.exists():
+        return "no trace: the run failed"
+    trace = json.loads(path.read_text())
+    question = trace["golden"]
+    if "answers" not in question and not not_found(question):
+        return "no answer passages in the questions file to walk the trace against"
+    diagnosis = diagnose(trace, {"answers": [], **question}, {"correct": False, "grounded": None, "reason": grade["reason"]})
+    return f"step {diagnosis['stop']}, {diagnosis['cause']}: {diagnosis['steps'][-1]['note']}"
+
+
+def report(questions_path: Path, questions: list[dict], grades: dict[str, dict], results_paths: list[Path]) -> str:
+    """The report in Markdown: the score table, the split and its sign test, and why each wrong answer of an app with
+    traces went wrong."""
+    first, second = grades
+    types = list(dict.fromkeys(question["type"] for question in questions))
+    lines = [f"# {first} against {second}", "",
+             f"{len(questions)} questions from {questions_path}, graded blind by {JUDGE_MODEL} on {date.today()}. "
+             f"Answers: {', '.join(f'{path} ({system})' for system, path in zip(grades, results_paths))}.", "",
+             "Correct is the judge's; right file means the answer cites every file that holds the answer; not found is "
+             "correct on the questions no document answers. Seconds are each answer's, end to end.", "",
+             "| App | Questions | n | Correct | Right file | Not found | Median s | 90th pct s | Average cost |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for system in grades:
+        for kind in types + ["all"]:
+            rows = [grades[system][question["id"]] for question in questions if kind in ("all", question["type"])]
+            lines.append("| " + " | ".join([system, "**all**" if kind == "all" else kind, *scores(rows)]) + " |")
+
+    only_first, only_second, both, neither = split(grades[first], grades[second])
+    graded = len(only_first) + len(only_second) + len(both) + len(neither)
+    lines += ["", "## Question by question", "",
+              f"| Only {first} right | Only {second} right | Both right | Neither |", "|---|---|---|---|",
+              f"| {len(only_first)} | {len(only_second)} | {len(both)} | {len(neither)} |", "",
+              f"Only {first}: {', '.join(only_first) or 'none'}. Only {second}: {', '.join(only_second) or 'none'}. "
+              f"Neither: {', '.join(neither) or 'none'}.", "",
+              f"Sign test on the {len(only_first) + len(only_second)} questions only one app got right: "
+              f"p = {sign_test(len(only_first), len(only_second)):.3f} (exact, two-sided). Under 0.05, a split this "
+              "uneven is unlikely to be chance."]
+    if graded < len(questions):
+        lines.append(f"{len(questions) - graded} questions are left out: the judge couldn't grade an answer.")
+
+    for system, path in zip(grades, results_paths):
+        if not traces_folder(path).exists():
+            continue
+        other = second if system == first else first
+        wrong = [question for question in questions if grades[system][question["id"]]["correct"] is False]
+        lines += ["", f"## Why {system} got these wrong", ""]
+        lines += [f"- **{question['id']}** ({question['type']}; {other} "
+                  f"{ {True: 'right', False: 'wrong', None: 'ungraded'}[grades[other][question['id']]['correct']]}): "
+                  + cause(traces_folder(path) / f"{question['id']}.json", grades[system][question["id"]])
+                  for question in wrong] or ["None."]
+    return "\n".join(lines) + "\n"
 
 
 def check_hand(folder: Path) -> tuple[list[bool], list[str]]:
@@ -233,7 +337,7 @@ if __name__ == "__main__":
         run(*arguments)
     elif command == "grade" and len(arguments) == 3:
         folder = grade(arguments[0], arguments[1:])
-        print(f"Saved to {folder}: {GRADES}, {SHEET}, {KEY}\n{usage['calls']} judge calls, ${usage['cost']:.4f}")
+        print(f"Saved to {folder}: {REPORT}, {GRADES}, {SHEET}, {KEY}\n{usage['calls']} judge calls, ${usage['cost']:.4f}")
     elif command == "check-hand" and len(arguments) == 1:
         check_hand(arguments[0])
     else:

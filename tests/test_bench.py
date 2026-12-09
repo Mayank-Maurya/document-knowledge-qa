@@ -3,7 +3,8 @@ import json
 
 import pytest
 
-from eval.bench import COLUMNS, a_is_first, check_hand, cited_files, grade, right_file, strip_markers
+from eval.bench import (COLUMNS, a_is_first, check_hand, cited_files, grade, right_file, sign_test, split,
+                        strip_markers)
 
 QUESTIONS = [
     {"id": "q1", "type": "exact", "question": "How much is the deposit?", "reference": "AZD 64,500.",
@@ -143,3 +144,51 @@ def test_check_hand_counts_agreement_with_the_judge_and_names_the_app_on_each_di
     # Grading again keeps the sheet with your grades in it.
     grade(tmp_path / "q.json", [tmp_path / "ours.json", tmp_path / "other.json"], FakeJudge())
     assert check_hand(folder) == (agreed, disagreements)
+
+
+@pytest.mark.parametrize("wins, losses, p", [
+    (6, 4, 772 / 1024),         # a coin flip
+    (9, 1, 22 / 1024),          # not one
+    (3, 0, 0.25),
+    (5, 5, 1.0),
+    (0, 0, 1.0),                # no question only one app got right
+])
+def test_sign_test_is_the_exact_two_sided_binomial(wins, losses, p):
+    assert sign_test(wins, losses) == pytest.approx(p)
+    assert sign_test(losses, wins) == pytest.approx(p)
+
+
+def test_split_sorts_each_question_by_which_app_got_it_right_and_leaves_out_ungraded_ones():
+    first = {"a": {"correct": True}, "b": {"correct": True}, "c": {"correct": False}, "d": {"correct": False},
+             "e": {"correct": None}}
+    second = {"a": {"correct": True}, "b": {"correct": False}, "c": {"correct": True}, "d": {"correct": False},
+              "e": {"correct": True}}
+    assert split(first, second) == (["b"], ["c"], ["a"], ["d"])
+
+
+def test_the_report_scores_each_app_shows_the_split_and_walks_our_wrong_answers_through_their_traces(tmp_path):
+    ours = json.loads(json.dumps(OURS))
+    ours["results"][2]["answer"] = "The royalty rate is 5% [P1]."         # q3: no document says, and it answered
+    other = json.loads(json.dumps(OTHER))
+    other["results"][2]["answer"] = "The documents don't say what the royalty rate is."
+    (tmp_path / "q.json").write_text(json.dumps(QUESTIONS))
+    (tmp_path / "ours.json").write_text(json.dumps(ours))
+    (tmp_path / "other.json").write_text(json.dumps(other))
+    # q3's trace, as the runner saves it: the question with its answer ranges (none), and the answer.
+    (tmp_path / "ours-traces").mkdir()
+    (tmp_path / "ours-traces" / "q3.json").write_text(json.dumps(
+        {"answer": ours["results"][2]["answer"], "chunks": {}, "golden": QUESTIONS[2] | {"ranges": []}}))
+    folder = grade(tmp_path / "q.json", [tmp_path / "ours.json", tmp_path / "other.json"], FakeJudge())
+    report = (folder / "report.md").read_text()
+
+    # ours: seconds 9, 15, 5 and costs 0.02, 0.03, 0.01; q1 and q2 right and citing every file, q3 wrong.
+    assert "| ours | **all** | 3 | 67% (2/3) | 100% (2/2) | 0% (0/1) | 9.0 | 15.0 | $0.0200 |" in report
+    assert "| ours | exact | 1 | 100% (1/1) | 100% (1/1) | — | 9.0 | 9.0 | $0.0200 |" in report
+    # The other app reports no cost; its q2 run failed.
+    assert "| other app | **all** | 3 | 67% (2/3) | 50% (1/2) | 100% (1/1) | 20.0 | 200.0 | not measured |" in report
+    assert "| 1 | 1 | 1 | 0 |" in report                     # only ours: q2, only the other app: q3, both: q1
+    assert "Only ours: q2. Only other app: q3. Neither: none." in report
+    assert "p = 1.000" in report
+    assert ("- **q3** (not_found; other app right): step 1, the writer should have refused (8): "
+            "no document answers it, but the writer answered") in report
+    assert "## Why other app got these wrong" not in report      # it has no traces
