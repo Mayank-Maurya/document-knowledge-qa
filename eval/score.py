@@ -35,9 +35,15 @@ SearchFn = Callable[[str, int], list[Hit]]      # (question, top_k) -> hits, bes
 Range = tuple[str, int, int]                    # (doc_id, start, end) of an answer in its document's text
 
 
-def load_documents() -> list[Document]:
+def load_documents(folder: Path = EVAL / "documents") -> list[Document]:
+    """Every file in the folder, parsed, in name order. Hidden files (".DS_Store") are skipped."""
     parser = Parser(ocr_lang=["eng"])
-    return [parser.parse(path) for path in sorted((EVAL / "documents").iterdir())]
+    return [parser.parse(path) for path in document_paths(folder)]
+
+
+def document_paths(folder: Path) -> list[Path]:
+    """The files in a documents folder, in name order, without hidden ones."""
+    return [path for path in sorted(folder.iterdir()) if not path.name.startswith(".")]
 
 
 def answer_range(document: Document, quote: str) -> Range:
@@ -56,15 +62,15 @@ def sheet_range(document: Document, sheet: str) -> Range:
     return document.id, *document.sheets()[sheet]
 
 
-def load_questions(documents: list[Document]) -> list[dict]:
+def load_questions(documents: list[Document], path: Path = EVAL / "questions.json") -> list[dict]:
     """The golden questions, each with a 'ranges' list: one Range per answer passage or sheet (empty if
-    unanswerable)."""
+    unanswerable, or if the question names no answer passages)."""
     by_name = {document.name: document for document in documents}
-    questions = json.loads((EVAL / "questions.json").read_text())
+    questions = json.loads(path.read_text())
     for question in questions:
         question["ranges"] = [answer_range(by_name[answer["document"]], answer["quote"]) if "quote" in answer
                               else sheet_range(by_name[answer["document"]], answer["sheet"])
-                              for answer in question["answers"]]
+                              for answer in question.get("answers", [])]
     return questions
 
 
