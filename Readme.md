@@ -204,6 +204,46 @@ Measured with `python -m eval.answer_score` on 24 new questions (5 follow-ups, 5
 
 Honest limits: 5 to 8 questions a kind, and answers vary between runs. 2 answers went ungraded because a judge's or the grader's JSON couldn't be read. 10 of 13 agent answers opened with a sentence without a marker and needed the retry. A sum cites the whole sheet and its SQL, not each row it added. The rewrite sees only the last 3 turns.
 
+## 7. Head-to-head
+
+The final exam: 41 questions the system was never tuned on, over 39 files it had never seen (PDF, Word and Excel: 8 public, 31 made up; `bench/`), sent to this system and to another company's document-Q&A service. The other app gets the files uploaded into one namespace, and each question in its own call, with its best settings. Grading is blind: both answers lose their citation markers, which would give the app away, and the judge (Haiku 5.5, step 12's rules for correct) sees only the question, its reference and key facts, and the answer. Code checks that the answer cites every file that holds the answer.
+
+```bash
+python -m eval.bench run bench/questions.json bench/documents eval/runs/bench/ours.json      # this system: agent + tables
+# the other app's answers go in eval/runs/bench/other.json, in the same shape, from its own runner
+python -m eval.bench grade bench/questions.json eval/runs/bench/ours.json eval/runs/bench/other.json
+python -m eval.bench check-hand eval/runs/bench       # after filling in correct A / correct B in hand_grades.csv
+```
+
+`run` keeps the answers already saved and re-asks only the failed ones. `grade` writes the report, the judge's grades, a sheet to grade by hand with each question's answers as A and B in a seeded random order, and the key to which is which. Results of 10 December 2026 are in `bench/results/2026-12-10/`:
+
+| Questions | n | This system | Other app |
+|---|---|---|---|
+| Exact | 5 | 5 | 5 |
+| Paraphrase | 6 | 6 | 6 |
+| Two files | 5 | 5 | 5 |
+| Multi-hop | 5 | 5 | 5 |
+| Counts and sums | 6 | 5 | 3 |
+| Arabic | 4 | 4 | 4 |
+| Long document | 3 | 3 | 3 |
+| Not found | 7 | 6 | 7 |
+| **All: correct** | **41** | **39 (95%)** | **38 (93%)** |
+| Cites every right file | 34 | 33 | 34 |
+| Seconds per answer: median, slowest 10% | | 15.2, 19.5 | 26.1, 56.9 |
+| Cost per answer | | $0.043 | not reported |
+
+- **The split:** only this system right on 3 (three counts and sums, where the other app's totals were off; one of its replies was mostly its own raw tool calls), only the other app on 2, both on 36, neither on none. Sign test: p = 1.0. The two systems can't be told apart on this set.
+- **This system's 2 misses are runs that failed, not wrong answers:** a count and a not-found question made the writer run out of its 4,000 tokens, three times each. No answer counts as wrong. The code wasn't changed to get past it, because the set is held back.
+- **Not yet trusted:** the blind judge agreed with hand grades on 28 of 30 when it saw the cited passages (section 5), but not yet in this blind form. Grade `hand_grades.csv` and run `check-hand` before believing these numbers.
+
+What isn't the same for both:
+- The other app reports no cost. This system's cost includes its checker.
+- The other app answers with its own model (GPT-5.4); this one with Sonnet 5.5.
+- This system's parser reads scanned pages in English only; the other app reads them itself.
+- The other app's seconds include the network.
+- Blind grading is imperfect: the other app writes Markdown, and this one ends a partial answer with "The documents don't say…".
+- The other app is called directly, without the layer a product would put around it.
+
 ## Where things are
 
 | Folder | What it holds |
