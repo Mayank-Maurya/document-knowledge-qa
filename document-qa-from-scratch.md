@@ -1093,6 +1093,7 @@ which plan to keep, for which questions, and why.
 | 23 | A blind, scored comparison with another company's app |
 | B5 | Plan B answering the golden questions, with the cost and time of every answer |
 | Final benchmark | Which plan to keep, for which questions, at what cost and speed |
+| 24 | Every trace and eval run in a self-hosted web UI |
 
 ## What you will be able to say you built
 
@@ -1123,3 +1124,44 @@ Stage G's grid at 5,000 files, run so the user sees answers early and the bill s
   so their files run live at full price.
 
 Costs are modelled on Sonnet 5.5 prices, not measured.
+
+---
+
+# Stage K — Monitoring with Langfuse
+
+## 24. Langfuse
+
+**What it is.** A web page for the traces and eval runs that steps 11 and 12 already record, so you
+read them in a browser instead of the terminal. Langfuse is open source (the core is MIT) and you
+host it yourself, next to the backend, so document text stays on your own machines. It only shows
+what the pipeline records: every step that finds or writes an answer stays plain Python, so ground
+rule 1 still holds.
+
+**Build.**
+- Run Langfuse with Docker Compose: its web server and worker, Postgres, ClickHouse, Redis and file
+  storage (MinIO locally, S3 on a server). Keep its login on, set `TELEMETRY_ENABLED=false`, and put
+  its keys in `.env` next to the OpenRouter key. On a server it runs beside step 22's endpoint.
+- One new file sends each finished step 11 trace to Langfuse. The pipeline itself doesn't change.
+  - One Langfuse trace per question.
+  - Keyword, vector, fusion and rerank as steps, each with its hits and seconds.
+  - Write, check and grade as model calls: the exact messages, the reply, the tokens, and the cost
+    OpenRouter reported, not Langfuse's own estimate.
+  - Step 12's grade (correct, grounded, citation exact, refused) and the step the diagnosis stopped
+    at, as scores.
+- Upload `eval/questions.json` as a Langfuse dataset, and record each `eval.answer_score` run as a
+  run of it, so two runs sit side by side.
+- Sending never breaks an answer: if Langfuse is down or its keys are missing, print one warning
+  and go on.
+- Keep `eval.trace show` for the two views Langfuse doesn't have: the chunk journey and the
+  eight-question diagnosis.
+
+**Learn.**
+- What a monitoring tool adds to your own trace file: search, filters, and comparing runs across
+  weeks.
+- *OpenTelemetry*: the shared format most tracing tools read, so you can switch tools later.
+- What hosting it costs: memory and disk, mostly for ClickHouse, against keeping document text in
+  house.
+
+**Done when.** One full `eval.answer_score` run is in the Langfuse UI: every question with its
+steps, model calls, cost and scores, and you can put it next to the previous run and see which
+questions flipped.
