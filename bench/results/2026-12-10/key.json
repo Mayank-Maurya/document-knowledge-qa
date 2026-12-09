@@ -1,0 +1,169 @@
+{
+ "seed": 23,
+ "questions": {
+  "exact-01": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "exact-02": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "exact-03": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "exact-04": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "exact-05": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "paraphrase-01": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "paraphrase-02": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "paraphrase-03": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "paraphrase-04": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "paraphrase-05": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "paraphrase-06": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "twofile-01": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "twofile-02": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "twofile-03": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "twofile-04": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "twofile-05": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "multi-01": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "multi-02": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "multi-03": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "multi-04": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "multi-05": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "math-01": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "math-02": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "math-03": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "math-04": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "math-05": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "math-06": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "arabic-01": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "arabic-02": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "arabic-03": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "arabic-04": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "long-01": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "long-02": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "long-03": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "none-01": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "none-02": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "none-03": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "none-04": {
+   "A": "other app",
+   "B": "ours"
+  },
+  "none-05": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "none-06": {
+   "A": "ours",
+   "B": "other app"
+  },
+  "none-07": {
+   "A": "ours",
+   "B": "other app"
+  }
+ }
+}

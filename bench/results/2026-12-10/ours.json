@@ -1,0 +1,382 @@
+{
+ "system": "ours",
+ "questions_file": "bench/questions.json",
+ "results": [
+  {
+   "id": "exact-01",
+   "answer": "An entity that becomes a reporting company on or after March 26, 2025 must file its report within 30 calendar days of the earlier of two dates [P6]. One is the date it receives actual notice that it has been registered to do business [P6]. The other is the date a secretary of state or similar office first provides public notice, such as through a publicly accessible registry, that the reporting company has been registered to do business [P6].",
+   "cited_files": [
+    "fincen_boi_interim_final_rule_2025.pdf"
+   ],
+   "seconds": 15.439306541811675,
+   "cost": 0.0480528
+  },
+  {
+   "id": "exact-02",
+   "answer": "Finding 2 in the Orchid Lane management letter is about bank reconciliations and has high priority [P1]. The letter is from Halden Rowe LLP and covers the audit of the year ended 31 December 2025 [P2]. Bank reconciliations for the group's four operating accounts were prepared but were not reviewed by anyone other than the preparer for July, August and September 2025 [P1]. The recommendation is that the Financial Controller should review and sign each reconciliation within ten working days of the month end [P1]. Management agreed [P1]. The Financial Controller has signed every reconciliation since January 2026 [P1]. The target date is 31 May 2026 [P1].",
+   "cited_files": [
+    "management_letter_orchid_lane_fy2025.pdf"
+   ],
+   "seconds": 16.919942332897335,
+   "cost": 0.033659899999999986
+  },
+  {
+   "id": "exact-03",
+   "answer": "Halden Rowe LLP's total liability to Corran Shipping Ltd for all claims arising from the engagement is limited to three times the total fees paid under the letter [P2]. The limit does not apply where the loss is caused by Halden Rowe's fraud or wilful default [P2].",
+   "cited_files": [
+    "engagement_letter_corran_shipping_2026.pdf"
+   ],
+   "seconds": 10.745377042330801,
+   "cost": 0.027604600000000007
+  },
+  {
+   "id": "exact-04",
+   "answer": "When a claim, an investigation or a tax audit is expected, the Compliance Manager issues a legal hold notice [P2]. No record covered by a legal hold may be destroyed until the hold is lifted in writing, whatever its retention period [P2].",
+   "cited_files": [
+    "records_retention_policy.pdf"
+   ],
+   "seconds": 10.10877395933494,
+   "cost": 0.03880470000000001
+  },
+  {
+   "id": "exact-05",
+   "answer": "Section 6071(c) requires you to file Form 1099-NEC on or before January 31 [P1]. You can use either paper or electronic filing procedures [P1]. If the date falls on a Saturday, Sunday, or legal holiday in the District of Columbia or where the return is to be filed, the due date is the next business day [P1]. Leap years do not impact the due date [P1].",
+   "cited_files": [
+    "irs_i1099mec_instructions.pdf"
+   ],
+   "seconds": 10.765365874860436,
+   "cost": 0.028852899999999987
+  },
+  {
+   "id": "paraphrase-01",
+   "answer": "Under the current policy (v4, 2026), business journeys in a private car are reimbursed at a mileage allowance of VKR 1.05 per kilometre [P1]. The normal journey between home and the office is not a business journey, so you can't claim it [P1]. The older 2024 policy (v3) gave VKR 0.90 per kilometre, but the 2026 version replaces it [P2].",
+   "cited_files": [
+    "travel_expenses_policy_v3_2024.docx",
+    "travel_expenses_policy_v4_2026.docx"
+   ],
+   "seconds": 5.704452625010163,
+   "cost": 0.019526199999999994
+  },
+  {
+   "id": "paraphrase-02",
+   "answer": "Yes, there is a cap: $25 per person [P1]. You can deduct no more than $25 for business gifts you give directly or indirectly to each person during your tax year [P1]. A gift to a company counts as an indirect gift to a particular person, or to the individuals within a limited class of people, if it is intended for their eventual personal use or benefit [P1]. In that case the $25 limit applies to that person or to each individual in that class [P1].",
+   "cited_files": [
+    "irs_p463_travel_gift_car_expenses.pdf"
+   ],
+   "seconds": 11.772462374996394,
+   "cost": 0.029354099999999998
+  },
+  {
+   "id": "paraphrase-03",
+   "answer": "Yes, Tamsin keeps the rights to the work product [P1]. Tamsin Robotics Ltd owns what the safety consultant creates, because the agreement is between Tamsin Robotics Ltd and Dr Elif Sandoval, trading as Sandoval Safety Engineering [P2]. All reports, test plans, drawings, calculations and other work product created by the Consultant under the agreement belong to the Company from the moment they are created [P1]. The Consultant keeps ownership of the methods, tools and know-how she had before the agreement [P1].",
+   "cited_files": [
+    "consultancy_agreement_tamsin_robotics.docx"
+   ],
+   "seconds": 14.872165833134204,
+   "cost": 0.05211679999999999
+  },
+  {
+   "id": "paraphrase-04",
+   "answer": "The policy limits cash payments but does not ban them. It says: \"We do not accept payment of our fees in cash above VKR 5,000 per invoice\" [P1]. So cash is not accepted on any invoice above VKR 5,000 [P1]. The policy sets no such limit on invoices of VKR 5,000 or less [P1].\n\nThe documents don't say whether cash payments up to VKR 5,000 are subject to any other conditions.",
+   "cited_files": [
+    "aml_due_diligence_policy.pdf"
+   ],
+   "seconds": 15.87129708332941,
+   "cost": 0.04646109999999998
+  },
+  {
+   "id": "paraphrase-05",
+   "answer": "Silverfin has no right to end the lease before 31 August 2032 [P3]. The lease runs for seven years, from 1 September 2025 to 31 August 2032 [P7]. The Landlord may end it early only if Silverfin fails to pay rent for two months, or seriously breaches the lease and does not put the breach right within 30 days of written notice [P3]. Silverfin may not assign the lease or sublet the premises without the Landlord's written consent [P14].",
+   "cited_files": [
+    "lease_silverfin_seafood_unit_w12.pdf"
+   ],
+   "seconds": 18.110267833340913,
+   "cost": 0.05632390000000001
+  },
+  {
+   "id": "paraphrase-06",
+   "answer": "Under IRS rules, a business with employees must keep all its employment tax records for at least 4 years after the date the tax becomes due or is paid, whichever is later [P2].",
+   "cited_files": [
+    "irs_p583_starting_a_business_records.pdf"
+   ],
+   "seconds": 5.234315291978419,
+   "cost": 0.019884400000000024
+  },
+  {
+   "id": "twofile-01",
+   "answer": "The FY2025 audit fee is VKR 210,000, excluding VAT [P5]. The fee assumes that the Company's records are ready for audit on the dates above [P5]. The FY2026 audit fee is VKR 236,000, excluding VAT [P4]. That fee reflects the additional work on the Kiln Line 3 upgrade and on the planned acquisition [P4]. In both years, out-of-pocket expenses are charged at cost and capped at 5% of the fee [P5][P4].",
+   "cited_files": [
+    "audit_engagement_letter_dunmore_fy2025.docx",
+    "audit_engagement_letter_dunmore_fy2026.docx"
+   ],
+   "seconds": 18.39209704194218,
+   "cost": 0.04610110000000006
+  },
+  {
+   "id": "twofile-02",
+   "answer": "The Corran lease started at VKR 240 per square metre [P2]. The Silverfin lease started at VKR 290 per square metre [P1]. The Corran rent for the first lease year is VKR 1,152,000 [P2]. The Silverfin rent for the first lease year is VKR 754,000 [P1].",
+   "cited_files": [
+    "lease_corran_shipping_unit_w7.pdf",
+    "lease_silverfin_seafood_unit_w12.pdf"
+   ],
+   "seconds": 14.03073841612786,
+   "cost": 0.02880379999999999
+  },
+  {
+   "id": "twofile-03",
+   "answer": "Dunmore's corporate tax at 15% was VKR 5,580,750 for FY2024 [P6]. For FY2025 it was VKR 7,718,250 [P8]. FY2024 taxable income was VKR 37,205,000 [P6]. After instalments of VKR 4,800,000 paid during the year, the balance payable for FY2024 was VKR 780,750 [P6]. FY2025 taxable income was VKR 51,455,000 [P8]. After instalments of VKR 6,900,000 paid during the year, the balance payable for FY2025 was VKR 818,250 [P8].",
+   "cited_files": [
+    "tax_computation_dunmore_fy2024.pdf",
+    "tax_computation_dunmore_fy2025.pdf"
+   ],
+   "seconds": 9.2204728750512,
+   "cost": 0.04804000000000008
+  },
+  {
+   "id": "twofile-04",
+   "answer": "The board first approved a capital budget of VKR 38.0 million for the Kiln Line 3 upgrade [P2]. That was Resolution DC-2026-03-03 [P2]. On 22 September 2026 the board approved a revised capital budget of VKR 44.5 million, replacing the budget approved in March [P1]. The VKR 44.5 million is the current budget in the documents [P1].",
+   "cited_files": [
+    "board_minutes_dunmore_2026-03-18.docx",
+    "board_minutes_dunmore_2026-09-22.docx"
+   ],
+   "seconds": 11.77349462499842,
+   "cost": 0.027087700000000048
+  },
+  {
+   "id": "twofile-05",
+   "answer": "The VAT health check found 37 errors [P6]. The area table agrees, as the errors of 2, 22, 3, 6 and 4 add up to 37 [P7]. Most of the errors come from the VAT rate applied to sales of vitamins and food supplements [P6]. We estimate the VAT under-declared at VKR 312,000 [P1]. That estimate is for vitamins and supplements sales of VKR 3,900,000 in 2024 and 2025 [P1].",
+   "cited_files": [
+    "memo_velvetleaf_vat_supplements.docx",
+    "vat_health_check_velvetleaf.pdf"
+   ],
+   "seconds": 14.140643666032702,
+   "cost": 0.044240999999999975
+  },
+  {
+   "id": "multi-01",
+   "answer": "Invoice HR-26-0095 was due on 2026-04-25 [P1][P4].\n\nIt was issued on 2026-04-04 to client CL-102 [P1]. It is marked Overdue and has no payment date [P1]. CL-102 is Velvetleaf Pharmacies LLC [P7].\n\nThe standard terms are payment within 30 days of the invoice date, unless the engagement letter agrees different terms [P2]. Velvetleaf's engagement letter says its invoices are payable within 21 days of the invoice date [P4]. Twenty-one days after 2026-04-04 is 2026-04-25 [P1][P4].",
+   "cited_files": [
+    "billing_ledger_2026.xlsx",
+    "engagement_letter_velvetleaf_2026.pdf",
+    "fees_billing_policy.docx"
+   ],
+   "seconds": 17.978926458396018,
+   "cost": 0.03953019999999996
+  },
+  {
+   "id": "multi-02",
+   "answer": "Felix Oduya is a Senior in Tax [P6]. The 2026 rate for a Senior is VKR 420 an hour, up from VKR 400 in 2025 [P1]. So we bill his time at VKR 420 an hour this year [P1][P6].",
+   "cited_files": [
+    "memo_hourly_rates_2026.docx",
+    "timesheets_2026_q3.xlsx"
+   ],
+   "seconds": 19.392525457777083,
+   "cost": 0.06174999999999997
+  },
+  {
+   "id": "multi-03",
+   "answer": "The margin is 2.75% a year over three-month VIBOR (the Valdorian Interbank Offered Rate) [P5]. It falls to 2.25% a year from the next interest period if the leverage ratio shown in a compliance certificate is below 2.5 times [P5].\n\nThe lender is Corvane Bank plc, and the term loan facility is VKR 42,000,000 [P6][P7]. The loan part-finances the purchase of the entire issued share capital of Pellmore Leisure Ltd [P8]. Pellmore Leisure Ltd owns and runs the Harrow Point Hotel [P1]. The board accepted the bank's offer to finance that purchase [P18].",
+   "cited_files": [
+    "board_minutes_orchid_lane_2026-05-14.pdf",
+    "facility_agreement_orchid_lane.docx"
+   ],
+   "seconds": 18.890700665768236,
+   "cost": 0.05942739999999991
+  },
+  {
+   "id": "multi-04",
+   "answer": "The Dunmore board approved signing heads of terms to buy the entire share capital of Basalt Ridge Aggregates Ltd for VKR 96 million [P10]. That price is on a cash-free, debt-free basis [P10]. The board also approved an earn-out of up to VKR 12 million [P10]. It is payable only if the business's EBITDA for 2027 exceeds VKR 12.5 million [P10]. Basalt Ridge Aggregates Ltd is the company whose quarry licence expires on 31 October 2029 [P1].",
+   "cited_files": [
+    "board_minutes_dunmore_2026-09-22.docx",
+    "due_diligence_basalt_ridge.pdf"
+   ],
+   "seconds": 19.18999687489122,
+   "cost": 0.03706699999999974
+  },
+  {
+   "id": "multi-05",
+   "answer": "Tamsin Robotics Ltd is next due a CDD review on 11 February 2027 [P1][P7]. The ledger lists its AML risk as Medium and its last CDD review as 2025-02-11 [P1]. The policy says medium-risk clients are reviewed at least every 24 months, counted from the date of the last completed review [P7]. That puts the next review 24 months after 2025-02-11 [P1][P7].\n\nThe timesheets show a \"Due diligence\" entry for Tamsin Robotics on 2026-09-24 [P11]. The documents don't say whether that was a completed CDD review, which would change the date [P11]. The policy also requires a review when the client's ownership or business changes [P7].",
+   "cited_files": [
+    "aml_due_diligence_policy.pdf",
+    "billing_ledger_2026.xlsx",
+    "timesheets_2026_q3.xlsx"
+   ],
+   "seconds": 24.49432283313945,
+   "cost": 0.08417600000000003
+  },
+  {
+   "id": "math-01",
+   "answer": "The net billing to Corran Shipping this year is 162010 [P1]. This is the sum of 8 invoices [P1]. They were issued between 2026-01-03 and 2026-11-15 [P1]. Their statuses are Overdue or Paid [P1].",
+   "cited_files": [
+    "billing_ledger_2026.xlsx"
+   ],
+   "seconds": 16.07411237480119,
+   "cost": 0.024283100000000113
+  },
+  {
+   "id": "math-02",
+   "answer": "",
+   "cited_files": [],
+   "seconds": 15.430178791284561,
+   "cost": null,
+   "error": "anthropic/claude-sonnet-5.5 ran out of tokens before finishing its reply (max_tokens=4000)"
+  },
+  {
+   "id": "math-03",
+   "answer": "We billed our health care clients VKR 838,960 before VAT for invoices issued from 2026-04-01 to 2026-06-30 [P1]. That total covers 33 invoices, issued from 2026-04-03 to 2026-06-20 [P1]. VKR 551,060 of it is on 23 paid invoices [P2]. VKR 287,900 is on 10 overdue invoices [P2].",
+   "cited_files": [
+    "billing_ledger_2026.xlsx"
+   ],
+   "seconds": 16.131558625027537,
+   "cost": 0.028326799999999985
+  },
+  {
+   "id": "math-04",
+   "answer": "We logged 31 billable hours to Tamsin Robotics Ltd in August 2026, across 8 time entries [P3]. Tamsin Robotics Ltd is client CL-106 [P2].",
+   "cited_files": [
+    "billing_ledger_2026.xlsx",
+    "timesheets_2026_q3.xlsx"
+   ],
+   "seconds": 6.950564916711301,
+   "cost": 0.025751600000000097
+  },
+  {
+   "id": "math-05",
+   "answer": "Among partners, Karim Belhaj logged the most non-billable hours in Q3 [P1]. He logged 98.5 hours across 22 entries [P1]. Lucia Ferro was next among partners with 94.5 hours [P1]. The entries in the data run from 2026-07-01 to 2026-09-25 [P2].",
+   "cited_files": [
+    "timesheets_2026_q3.xlsx"
+   ],
+   "seconds": 11.014895209111273,
+   "cost": 0.02394929999999973
+  },
+  {
+   "id": "math-06",
+   "answer": "The register shows 16 vehicles still in use at the Kharun Bay plant [P1]. Their total original cost is VKR 10,949,500 [P1]. The two disposed vehicles at that site are not counted [P1].",
+   "cited_files": [
+    "fixed_asset_register_dunmore.xlsx"
+   ],
+   "seconds": 11.338430624920875,
+   "cost": 0.022661800000000065
+  },
+  {
+   "id": "arabic-01",
+   "answer": "The fee for all the listed services is 42,000 Valdorian krone (VKR), excluding VAT [P8]. The client pays it in four equal quarterly instalments of 10,500 VKR each [P8]. The first instalment falls due when the client signs the engagement letter [P8].",
+   "cited_files": [
+    "engagement_letter_sarab_palms_ar.docx"
+   ],
+   "seconds": 12.596873083151877,
+   "cost": 0.047279099999999685
+  },
+  {
+   "id": "arabic-02",
+   "answer": "The new general manager, Salma al-Dabbagh, can sign alone on contracts, cheques and bank transfers worth no more than 250,000 Valdorian krona per transaction [P10]. Anything above that needs her signature together with that of one of the partners, Adel al-Karmi or Nour al-Huda al-Saadi [P10]. She was appointed for three years from 1 May 2026 [P9]. The partners also authorised her to complete the opening of a current account in the company's name at Corvan Bank [P11].",
+   "cited_files": [
+    "partners_resolution_sarab_palms_ar.docx"
+   ],
+   "seconds": 27.1523172496818,
+   "cost": 0.09001189999999992
+  },
+  {
+   "id": "arabic-03",
+   "answer": "No, emailing a report is not in itself an electronic service [P6]. The guide's example is an architect who agreed to provide plans for expanding a client's commercial building, and who emailed them to the client after a site visit and several weeks of design [P7]. That emailing is not in itself an electronic service [P7]. So providing a service through electronic means is not in itself an electronic service [P7].",
+   "cited_files": [
+    "zatca_digital_economy_vat_guideline_ar.pdf"
+   ],
+   "seconds": 18.997771541122347,
+   "cost": 0.05848339999999985
+  },
+  {
+   "id": "arabic-04",
+   "answer": "Yes, a non-resident taxable person who must collect and pay Saudi VAT on its supplies must register, whatever the value of those supplies [P2]. So there is no minimum turnover for it [P2].\n\nThe 375,000 Saudi riyal threshold applies to resident suppliers whose taxable supplies exceed that amount over 12 months [P4]. Non-resident persons who must pay VAT on supplies they make or receive in Saudi Arabia must register regardless of the value of those supplies [P4].\n\nThe FAQ says a non-resident supplier with no establishment in Saudi Arabia must register when it collects payment for any sales, of any value [P1]. It also refers to appointing an approved tax representative (tax agent) and to a period of 30 days [P1]. The wording on the 30 days is garbled, so the text does not make clear when that period starts [P1].\n\nThere is one exception. A non-resident supplier does not have to register for supplies made to a VAT-registered customer who must self-account for the VAT under the reverse charge [P2].",
+   "cited_files": [
+    "zatca_digital_economy_vat_guideline_ar.pdf"
+   ],
+   "seconds": 32.529981666244566,
+   "cost": 0.04531049999999959
+  },
+  {
+   "id": "long-01",
+   "answer": "Fees charged by Companies House generated £238.9 million in 2025 to 2026 [P3]. In 2024 to 2025 they generated £203.9 million [P3]. That is £35.0 million more in 2025 to 2026, worked out from those two figures [P3].\n\nA separate passage gives an income figure of £254.7 million against £220.3 million the year before [P1]. It does not say that this figure is fees alone, and its wording about the years is unclear [P1].",
+   "cited_files": [
+    "companies_house_annual_report_2025_26.pdf"
+   ],
+   "seconds": 15.2253956659697,
+   "cost": 0.03196960000000004
+  },
+  {
+   "id": "long-02",
+   "answer": "Companies House levied 303,412 late filing penalties in 2025 to 2026 [P3]. That was 5,730 (2%) more than the 297,682 levied in 2024 to 2025 [P3]. Their total value was £156.6 million, against £157.2 million in 2024 to 2025 [P3]. The average income per penalty fell from £528 to £516 [P3].\n\nOf the total, 73,374 were double penalties, worth £77.9 million [P3]. Double penalties are levied on companies that filed their accounts late for two successive years or more [P3].",
+   "cited_files": [
+    "companies_house_annual_report_2025_26.pdf"
+   ],
+   "seconds": 13.974934249650687,
+   "cost": 0.02144960000000018
+  },
+  {
+   "id": "long-03",
+   "answer": "The statutory external audit was performed by the National Audit Office (NAO) [P3]. The Comptroller and Auditor General reported on it [P3]. Companies House moved to being a central government department, so no cash fee was payable for the audit of 2025 to 2026 [P1]. Instead, there was a notional audit fee for 2025 to 2026 of £117,012 [P1][P3]. It was recognised as a non-cash charge [P1]. The fee includes £43,980 for work carried out on the Trust Statement for 2025 to 2026 [P1]. It also includes £23,000 for audit overruns from the 2024 to 2025 financial year and £7,132 for audit overruns for the 2025 to 2026 financial year [P1]. The NAO did not perform any non-audit services [P3].",
+   "cited_files": [
+    "companies_house_annual_report_2025_26.pdf"
+   ],
+   "seconds": 19.508555124979466,
+   "cost": 0.03202589999999983
+  },
+  {
+   "id": "none-01",
+   "answer": "The documents don't say. They give Halden Rowe's audit fee for Dunmore's 2025 financial statements, which is VKR 210,000, excluding VAT [P10]. They also give the fee for the 2026 financial statements, which is VKR 236,000, excluding VAT [P21]. The FY2024 tax computation doesn't mention an audit fee [P14].",
+   "cited_files": [
+    "audit_engagement_letter_dunmore_fy2025.docx",
+    "audit_engagement_letter_dunmore_fy2026.docx",
+    "tax_computation_dunmore_fy2024.pdf"
+   ],
+   "seconds": 11.548727834131569,
+   "cost": 0.060983199999999904
+  },
+  {
+   "id": "none-02",
+   "answer": "Our standard terms are payment within 30 days of the invoice date, unless the engagement letter agrees different terms [P12]. The documents don't say what terms were agreed with Brackenfield Dairies, which does not appear in the client list [P11].",
+   "cited_files": [
+    "billing_ledger_2026.xlsx",
+    "fees_billing_policy.docx"
+   ],
+   "seconds": 21.004286041948944,
+   "cost": 0.06458989999999964
+  },
+  {
+   "id": "none-03",
+   "answer": "The documents don't say.",
+   "cited_files": [],
+   "seconds": 7.1592377088963985,
+   "cost": 0.029967999999999773
+  },
+  {
+   "id": "none-04",
+   "answer": "",
+   "cited_files": [],
+   "seconds": 17.033197792246938,
+   "cost": null,
+   "error": "anthropic/claude-sonnet-5.5 ran out of tokens before finishing its reply (max_tokens=4000)"
+  },
+  {
+   "id": "none-05",
+   "answer": "The documents don't say.",
+   "cited_files": [],
+   "seconds": 14.602360166609287,
+   "cost": 0.06239400000000006
+  },
+  {
+   "id": "none-06",
+   "answer": "The documents don't say.",
+   "cited_files": [],
+   "seconds": 18.053590124938637,
+   "cost": 0.07551399999999986
+  },
+  {
+   "id": "none-07",
+   "answer": "The documents don't say.",
+   "cited_files": [],
+   "seconds": 13.304578334093094,
+   "cost": 0.0392180000000002
+  }
+ ]
+}
