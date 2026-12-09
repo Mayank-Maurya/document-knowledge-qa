@@ -1,0 +1,773 @@
+[
+  {
+    "id": "exact-01",
+    "type": "exact",
+    "question": "Under FinCEN's interim final rule, how long does an entity that becomes a reporting company on or after March 26, 2025 have to file its report?",
+    "answers": [
+      {
+        "document": "fincen_boi_interim_final_rule_2025.pdf",
+        "quote": "Any entity that becomes a reporting company on or after March 26, 2025 shall file a report within 30 calendar days"
+      }
+    ],
+    "files": [
+      "fincen_boi_interim_final_rule_2025.pdf"
+    ],
+    "reference": "It must file within 30 calendar days of the earlier of the date it receives actual notice that it has been registered to do business, or the date a secretary of state or similar office first gives public notice that it has been registered.",
+    "key_facts": [
+      "within 30 calendar days",
+      "counted from the earlier of actual notice of its registration or the first public notice of it"
+    ]
+  },
+  {
+    "id": "exact-02",
+    "type": "exact",
+    "question": "What does finding 2 on bank reconciliations say in the Orchid Lane management letter?",
+    "answers": [
+      {
+        "document": "management_letter_orchid_lane_fy2025.pdf",
+        "quote": "Bank reconciliations for the group's four operating accounts were prepared but were not reviewed by anyone other than the preparer for July, August and September 2025."
+      }
+    ],
+    "files": [
+      "management_letter_orchid_lane_fy2025.pdf"
+    ],
+    "reference": "It is a high-priority finding: the reconciliations of the group's four operating bank accounts for July, August and September 2025 were prepared but not reviewed by anyone other than the preparer. The recommendation is that the Financial Controller reviews and signs each reconciliation within ten working days of month end; management agreed, with a target date of 31 May 2026.",
+    "key_facts": [
+      "reconciliations for July, August and September 2025 were not reviewed by anyone other than the preparer",
+      "the Financial Controller should review and sign each one within ten working days of month end"
+    ]
+  },
+  {
+    "id": "exact-03",
+    "type": "exact",
+    "question": "What's the limitation of liability in the Corran Shipping engagement letter?",
+    "answers": [
+      {
+        "document": "engagement_letter_corran_shipping_2026.pdf",
+        "quote": "Our total liability to you for all claims arising from this engagement is limited to three times the total fees paid under this letter"
+      }
+    ],
+    "files": [
+      "engagement_letter_corran_shipping_2026.pdf"
+    ],
+    "reference": "Halden Rowe's total liability for all claims arising from the engagement is limited to three times the total fees paid under the letter, except where the loss is caused by fraud or wilful default.",
+    "key_facts": [
+      "three times the total fees paid under the letter",
+      "the cap does not apply to fraud or wilful default"
+    ]
+  },
+  {
+    "id": "exact-04",
+    "type": "exact",
+    "question": "What does our records retention policy say about a legal hold?",
+    "answers": [
+      {
+        "document": "records_retention_policy.pdf",
+        "quote": "No record covered by a legal hold may be destroyed until the hold is lifted in writing, whatever its retention period."
+      }
+    ],
+    "files": [
+      "records_retention_policy.pdf"
+    ],
+    "reference": "When a claim, an investigation or a tax audit is expected, the Compliance Manager issues a legal hold notice, and no record it covers may be destroyed until the hold is lifted in writing, whatever its retention period.",
+    "key_facts": [
+      "the Compliance Manager issues a legal hold notice when a claim, investigation or tax audit is expected",
+      "records under a legal hold may not be destroyed until the hold is lifted in writing"
+    ]
+  },
+  {
+    "id": "exact-05",
+    "type": "exact",
+    "question": "When does Section 6071(c) require Form 1099-NEC to be filed?",
+    "answers": [
+      {
+        "document": "irs_i1099mec_instructions.pdf",
+        "quote": "Section 6071(c) requires you to file Form 1099-NEC on or before January 31"
+      }
+    ],
+    "files": [
+      "irs_i1099mec_instructions.pdf"
+    ],
+    "reference": "On or before January 31, whether filed on paper or electronically.",
+    "key_facts": [
+      "on or before January 31"
+    ]
+  },
+  {
+    "id": "paraphrase-01",
+    "type": "paraphrase",
+    "question": "I'm driving out to a client in my personal vehicle. What can I claim per km?",
+    "answers": [
+      {
+        "document": "travel_expenses_policy_v4_2026.docx",
+        "quote": "mileage allowance of VKR 1.05 per kilometre"
+      }
+    ],
+    "files": [
+      "travel_expenses_policy_v4_2026.docx"
+    ],
+    "reference": "VKR 1.05 per kilometre under the current Travel and Expenses Policy (version 4.0, in force since 1 July 2026). The normal journey between home and the office doesn't count.",
+    "key_facts": [
+      "VKR 1.05 per kilometre"
+    ]
+  },
+  {
+    "id": "paraphrase-02",
+    "type": "paraphrase",
+    "question": "Is there a cap on how much of a present to a client we can write off under the IRS rules?",
+    "answers": [
+      {
+        "document": "irs_p463_travel_gift_car_expenses.pdf",
+        "quote": "You can deduct no more than $25 for business gifts you give directly or indirectly to each person during your tax year."
+      }
+    ],
+    "files": [
+      "irs_p463_travel_gift_car_expenses.pdf"
+    ],
+    "reference": "Yes. Business gifts are deductible only up to $25 for each person each tax year, whether given directly or indirectly.",
+    "key_facts": [
+      "$25 per person per tax year"
+    ]
+  },
+  {
+    "id": "paraphrase-03",
+    "type": "paraphrase",
+    "question": "Does Tamsin get to keep the rights to whatever the safety expert creates for them?",
+    "answers": [
+      {
+        "document": "consultancy_agreement_tamsin_robotics.docx",
+        "quote": "All reports, test plans, drawings, calculations and other work product created by the Consultant under this agreement belong to the Company from the moment they are created."
+      }
+    ],
+    "files": [
+      "consultancy_agreement_tamsin_robotics.docx"
+    ],
+    "reference": "Yes. Everything the consultant creates under the agreement (reports, test plans, drawings, calculations and other work product) belongs to Tamsin Robotics from the moment it is created. The consultant keeps the methods, tools and know-how they had before the agreement.",
+    "key_facts": [
+      "work created under the agreement belongs to Tamsin from the moment it is created",
+      "the consultant keeps the methods, tools and know-how they had before"
+    ]
+  },
+  {
+    "id": "paraphrase-04",
+    "type": "paraphrase",
+    "question": "Can a client settle our bill in notes and coins?",
+    "answers": [
+      {
+        "document": "aml_due_diligence_policy.pdf",
+        "quote": "We do not accept payment of our fees in cash above VKR 5,000 per invoice."
+      }
+    ],
+    "files": [
+      "aml_due_diligence_policy.pdf"
+    ],
+    "reference": "Only up to a point: the firm does not accept cash for its fees above VKR 5,000 per invoice.",
+    "key_facts": [
+      "no more than VKR 5,000 in cash per invoice"
+    ]
+  },
+  {
+    "id": "paraphrase-05",
+    "type": "paraphrase",
+    "question": "Can Silverfin get out of its Westerholm warehouse early?",
+    "answers": [
+      {
+        "document": "lease_silverfin_seafood_unit_w12.pdf",
+        "quote": "The Tenant has no right to end this lease before 31 August 2032."
+      }
+    ],
+    "files": [
+      "lease_silverfin_seafood_unit_w12.pdf"
+    ],
+    "reference": "No. Silverfin has no right to end the lease of Unit W-12 before 31 August 2032; only the landlord can end it early, and only for non-payment or a serious breach that isn't put right.",
+    "key_facts": [
+      "no right to end the lease before 31 August 2032"
+    ]
+  },
+  {
+    "id": "paraphrase-06",
+    "type": "paraphrase",
+    "question": "Under IRS rules, how long does a business with staff have to hold on to its payroll tax paperwork?",
+    "answers": [
+      {
+        "document": "irs_p583_starting_a_business_records.pdf",
+        "quote": "you must keep all employment tax records for at least 4 years after the date the tax becomes due or is paid, whichever is later"
+      }
+    ],
+    "files": [
+      "irs_p583_starting_a_business_records.pdf"
+    ],
+    "reference": "At least 4 years after the date the tax becomes due or is paid, whichever is later.",
+    "key_facts": [
+      "at least 4 years",
+      "from the date the tax becomes due or is paid, whichever is later"
+    ]
+  },
+  {
+    "id": "twofile-01",
+    "type": "two_files",
+    "question": "What were the Dunmore audit fees for FY2025 and FY2026?",
+    "answers": [
+      {
+        "document": "audit_engagement_letter_dunmore_fy2025.docx",
+        "quote": "Our fee for the audit of the 2025 financial statements is VKR 210,000"
+      },
+      {
+        "document": "audit_engagement_letter_dunmore_fy2026.docx",
+        "quote": "Our fee for the audit of the 2026 financial statements is VKR 236,000"
+      }
+    ],
+    "files": [
+      "audit_engagement_letter_dunmore_fy2025.docx",
+      "audit_engagement_letter_dunmore_fy2026.docx"
+    ],
+    "reference": "VKR 210,000 for the 2025 audit and VKR 236,000 for the 2026 audit, both excluding VAT, with expenses capped at 5% of the fee.",
+    "key_facts": [
+      "VKR 210,000 for FY2025",
+      "VKR 236,000 for FY2026"
+    ]
+  },
+  {
+    "id": "twofile-02",
+    "type": "two_files",
+    "question": "What was the starting rent per square metre on the Corran and Silverfin warehouse leases?",
+    "answers": [
+      {
+        "document": "lease_corran_shipping_unit_w7.pdf",
+        "quote": "The rent for the first lease year is VKR 1,152,000, which is VKR 240 per square metre"
+      },
+      {
+        "document": "lease_silverfin_seafood_unit_w12.pdf",
+        "quote": "The rent for the first lease year is VKR 754,000, which is VKR 290 per square metre"
+      }
+    ],
+    "files": [
+      "lease_corran_shipping_unit_w7.pdf",
+      "lease_silverfin_seafood_unit_w12.pdf"
+    ],
+    "reference": "Corran Shipping started at VKR 240 per square metre a year (VKR 1,152,000 for Unit W-7) and Silverfin Seafood at VKR 290 per square metre (VKR 754,000 for Unit W-12).",
+    "key_facts": [
+      "Corran: VKR 240 per square metre",
+      "Silverfin: VKR 290 per square metre"
+    ]
+  },
+  {
+    "id": "twofile-03",
+    "type": "two_files",
+    "question": "What was Dunmore's corporate tax for FY2024 and for FY2025?",
+    "answers": [
+      {
+        "document": "tax_computation_dunmore_fy2024.pdf",
+        "quote": "| Corporate tax at 15% | 5,580,750 |"
+      },
+      {
+        "document": "tax_computation_dunmore_fy2025.pdf",
+        "quote": "| Corporate tax at 15% | 7,718,250 |"
+      }
+    ],
+    "files": [
+      "tax_computation_dunmore_fy2024.pdf",
+      "tax_computation_dunmore_fy2025.pdf"
+    ],
+    "reference": "VKR 5,580,750 for FY2024 (15% of taxable income of VKR 37,205,000) and VKR 7,718,250 for FY2025 (15% of VKR 51,455,000).",
+    "key_facts": [
+      "VKR 5,580,750 for FY2024",
+      "VKR 7,718,250 for FY2025"
+    ]
+  },
+  {
+    "id": "twofile-04",
+    "type": "two_files",
+    "question": "Kiln Line 3: what budget did the Dunmore board first approve, and what's it at now?",
+    "answers": [
+      {
+        "document": "board_minutes_dunmore_2026-03-18.docx",
+        "quote": "the board approved a capital budget of VKR 38.0 million for the upgrade"
+      },
+      {
+        "document": "board_minutes_dunmore_2026-09-22.docx",
+        "quote": "the board approved a revised capital budget of VKR 44.5 million for the Kiln Line 3 upgrade"
+      }
+    ],
+    "files": [
+      "board_minutes_dunmore_2026-03-18.docx",
+      "board_minutes_dunmore_2026-09-22.docx"
+    ],
+    "reference": "The board approved VKR 38.0 million on 18 March 2026 and raised it to VKR 44.5 million on 22 September 2026, after steel and refractory prices rose and the cooler design changed.",
+    "key_facts": [
+      "VKR 38.0 million first approved, in March 2026",
+      "now VKR 44.5 million, approved in September 2026"
+    ]
+  },
+  {
+    "id": "twofile-05",
+    "type": "two_files",
+    "question": "Velvetleaf: how many errors did our VAT health check turn up, and how much VAT do we reckon they under-declared?",
+    "answers": [
+      {
+        "document": "vat_health_check_velvetleaf.pdf",
+        "quote": "We found 37 errors."
+      },
+      {
+        "document": "memo_velvetleaf_vat_supplements.docx",
+        "quote": "We estimate the VAT under-declared at VKR 312,000."
+      }
+    ],
+    "files": [
+      "memo_velvetleaf_vat_supplements.docx",
+      "vat_health_check_velvetleaf.pdf"
+    ],
+    "reference": "The health check found 37 errors in a sample of 400 invoices, and the follow-up memo estimates the VAT under-declared at VKR 312,000, mostly from zero-rating vitamins and supplements.",
+    "key_facts": [
+      "37 errors",
+      "VKR 312,000 under-declared"
+    ]
+  },
+  {
+    "id": "multi-01",
+    "type": "multi_hop",
+    "question": "Invoice HR-26-0095 is still outstanding. When was it actually due?",
+    "answers": [
+      {
+        "document": "billing_ledger_2026.xlsx",
+        "quote": "| HR-26-0095 | CL-102 | 2026-04-04 |"
+      },
+      {
+        "document": "engagement_letter_velvetleaf_2026.pdf",
+        "quote": "Our invoices are payable within 21 days of the invoice date."
+      }
+    ],
+    "files": [
+      "billing_ledger_2026.xlsx",
+      "engagement_letter_velvetleaf_2026.pdf"
+    ],
+    "reference": "HR-26-0095 was issued on 4 April 2026 to Velvetleaf Pharmacies LLC (CL-102), whose engagement letter makes invoices payable within 21 days, so it was due on 25 April 2026.",
+    "key_facts": [
+      "due on 25 April 2026"
+    ]
+  },
+  {
+    "id": "multi-02",
+    "type": "multi_hop",
+    "question": "What hourly rate do we bill for Felix Oduya this year?",
+    "answers": [
+      {
+        "document": "timesheets_2026_q3.xlsx",
+        "quote": "| S09 | Felix Oduya | Senior | Tax |"
+      },
+      {
+        "document": "memo_hourly_rates_2026.docx",
+        "quote": "| Senior | 400 | 420 |"
+      }
+    ],
+    "files": [
+      "memo_hourly_rates_2026.docx",
+      "timesheets_2026_q3.xlsx"
+    ],
+    "reference": "Felix Oduya is a Senior, and the 2026 standard rate for a Senior is VKR 420 an hour (it was VKR 400 in 2025).",
+    "key_facts": [
+      "VKR 420 an hour"
+    ]
+  },
+  {
+    "id": "multi-03",
+    "type": "multi_hop",
+    "question": "What margin is on the bank loan funding the Harrow Point Hotel purchase?",
+    "answers": [
+      {
+        "document": "board_minutes_orchid_lane_2026-05-14.pdf",
+        "quote": "The hotel is owned and run by Pellmore Leisure Ltd"
+      },
+      {
+        "document": "facility_agreement_orchid_lane.docx",
+        "quote": "plus a margin of 2.75% a year"
+      }
+    ],
+    "files": [
+      "board_minutes_orchid_lane_2026-05-14.pdf",
+      "facility_agreement_orchid_lane.docx"
+    ],
+    "reference": "The hotel is bought through the purchase of Pellmore Leisure Ltd, financed by Corvane Bank's VKR 42 million term loan, which carries interest at three-month VIBOR plus a margin of 2.75% a year (falling to 2.25% if leverage drops below 2.5 times).",
+    "key_facts": [
+      "2.75% a year over three-month VIBOR"
+    ]
+  },
+  {
+    "id": "multi-04",
+    "type": "multi_hop",
+    "question": "What price did the Dunmore board agree for the company whose quarry licence runs out in October 2029?",
+    "answers": [
+      {
+        "document": "due_diligence_basalt_ridge.pdf",
+        "quote": "Basalt Ridge Aggregates Ltd runs a limestone and basalt quarry at Fenwick Hill"
+      },
+      {
+        "document": "board_minutes_dunmore_2026-09-22.docx",
+        "quote": "to buy the entire share capital of Basalt Ridge Aggregates Ltd for VKR 96 million"
+      }
+    ],
+    "files": [
+      "board_minutes_dunmore_2026-09-22.docx",
+      "due_diligence_basalt_ridge.pdf"
+    ],
+    "reference": "The company is Basalt Ridge Aggregates Ltd. The board approved heads of terms to buy it for VKR 96 million on a cash-free, debt-free basis, plus an earn-out of up to VKR 12 million if 2027 EBITDA exceeds VKR 12.5 million.",
+    "key_facts": [
+      "VKR 96 million, cash-free and debt-free",
+      "plus an earn-out of up to VKR 12 million"
+    ]
+  },
+  {
+    "id": "multi-05",
+    "type": "multi_hop",
+    "question": "When is Tamsin Robotics next due a CDD review?",
+    "answers": [
+      {
+        "document": "billing_ledger_2026.xlsx",
+        "quote": "| CL-106 | Tamsin Robotics Ltd | Technology | Westerholm | Karim Belhaj | Medium | 2025-02-11 |"
+      },
+      {
+        "document": "aml_due_diligence_policy.pdf",
+        "quote": "every 24 months for medium-risk clients"
+      }
+    ],
+    "files": [
+      "aml_due_diligence_policy.pdf",
+      "billing_ledger_2026.xlsx"
+    ],
+    "reference": "Tamsin Robotics is rated medium risk and its last review was on 11 February 2025. Medium-risk clients are reviewed at least every 24 months, so the next review is due by 11 February 2027.",
+    "key_facts": [
+      "by 11 February 2027"
+    ]
+  },
+  {
+    "id": "math-01",
+    "type": "table_math",
+    "question": "How much have we billed Corran Shipping so far this year, before VAT?",
+    "answers": [
+      {
+        "document": "billing_ledger_2026.xlsx",
+        "sheet": "Invoices"
+      },
+      {
+        "document": "billing_ledger_2026.xlsx",
+        "sheet": "Clients"
+      }
+    ],
+    "files": [
+      "billing_ledger_2026.xlsx"
+    ],
+    "reference": "VKR 162,010 net of VAT, over 8 invoices to Corran Shipping Ltd (CL-101) in 2026.",
+    "key_facts": [
+      "VKR 162,010"
+    ]
+  },
+  {
+    "id": "math-02",
+    "type": "table_math",
+    "question": "How many of our invoices are overdue right now, and how much is owed on them including VAT?",
+    "answers": [
+      {
+        "document": "billing_ledger_2026.xlsx",
+        "sheet": "Invoices"
+      }
+    ],
+    "files": [
+      "billing_ledger_2026.xlsx"
+    ],
+    "reference": "61 invoices are marked overdue, for a total of VKR 2,130,375.60 including VAT.",
+    "key_facts": [
+      "61 overdue invoices",
+      "VKR 2,130,375.60 including VAT"
+    ]
+  },
+  {
+    "id": "math-03",
+    "type": "table_math",
+    "question": "What did we bill our health care clients in Q2, before VAT?",
+    "answers": [
+      {
+        "document": "billing_ledger_2026.xlsx",
+        "sheet": "Invoices"
+      },
+      {
+        "document": "billing_ledger_2026.xlsx",
+        "sheet": "Clients"
+      }
+    ],
+    "files": [
+      "billing_ledger_2026.xlsx"
+    ],
+    "reference": "VKR 838,960 net, over 33 invoices issued from April to June 2026 to clients in the health care sector.",
+    "key_facts": [
+      "VKR 838,960"
+    ]
+  },
+  {
+    "id": "math-04",
+    "type": "table_math",
+    "question": "How many billable hours did we log to Tamsin Robotics in August?",
+    "answers": [
+      {
+        "document": "timesheets_2026_q3.xlsx",
+        "sheet": "Time entries"
+      }
+    ],
+    "files": [
+      "timesheets_2026_q3.xlsx"
+    ],
+    "reference": "31 billable hours were logged to Tamsin Robotics Ltd in August 2026.",
+    "key_facts": [
+      "31 billable hours"
+    ]
+  },
+  {
+    "id": "math-05",
+    "type": "table_math",
+    "question": "Which partner logged the most non-billable hours in Q3, and how many?",
+    "answers": [
+      {
+        "document": "timesheets_2026_q3.xlsx",
+        "sheet": "Time entries"
+      },
+      {
+        "document": "timesheets_2026_q3.xlsx",
+        "sheet": "Staff"
+      }
+    ],
+    "files": [
+      "timesheets_2026_q3.xlsx"
+    ],
+    "reference": "Karim Belhaj, with 98.5 non-billable hours from July to September 2026.",
+    "key_facts": [
+      "Karim Belhaj",
+      "98.5 hours"
+    ]
+  },
+  {
+    "id": "math-06",
+    "type": "table_math",
+    "question": "What's the total original cost of the vehicles still in use at Dunmore's Kharun Bay plant?",
+    "answers": [
+      {
+        "document": "fixed_asset_register_dunmore.xlsx",
+        "sheet": "Register"
+      }
+    ],
+    "files": [
+      "fixed_asset_register_dunmore.xlsx"
+    ],
+    "reference": "VKR 10,949,500, for the 16 vehicles at the Kharun Bay plant that are still in use.",
+    "key_facts": [
+      "VKR 10,949,500"
+    ]
+  },
+  {
+    "id": "arabic-01",
+    "type": "arabic",
+    "question": "What's our fee for the Sarab Palms engagement, and how do they pay it?",
+    "answers": [
+      {
+        "document": "engagement_letter_sarab_palms_ar.docx",
+        "quote": "تبلغ أتعابنا عن جميع الخدمات المذكورة أعلاه 42,000 كرونة فالدورية"
+      }
+    ],
+    "files": [
+      "engagement_letter_sarab_palms_ar.docx"
+    ],
+    "reference": "VKR 42,000 for all the services, excluding VAT, paid in four equal quarterly instalments of VKR 10,500, the first due on signing the letter.",
+    "key_facts": [
+      "VKR 42,000 excluding VAT",
+      "four equal quarterly instalments of VKR 10,500"
+    ]
+  },
+  {
+    "id": "arabic-02",
+    "type": "arabic",
+    "question": "What can Sarab Palms' new general manager sign on her own?",
+    "answers": [
+      {
+        "document": "partners_resolution_sarab_palms_ar.docx",
+        "quote": "يحق للمدير العام التوقيع منفرداً على العقود والشيكات والتحويلات المصرفية التي لا تتجاوز قيمتها 250,000 كرونة فالدورية للمعاملة الواحدة"
+      }
+    ],
+    "files": [
+      "partners_resolution_sarab_palms_ar.docx"
+    ],
+    "reference": "Salma Al-Dabbagh, the general manager, may sign contracts, cheques and bank transfers alone up to VKR 250,000 per transaction. Anything above that needs her signature together with one of the partners Adel Al-Karmi or Nour Al-Huda Al-Saadi.",
+    "key_facts": [
+      "contracts, cheques and bank transfers up to VKR 250,000 per transaction",
+      "above that, a partner (Adel Al-Karmi or Nour Al-Huda Al-Saadi) must sign too"
+    ]
+  },
+  {
+    "id": "arabic-03",
+    "type": "arabic",
+    "question": "In the Saudi VAT guide on the digital economy, does emailing a client a report count as an electronic service?",
+    "answers": [
+      {
+        "document": "zatca_digital_economy_vat_guideline_ar.pdf",
+        "quote": "تقديم تقرير عبر البريد الإلكتروني في حد ذاته خدمة إلكترونية"
+      }
+    ],
+    "files": [
+      "zatca_digital_economy_vat_guideline_ar.pdf"
+    ],
+    "reference": "No. Sending a report by email is not in itself an electronic service; providing a service by electronic means doesn't make it an electronic service.",
+    "key_facts": [
+      "no, emailing a report is not in itself an electronic service"
+    ]
+  },
+  {
+    "id": "arabic-04",
+    "type": "arabic",
+    "question": "Does a non-resident app developer selling to Saudi consumers have to register for VAT there, and is there a minimum turnover?",
+    "answers": [
+      {
+        "document": "zatca_digital_economy_vat_guideline_ar.pdf",
+        "quote": "يتعين على الأشخاص الخاضعين لضريبة القيمة المضافة وغير المقيمين التسجيل لأغراض ضريبة القيمة المضافة وذلك بغض النظر عن قيمة التوريدات"
+      }
+    ],
+    "files": [
+      "zatca_digital_economy_vat_guideline_ar.pdf"
+    ],
+    "reference": "Yes. A non-resident who must charge and pay VAT on its supplies in Saudi Arabia has to register whatever the value of those supplies, so there is no threshold. (Registration isn't needed for supplies to a VAT-registered customer who accounts for the VAT under the reverse charge.)",
+    "key_facts": [
+      "yes, it must register",
+      "whatever the value of its supplies: no threshold"
+    ]
+  },
+  {
+    "id": "long-01",
+    "type": "long_document",
+    "question": "How much did Companies House bring in from fees in 2025-26, and how does that compare with the year before?",
+    "answers": [
+      {
+        "document": "companies_house_annual_report_2025_26.pdf",
+        "quote": "During 2025 to 2026 fees charged by Companies House for the above generated £238.9 million (2024 to 2025: £203.9 million)"
+      }
+    ],
+    "files": [
+      "companies_house_annual_report_2025_26.pdf"
+    ],
+    "reference": "Fees generated £238.9 million in 2025 to 2026, up from £203.9 million in 2024 to 2025.",
+    "key_facts": [
+      "£238.9 million in 2025-26",
+      "£203.9 million in 2024-25"
+    ]
+  },
+  {
+    "id": "long-02",
+    "type": "long_document",
+    "question": "How many late filing penalties did Companies House levy in 2025-26, and what were they worth?",
+    "answers": [
+      {
+        "document": "companies_house_annual_report_2025_26.pdf",
+        "quote": "During the financial year 303,412 penalties were levied (2024 to 2025: 297,682)"
+      }
+    ],
+    "files": [
+      "companies_house_annual_report_2025_26.pdf"
+    ],
+    "reference": "303,412 late filing penalties were levied in 2025 to 2026 (297,682 the year before), worth £156.6 million in total.",
+    "key_facts": [
+      "303,412 penalties",
+      "£156.6 million"
+    ]
+  },
+  {
+    "id": "long-03",
+    "type": "long_document",
+    "question": "Who audited Companies House for 2025-26, and what was the audit fee?",
+    "answers": [
+      {
+        "document": "companies_house_annual_report_2025_26.pdf",
+        "quote": "The notional audit fee for 2025 to 2026 was £117,012."
+      }
+    ],
+    "files": [
+      "companies_house_annual_report_2025_26.pdf"
+    ],
+    "reference": "The National Audit Office carried out the statutory audit, reported on by the Comptroller and Auditor General. The notional audit fee for 2025 to 2026 was £117,012.",
+    "key_facts": [
+      "the National Audit Office (Comptroller and Auditor General)",
+      "£117,012"
+    ]
+  },
+  {
+    "id": "none-01",
+    "type": "not_found",
+    "question": "What was Dunmore's audit fee for FY2024?",
+    "answers": [],
+    "files": [],
+    "reference": "The documents don't give it: the audit engagement letters cover only FY2025 (VKR 210,000) and FY2026 (VKR 236,000).",
+    "key_facts": [
+      "says the FY2024 audit fee is not in the documents"
+    ]
+  },
+  {
+    "id": "none-02",
+    "type": "not_found",
+    "question": "What payment terms did we agree with Brackenfield Dairies?",
+    "answers": [],
+    "files": [],
+    "reference": "The documents don't give it: Brackenfield Dairies is not a client in any of the files.",
+    "key_facts": [
+      "says there is nothing on Brackenfield Dairies"
+    ]
+  },
+  {
+    "id": "none-03",
+    "type": "not_found",
+    "question": "How much corporate tax did Corran Shipping pay for FY2025?",
+    "answers": [],
+    "files": [],
+    "reference": "The documents don't give it: there is an engagement letter to prepare Corran's 2025 return and a transfer pricing memo, but no tax computation or return figure for Corran. The tax computations are for Dunmore.",
+    "key_facts": [
+      "says Corran's FY2025 corporate tax figure is not in the documents"
+    ]
+  },
+  {
+    "id": "none-04",
+    "type": "not_found",
+    "question": "What interest cover ratio does Orchid Lane have to keep under its loan?",
+    "answers": [],
+    "files": [],
+    "reference": "The documents don't give one: the facility's financial covenants are leverage (net debt to EBITDA of no more than 3.5 times) and debt service cover (at least 1.25 times), not interest cover.",
+    "key_facts": [
+      "says the loan has no interest cover covenant in the documents"
+    ]
+  },
+  {
+    "id": "none-05",
+    "type": "not_found",
+    "question": "How many late filing penalties did Companies House levy in 2023-24?",
+    "answers": [],
+    "files": [],
+    "reference": "The documents don't give it: the annual report gives 303,412 for 2025 to 2026 and 297,682 for 2024 to 2025, but no 2023 to 2024 figure.",
+    "key_facts": [
+      "says the 2023-24 figure is not in the documents"
+    ]
+  },
+  {
+    "id": "none-06",
+    "type": "not_found",
+    "question": "How much tax did Tamsin Robotics save from its R&D claim for 2024?",
+    "answers": [],
+    "files": [],
+    "reference": "The documents don't give it: the R&D memo covers the 2025 claim only (worth VKR 240,000 at 15%, carried forward as a loss).",
+    "key_facts": [
+      "says the 2024 R&D figure is not in the documents"
+    ]
+  },
+  {
+    "id": "none-07",
+    "type": "not_found",
+    "question": "What's the service charge on Unit W-9 at Westerholm Logistics Park?",
+    "answers": [],
+    "files": [],
+    "reference": "The documents don't give it: the only Westerholm leases are for Unit W-7 (Corran Shipping, VKR 18 per square metre) and Unit W-12 (Silverfin Seafood, VKR 22 per square metre).",
+    "key_facts": [
+      "says there is nothing on Unit W-9"
+    ]
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "file": "companies_house_annual_report_2025_26.pdf",
+    "title": "Companies House Annual Report and Accounts 2025 to 2026 (HC 477, accessible version)",
+    "publisher": "Companies House (UK)",
+    "url": "https://assets.publishing.service.gov.uk/media/6a55f266c3d64d94cacab914/HC477-companies-house-accessible.pdf",
+    "retrieved": "2026-12-10",
+    "sha256": "c704ab8f1a6df77bd17a053be84a42f4d0710e7946b3f1420e939315bc210bc5"
+  },
+  {
+    "file": "irs_p463_travel_gift_car_expenses.pdf",
+    "title": "Publication 463 (2025), Travel, Gift, and Car Expenses",
+    "publisher": "Internal Revenue Service (US)",
+    "url": "https://www.irs.gov/pub/irs-pdf/p463.pdf",
+    "retrieved": "2026-12-10",
+    "sha256": "ddc3bb15e437bd65c37da2036debdae78c1a0bf5a080b19d5301c81f5ec5ae5d"
+  },
+  {
+    "file": "irs_p583_starting_a_business_records.pdf",
+    "title": "Publication 583 (Rev. December 2024), Starting a Business and Keeping Records",
+    "publisher": "Internal Revenue Service (US)",
+    "url": "https://www.irs.gov/pub/irs-pdf/p583.pdf",
+    "retrieved": "2026-12-10",
+    "sha256": "c551e158204ab8365dbedc30b144a09e971375a362e0a9b9d5db46e106f3ac3c"
+  },
+  {
+    "file": "irs_p15b_fringe_benefits.pdf",
+    "title": "Publication 15-B (2026), Employer's Tax Guide to Fringe Benefits",
+    "publisher": "Internal Revenue Service (US)",
+    "url": "https://www.irs.gov/pub/irs-pdf/p15b.pdf",
+    "retrieved": "2026-12-10",
+    "sha256": "a0af8513d6f45e65620bfd3eaa564cde7a6912781b9cb1c5b03dcd77b639ec46"
+  },
+  {
+    "file": "irs_i1099mec_instructions.pdf",
+    "title": "Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)",
+    "publisher": "Internal Revenue Service (US)",
+    "url": "https://www.irs.gov/pub/irs-pdf/i1099mec.pdf",
+    "retrieved": "2026-12-10",
+    "sha256": "883fb800e5100ff74a37fb0427d0c16c14031a2421a058254f71c66f8c03087e"
+  },
+  {
+    "file": "usc_title26_section179.pdf",
+    "title": "26 U.S.C. 179, Election to expense certain depreciable business assets (United States Code, 2023 edition)",
+    "publisher": "U.S. Government Publishing Office (govinfo)",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/pdf/USCODE-2023-title26-subtitleA-chap1-subchapB-partVI-sec179.pdf",
+    "retrieved": "2026-12-10",
+    "sha256": "519552c7acb8cbd9dee9fd832f9d912ea64664c27ab30a1924c6615176952b34"
+  },
+  {
+    "file": "fincen_boi_interim_final_rule_2025.pdf",
+    "title": "Beneficial Ownership Information Reporting Requirement Revision and Deadline Extension, interim final rule, 90 FR 13688 (26 March 2025)",
+    "publisher": "Financial Crimes Enforcement Network (US), Federal Register via govinfo",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2025-03-26/pdf/2025-05199.pdf",
+    "retrieved": "2026-12-10",
+    "sha256": "bb2fc2ee54b840abe00325c967eee43930f8ed895b1a74b6ed2751cccb666c3d"
+  },
+  {
+    "file": "zatca_digital_economy_vat_guideline_ar.pdf",
+    "title": "الدليل الإرشادي لقطاع الاقتصاد الرقمي وفق أحكام ضريبة القيمة المضافة (Guideline for the Digital Economy Sector under VAT Provisions), second edition, May 2026, in Arabic",
+    "publisher": "Zakat, Tax and Customs Authority (Saudi Arabia)",
+    "url": "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/Guideline-For-the-Digital-Economy-Sector-under-VAT-Provisions.pdf",
+    "retrieved": "2026-12-10",
+    "sha256": "75d2252b037f0119dbba213af978030ed44ffef9394991e3c90c417bc2b8f311"
+  }
+]
