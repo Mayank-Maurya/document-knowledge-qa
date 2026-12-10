@@ -3,6 +3,9 @@ from bisect import bisect_right
 from dataclasses import dataclass
 
 SHEET = re.compile(r"## Sheet: (.+)")       # the parser starts each sheet's page with this heading
+# Measured on the step-16 experiment's prompts with Haiku 5.5's counts, 10 Dec 2026: 2.5 (3.2 on prose, 2.6 on lists
+# full of numbers). The usual rule of 4 counted them as 40% fewer tokens than they were.
+CHARS_PER_TOKEN = 2.5
 
 @dataclass
 class Document:

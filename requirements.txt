@@ -3,3 +3,4 @@ pytest
 httpx
 python-dotenv
 duckdb==2.0.1
+psycopg[binary]==3.3.10

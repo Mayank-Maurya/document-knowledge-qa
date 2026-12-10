@@ -16,13 +16,10 @@ from answer.checker import judge, missing_numbers
 from answer.model import JUDGE_MODEL, Model, call_model, first_json
 from answer.writer import MAX_ANSWER_TOKENS, passage
 from chunking.chunker import chunk_document
-from shapes import Cell, Chunk, Document, Hit
+from shapes import CHARS_PER_TOKEN, Cell, Chunk, Document, Hit
 
 # Haiku 5.5: in the step-16 experiment it never gave a wrong value, like Sonnet 5.5, at a seventh of the cost.
 CELL_MODEL = JUDGE_MODEL
-# Measured on the step-16 experiment's prompts with Haiku 5.5's counts, 10 Dec 2026: 2.5 (3.2 on prose, 2.6 on lists
-# full of numbers). The usual rule of 4 counted them as 40% fewer tokens than they were.
-CHARS_PER_TOKEN = 2.5
 PASSAGE_TOKENS = 4_000        # passages shown for one question when a long document is searched
 GRID_QUESTIONS = 20           # a typical grid's questions
 # Longer than this (80,000 tokens), searching for each of 20 questions sends fewer tokens than the whole document once.
