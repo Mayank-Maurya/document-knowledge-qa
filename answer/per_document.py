@@ -9,6 +9,8 @@ back it. An answer that fails becomes "needs review" with no value, so a documen
 
     python -m eval.per_document_experiments OUT.json 1 2 3     # the step-16 experiment: three ways to fill a grid
 """
+import httpx
+
 from answer.ask import build_search
 from answer.checker import judge, missing_numbers
 from answer.model import JUDGE_MODEL, Model, call_model, first_json
@@ -18,14 +20,15 @@ from shapes import Cell, Chunk, Document, Hit
 
 # Haiku 5.5: in the step-16 experiment it never gave a wrong value, like Sonnet 5.5, at a seventh of the cost.
 CELL_MODEL = JUDGE_MODEL
-# About, for English. Measured with Haiku 5.5's counts on 10 Dec 2026: 3.2 on prose, 2.6 on lists full of numbers;
-# the usual rule of 4 undercounted the step-16 leases by half.
-CHARS_PER_TOKEN = 3
+# Measured on the step-16 experiment's prompts with Haiku 5.5's counts, 10 Dec 2026: 2.5 (3.2 on prose, 2.6 on lists
+# full of numbers). The usual rule of 4 counted them as 40% fewer tokens than they were.
+CHARS_PER_TOKEN = 2.5
 PASSAGE_TOKENS = 4_000        # passages shown for one question when a long document is searched
 GRID_QUESTIONS = 20           # a typical grid's questions
 # Longer than this (80,000 tokens), searching for each of 20 questions sends fewer tokens than the whole document once.
 LONG = GRID_QUESTIONS * PASSAGE_TOKENS
 NOT_ANSWERED = ("not found", "not applicable", "unclear")
+TYPES = ("yes/no", "choice", "date", "amount", "text")
 
 RULES = """You fill in answers about one document. You get numbered passages from it, [P1], [P2] and so on, and a list of questions, each with an id and the kind of answer it takes.
 
@@ -51,7 +54,8 @@ def answer_document(document: Document, questions: list[dict], model: Model = ca
                     judge_model: Model = call_model) -> list[Cell]:
     """One Cell per question, in order. Each question is {"id", "question", "type"}, plus "options" for a choice."""
     chunks = chunk_document(document)
-    if len(document.text) / CHARS_PER_TOKEN <= LONG:
+    # Counted on what is sent: every passage with its headings, which is more than the document's own text.
+    if sum(len(chunk.search_text) for chunk in chunks) / CHARS_PER_TOKEN <= LONG:
         return answer_from(document, questions, chunks, model, judge_model)      # the whole document, one call
     # Long: search inside this document only, since the indexes are built from its own chunks.
     # shortcut: embeds the chunks again on every call; reuse the vectors job 1 saves (step 21) when grids get big.
@@ -74,7 +78,13 @@ def best(hits: list[Hit], by_id: dict[str, Chunk]) -> list[Chunk]:
 def answer_from(document: Document, questions: list[dict], chunks: list[Chunk], model: Model = call_model,
                 judge_model: Model = call_model) -> list[Cell]:
     """Answer the questions from these chunks of the document, in one call, and check each answer. A reply that can't
-    be read at all raises, for the job runner (step 17) to retry; a bad answer to one question fails only its cell."""
+    be read at all raises, for the job runner (step 17) to retry; a bad answer to one question fails only its cell. A
+    question with an unknown type, or a choice without options, raises before any call."""
+    for question in questions:
+        if question.get("type") not in TYPES:
+            raise ValueError(f"{question.get('id')}: the type {question.get('type')!r} is not one of {', '.join(TYPES)}")
+        if question["type"] == "choice" and not question.get("options"):
+            raise ValueError(f"{question.get('id')}: a choice needs its options")
     names = {document.id: document.name}
     passages = "\n\n".join(passage(number, chunk, names) for number, chunk in enumerate(chunks, start=1))
     asked = "\n".join(f"- {question['id']} ({question['type']}"
@@ -109,6 +119,8 @@ def cell(document: Document, question: dict, entry: dict | None, shown: list[Chu
         value = next((option for option in options if option.lower() == value.lower()), None) or value
         if value not in options:
             return made("needs review", reason=f'"{value}" is not one of: {", ".join(options)}')
+    if question["type"] in ("date", "amount") and not any(character.isdigit() for character in value):
+        return made("needs review", reason=f'"{value}" has no digit, so it is no {question["type"]}')
 
     numbers = [int(marker.strip("[]P")) for marker in entry.get("passages") or []
                if isinstance(marker, str) and marker.strip("[]P").isdigit()]
@@ -121,8 +133,10 @@ def cell(document: Document, question: dict, entry: dict | None, shown: list[Chu
     try:
         supported, why = (False, f"not in the passage: {', '.join(missing)}") if missing else judge(
             f'The answer to "{question["question"]}" is: {claim}', text, judge_model)
-    except (ValueError, KeyError) as error:       # the judge's reply couldn't be read
-        supported, why = False, f"the judge's reply couldn't be read: {error}"
+    # The judge's reply couldn't be read, ran out of tokens or never came: this cell fails, and the answers already
+    # paid for in this document are kept.
+    except (ValueError, KeyError, RuntimeError, httpx.HTTPError) as error:
+        supported, why = False, f"the judge failed: {type(error).__name__}: {error}"
     if not supported:
         return made("needs review", reason=f'"{claim}": {why}')
     return made("answered", value, condition, [(chunk.start, chunk.end) for chunk in cited])

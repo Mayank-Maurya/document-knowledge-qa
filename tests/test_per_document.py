@@ -1,6 +1,7 @@
 import json
 import os
 
+import httpx
 import pytest
 
 import answer.per_document as per_document
@@ -36,6 +37,7 @@ CHUNKS = chunk_document(LEASE)          # [P1] rent, [P2] alienation, [P3] insur
 
 RENT = {"id": "rent", "question": "What is the annual rent the tenant must pay?", "type": "amount"}
 DEPOSIT = {"id": "deposit", "question": "How much security deposit must the tenant pay?", "type": "amount"}
+START = {"id": "start", "question": "On what date does the lease start?", "type": "date"}
 SUBLET = {"id": "sublet", "question": "May the tenant sublet the premises?", "type": "yes/no"}
 INSURER = {"id": "insurer", "question": "Who must insure the building?", "type": "choice",
            "options": ["the landlord", "the tenant"]}
@@ -95,6 +97,16 @@ def test_a_long_document_is_searched_inside_itself_for_each_question(monkeypatch
     rent, insurer = (messages[1]["content"] for _, messages in model.calls)
     assert "rent of NVD 120,000 a year" in rent and "[P2]" not in rent and "Who must insure" not in rent
     assert "shall insure the Building" in insurer and "[P2]" not in insurer and "annual rent" not in insurer
+
+
+def test_the_size_is_counted_on_what_is_sent_each_passage_with_its_headings(monkeypatch):
+    sent = sum(len(chunk.search_text) for chunk in CHUNKS)
+    assert sent > len(TEXT)                                        # the headings repeat in every passage
+    # A threshold the document's text is under and the passages sent are over.
+    monkeypatch.setattr(per_document, "LONG", (len(TEXT) + sent) / 2 / per_document.CHARS_PER_TOKEN)
+    model = FakeModel(reply(), reply())
+    answer_document(LEASE, [RENT, INSURER], model, no_judge)
+    assert len(model.calls) == 2                                   # long: searched, one call per question
 
 
 def test_the_reply_becomes_typed_cells_citing_their_passages_in_the_document():
@@ -162,6 +174,35 @@ def test_a_value_outside_the_questions_options_needs_review():
     sublet, insurer = answer_document(LEASE, [SUBLET, INSURER], model, no_judge)
     assert (sublet.status, sublet.value, sublet.reason) == ("needs review", None, '"Maybe" is not one of: Yes, No')
     assert (insurer.status, insurer.value) == ("needs review", None)
+
+
+def test_a_date_or_amount_without_a_digit_needs_review_even_if_the_judge_agrees():
+    model = FakeModel(reply({"id": "deposit", "status": "answered", "value": "None", "passages": ["P1"]},
+                            {"id": "start", "status": "answered", "value": "the signing date", "passages": ["P1"]}))
+    deposit, start = answer_document(LEASE, [DEPOSIT, START], model, FakeJudge())
+    assert (deposit.status, deposit.value, deposit.reason) == ("needs review", None, '"None" has no digit, so it is no amount')
+    assert (start.status, start.value) == ("needs review", None)
+
+
+@pytest.mark.parametrize("question", [SUBLET | {"type": "Yes/No"}, INSURER | {"options": []}, {"id": "x", "question": "?"}])
+def test_an_unknown_type_or_a_choice_without_options_raises_before_any_call(question):
+    model = FakeModel()
+    with pytest.raises(ValueError):
+        answer_document(LEASE, [RENT, question], model, no_judge)
+    assert model.calls == []
+
+
+@pytest.mark.parametrize("error", [RuntimeError("anthropic/claude-haiku-5.5 ran out of tokens before finishing its reply"),
+                                   httpx.ReadTimeout("timed out")])
+def test_a_judge_that_fails_fails_only_its_cell(error):
+    def failing_judge(model: str, messages: list[dict], max_tokens: int) -> str:
+        raise error
+    model = FakeModel(reply({"id": "rent", "status": "answered", "value": "NVD 120,000", "passages": ["P1"]},
+                            {"id": "deposit", "status": "not found"}))
+    rent, deposit = answer_document(LEASE, [RENT, DEPOSIT], model, failing_judge)
+    assert (rent.status, rent.value) == ("needs review", None)
+    assert rent.reason.startswith(f'"NVD 120,000": the judge failed: {type(error).__name__}')
+    assert deposit.status == "not found"                           # kept, though the call that found it was paid for
 
 
 def test_a_question_the_reply_leaves_out_needs_review():
