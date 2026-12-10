@@ -87,7 +87,8 @@ def test_a_short_document_goes_whole_with_all_its_questions_in_one_call():
 
 def test_a_long_document_is_searched_inside_itself_for_each_question(monkeypatch):
     monkeypatch.setattr(per_document, "LONG", 10)                 # every document counts as long
-    monkeypatch.setattr(per_document, "PASSAGE_TOKENS", 40)       # room for one passage per question
+    # Room for one passage (these are 88 to 149 characters) per question, whatever a token is counted as.
+    monkeypatch.setattr(per_document, "PASSAGE_TOKENS", 160 / per_document.CHARS_PER_TOKEN)
     model = FakeModel(reply(), reply())
     answer_document(LEASE, [RENT, INSURER], model, no_judge)
     assert len(model.calls) == 2                                   # one call per question

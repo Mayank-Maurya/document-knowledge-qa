@@ -19,7 +19,9 @@ from chunking.chunker import chunk_document
 from shapes import Cell, Chunk, Document, Hit
 
 CELL_MODEL = JUDGE_MODEL      # Haiku 5.5, the cheapest model; the step-16 experiment checks it scores well
-CHARS_PER_TOKEN = 4           # about, for English text
+# About, for English. Measured with Haiku 5.5's counts on 10 Dec 2026: 3.2 on prose, 2.6 on lists full of numbers;
+# the usual rule of 4 undercounted the step-16 leases by half.
+CHARS_PER_TOKEN = 3
 PASSAGE_TOKENS = 4_000        # passages shown for one question when a long document is searched
 GRID_QUESTIONS = 20           # a typical grid's questions
 # Longer than this (80,000 tokens), searching for each of 20 questions sends fewer tokens than the whole document once.
