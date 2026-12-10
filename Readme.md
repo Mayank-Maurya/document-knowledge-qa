@@ -16,10 +16,13 @@ flowchart LR
 python3.13 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt                  # scanned pages also need Tesseract: brew install tesseract
 echo "OPENROUTER_API_KEY=sk-or-..." > .env        # your own key; git ignores this file
+createdb docqa && createdb docqa_test             # Postgres with pgvector (section 9); docqa_test is the tests'
+echo "DATABASE_URL=postgresql:///docqa?host=/tmp" >> .env
+python -m store.db                                # the store's tables
 
 python -m answer.ask "How much is the security deposit on the office lease?"     # the sample documents
 python -m answer.ask "What is the notice period?" contract.docx nda.pdf          # your own files
-pytest                                                                           # tests that need the key skip without it
+pytest                                                                           # tests that need the key or the database skip without them
 ```
 
 ## 1. Parse: file → text
@@ -308,6 +311,27 @@ Per question, 8 of the 10 were right in all 40 cells. The other two:
 
 Honest limits: one kind of document, made up from one template, so cleaner than real leases; one run of each way, and answers vary between runs. Grading looks at the value only, not the condition beside it, so "never wrong" is about values: the conditions are what the checker refused in 7 of the 8 refusals, and nothing graded the ones it let through. Ways 1 and 2 call `answer_from` directly, so lease 10 went whole, a 150,000-token prompt `answer_document` never sends, and that one lease is why way 3 is the cheapest: on the nine other leases, way 2 sends about 200,000 tokens and way 3 about 460,000. The judge refuses a right answer that leaves out any condition its passage attaches, even one another question in the grid asks about: 7 of the 8 refusals. The checks run one after another; running them side by side is step 17's job.
 
+## 9. Index once: the store
+
+Each file is parsed, chunked and embedded once, and kept in Postgres with pgvector; later work finds it by its document id. This is the storage part of step 21, built early: no job queue, workers or firms yet.
+
+```bash
+python -m store.db                                       # the tables, from store/schema.sql; safe to run again
+python -m store.index eval/documents bench/documents     # files or folders
+python -m store.index --remove eval/documents/nda.md     # take a file out
+```
+
+- **`documents`**, one row per file: id, name, the path it came from, the sha256 of its bytes, the parsed text, where each page starts (a spreadsheet's sheets are pages), pages, a token estimate, when it was indexed. **`chunks`**, one row per chunk: its document, position, characters, page, heading, table header, text, and its 384-number vector. Loading them gives back exactly the Document and Chunks the parser and chunker made.
+- **Skip what's done.** A file whose sha256 is stored is skipped, and the parser and the embedder aren't even loaded. A changed file replaces the version from the same path in one transaction, its chunks written with one `COPY`: a failure part way leaves the earlier version whole.
+- **Search by id.** `build_search(doc_ids)` searches those documents and no others. Vector search runs in Postgres (`<=>`, cosine distance) with the filter inside the query, and compares every vector: 3 ms for 2,800 chunks. An HNSW index would be faster at hundreds of thousands, but it filters after it searches, so it can return fewer hits than asked for. BM25 is the same code, built from the documents' stored chunks (0.1 s for 2,800); fusion and the reranker are unchanged.
+- `answer_document(document_id, questions)` reads the document from the store: whole when short, searched inside its id when long.
+- **The tables tool** still loads each spreadsheet into DuckDB from its file, at the stored path, and refuses a file whose bytes no longer match the stored sha256. The file is already there, so saving its rows too would only add a table.
+- Every command that takes files (`ask`, `chat`, `--agent`, `eval.trace`, `eval.score`, `eval.answer_score`, `eval.bench run`) indexes them first, which does nothing for files already stored.
+
+**Same results.** `eval.score` before and after the store gives the same recall@5, recall@20 and MRR for every method and question type. Hit by hit, the top 50 of keyword, vector and hybrid search are identical on all 59 questions; scores differ by at most 0.0000003, pgvector's cosine in 32-bit numbers against NumPy's dot product of the same unit vectors.
+
+**Second runs do nothing.** Indexing the 10 eval documents took 9.9 s, the 39 bench documents 254 s (108 s of it the 186-page annual report). Run again, both take 0.1 s, nothing parsed or embedded. `eval.score` no longer parses (5.5 s) or embeds (3.4 s) before it starts.
+
 ## Where things are
 
 | Folder | What it holds |
@@ -315,6 +339,7 @@ Honest limits: one kind of document, made up from one template, so cleaner than 
 | `parsing/` | step 1: Docling parser |
 | `chunking/` | step 2: chunker |
 | `search/` | step 3: keyword, vector, hybrid, reranker |
+| `store/` | the store: schema, the index command, loading and the document filter (section 9) |
 | `answer/` | steps 4, 6 and 8: model call, writer, citations, checker, local judge, rewrite, agent, tables tool, per-document answers, and the `ask` and `chat` commands |
 | `eval/` | the made-up documents, labelled questions and sentences, the scoring scripts, and the trace with its explain view; runs are saved in `eval/runs/`, one folder per run and mode |
 | `tests/` | `pytest`, also run on GitHub for every push |

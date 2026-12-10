@@ -729,6 +729,8 @@ fine), and keep the cheapest one that gets them right.
 
 ## 21. Bulk indexing, architecture and permissions
 
+*Built early, before step 17: the storage part. Documents and chunks with their vectors in Postgres, `python -m store.index` with a content hash per file, and search filtered by document id inside the query (Readme, section 9). The queue, lanes, firms and permissions are still to do.*
+
 **What it is.** Indexes thousands of files at once, as fast as the hardware allows, for several
 firms on one system, and keeps each person out of what they may not see.
 
