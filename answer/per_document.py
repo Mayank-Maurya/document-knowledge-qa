@@ -1,7 +1,8 @@
 """Step 16: every question for one document, answered as one typed, cited Cell per question.
 
-A short document goes to the model whole, with all its questions, in one call. A long one is searched inside itself
-for each question (keyword and vector search, fused and reranked, over its own chunks only), and each question is
+The document is one in the store (step 21), found by its id, so it is never parsed or embedded again here. A short
+document goes to the model whole, with all its questions, in one call. A long one is searched inside itself for each
+question (the store's keyword and vector search, fused and reranked, filtered to its id), and each question is
 answered from its best passages. Either way the model replies in a fixed JSON shape, and code checks each answer
 before it becomes a value: the passages it cites were shown, their numbers match, and the judge (step 10) agrees they
 back it. An answer that fails becomes "needs review" with no value, so a document that says nothing never turns into
@@ -15,8 +16,8 @@ from answer.ask import build_search
 from answer.checker import judge, missing_numbers
 from answer.model import JUDGE_MODEL, Model, call_model, first_json
 from answer.writer import MAX_ANSWER_TOKENS, passage
-from chunking.chunker import chunk_document
 from shapes import CHARS_PER_TOKEN, Cell, Chunk, Document, Hit
+from store.db import load_chunks, load_documents
 
 # Haiku 5.5: in the step-16 experiment it never gave a wrong value, like Sonnet 5.5, at a seventh of the cost.
 CELL_MODEL = JUDGE_MODEL
@@ -47,15 +48,17 @@ Use only the passages, never your own knowledge. Each party is the one the docum
 Reply with JSON only, in this shape: {"answers": [{"id": "the question's id", "status": "answered", "value": "...", "condition": "", "passages": ["P1"]}]}"""
 
 
-def answer_document(document: Document, questions: list[dict], model: Model = call_model,
+def answer_document(document_id: str, questions: list[dict], model: Model = call_model,
                     judge_model: Model = call_model) -> list[Cell]:
-    """One Cell per question, in order. Each question is {"id", "question", "type"}, plus "options" for a choice."""
-    chunks = chunk_document(document)
-    # Counted on what is sent: every passage with its headings, which is more than the document's own text.
+    """One Cell per question, in order, for the stored document with this id (a KeyError if there is none). Each
+    question is {"id", "question", "type"}, plus "options" for a choice."""
+    document, = load_documents([document_id])
+    chunks = load_chunks([document_id])
+    # Short or long, by the stored size as sent: every passage with its headings, more than the document's own text.
     if sum(len(chunk.search_text) for chunk in chunks) / CHARS_PER_TOKEN <= LONG:
         return answer_from(document, questions, chunks, model, judge_model)      # the whole document, one call
     # Long: the store's search, filtered to this one document, on the vectors saved when it was indexed.
-    search, by_id = build_search([document.id]), {chunk.id: chunk for chunk in chunks}
+    search, by_id = build_search([document_id]), {chunk.id: chunk for chunk in chunks}
     return [cell for question in questions
             for cell in answer_from(document, [question], best(search(question["question"]), by_id), model, judge_model)]
 

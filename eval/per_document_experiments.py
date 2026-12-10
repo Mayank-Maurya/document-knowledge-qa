@@ -26,11 +26,10 @@ from pathlib import Path
 import answer.per_document as per_document
 from answer.model import WRITER_MODEL, call_model, usage
 from answer.per_document import NOT_ANSWERED, answer_document, answer_from
-from chunking.chunker import chunk_document
 from eval.make_leases import QUESTIONS, leases
 from search.vector import Embedder
 from shapes import Document
-from store.db import find
+from store.db import find, load_chunks
 from store.index import add
 
 WAYS = {"1": "one call per question, whole document", "2": "one call per document, whole document",
@@ -110,13 +109,13 @@ def run(way: str) -> dict:
     made = leases()
     store([document for document, _ in made])
     for document, expected in made:
-        chunks = chunk_document(document)
+        chunks = load_chunks([document.id])
         # The unit that fails together: one question in way 1, the whole document in ways 2 and 3.
         units = [[question] for question in QUESTIONS] if way == "1" else [QUESTIONS]
         for questions in units:
             try:
                 if way == "3":
-                    found = answer_document(document, questions, model, judge)
+                    found = answer_document(document.id, questions, model, judge)
                 else:
                     found = answer_from(document, questions, chunks, model, judge)
             except (ValueError, KeyError, TypeError, RuntimeError) as error:
