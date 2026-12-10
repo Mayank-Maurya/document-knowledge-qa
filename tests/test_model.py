@@ -72,3 +72,10 @@ def test_live_the_model_asks_for_a_tool_then_answers_from_its_result():
     messages += [first, {"role": "tool", "tool_call_id": call["id"],
                          "content": "[P1] lease.pdf, page 1\nThe Tenant shall pay a security deposit of AZD 64,500."}]
     assert "64,500" in model.call_with_tools(model.JUDGE_MODEL, messages, 2000)["content"]
+
+
+def test_first_json_reads_the_first_object_around_fences_notes_and_line_breaks():
+    reply = '```json\n{"supported": false, "reason": "Two\nlines."}\n```\n{"second": true} Note: {checked}'
+    assert model.first_json(reply) == {"supported": False, "reason": "Two\nlines."}
+    with pytest.raises(ValueError):
+        model.first_json("No JSON here.")

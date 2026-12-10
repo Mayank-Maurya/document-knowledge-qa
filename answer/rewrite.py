@@ -3,9 +3,7 @@
 A follow-up ("And in the third year?") is rewritten into a question that stands on its own, using the conversation
 so far, and a question that asks for separate facts is split into parts, each searched on its own.
 """
-import json
-
-from answer.model import JUDGE_MODEL, Model, call_model
+from answer.model import JUDGE_MODEL, Model, call_model, first_json
 
 REWRITE_MODEL = JUDGE_MODEL     # Haiku 5.5: a small job, and it runs on every question
 MAX_REWRITE_TOKENS = 2000       # Haiku 5.5 reasons before replying, and that counts too (as in answer/checker.py)
@@ -31,8 +29,7 @@ def rewrite(history: list[dict], question: str, model: Model = call_model) -> di
     try:
         reply = model(REWRITE_MODEL, [{"role": "system", "content": RULES}, {"role": "user", "content": prompt}],
                       MAX_REWRITE_TOKENS)
-        # The first JSON object in the reply, read the way the checker reads its judge (answer/checker.py).
-        result, _ = json.JSONDecoder().raw_decode(reply, reply.index("{"))
+        result = first_json(reply)
         standalone, parts = result["question"], result["parts"]
         if not isinstance(parts, list) or not all(isinstance(text, str) and text.strip() for text in [standalone, *parts]):
             raise ValueError("the question and every part must be text")

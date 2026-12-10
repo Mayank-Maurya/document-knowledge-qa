@@ -1,6 +1,7 @@
 """One call to a language model through OpenRouter, written out by hand: a POST request with JSON in and JSON out.
 
 Step 14 adds tools: the same request with tool definitions, and the reply may be a request to run some of them."""
+import json
 import os
 import sys
 from pathlib import Path
@@ -52,6 +53,15 @@ def call_with_tools(model: str, messages: list[dict], max_tokens: int, tools: li
 def call_model(model: str, messages: list[dict], max_tokens: int) -> str:
     """Send a conversation to the model and return the text of its reply."""
     return call_with_tools(model, messages, max_tokens)["content"]
+
+
+def first_json(reply: str):
+    """The first JSON object in a reply asked for "JSON only", ignoring what comes around it: ``` fences, a note, or
+    a second object (seen once in about 150 judge calls, and taking everything up to the last "}" then failed).
+    strict=False accepts a line break inside a string, which Haiku sometimes writes and strict JSON refuses. Raises
+    ValueError when there is no JSON object."""
+    found, _ = json.JSONDecoder(strict=False).raw_decode(reply, reply.index("{"))
+    return found
 
 
 if __name__ == "__main__":

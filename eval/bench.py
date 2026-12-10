@@ -36,7 +36,7 @@ import httpx
 
 from answer import agent, citations
 from answer.ask import build_search
-from answer.model import Model, call_model, usage
+from answer.model import Model, call_model, first_json, usage
 from answer.tables import Tables
 from chunking.chunker import chunk_document
 from eval.answer_score import JUDGE_MODEL, MAX_GRADE_TOKENS, grade_answer
@@ -157,7 +157,7 @@ def judge(question: dict, answer: str, model: Model = call_model) -> dict:
             prompt = f"{earlier}Question: {question['question']}\n\n{reference}Answer to judge:\n{answer}"
             reply = model(JUDGE_MODEL, [{"role": "system", "content": REFUSAL_RULES},
                                         {"role": "user", "content": prompt}], MAX_GRADE_TOKENS)
-            verdict, _ = json.JSONDecoder().raw_decode(reply, reply.index("{"))
+            verdict = first_json(reply)
             return {"correct": verdict["refused"] is True, "reason": verdict["reason"]}
         # grade_answer takes a question with "answers" as answerable.
         result = grade_answer(question | {"answers": files_of(question)}, answer, None, model, BLIND_RULES)

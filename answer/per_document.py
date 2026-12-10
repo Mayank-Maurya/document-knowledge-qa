@@ -9,11 +9,9 @@ back it. An answer that fails becomes "needs review" with no value, so a documen
 
     python -m eval.per_document_experiments OUT.json 1 2 3     # the step-16 experiment: three ways to fill a grid
 """
-import json
-
 from answer.ask import build_search
 from answer.checker import judge, missing_numbers
-from answer.model import JUDGE_MODEL, Model, call_model
+from answer.model import JUDGE_MODEL, Model, call_model, first_json
 from answer.writer import MAX_ANSWER_TOKENS, passage
 from chunking.chunker import chunk_document
 from shapes import Cell, Chunk, Document, Hit
@@ -85,8 +83,7 @@ def answer_from(document: Document, questions: list[dict], chunks: list[Chunk], 
     reply = model(CELL_MODEL, [{"role": "system", "content": RULES},
                                {"role": "user", "content": f"Passages:\n\n{passages}\n\nQuestions:\n{asked}"}],
                   MAX_ANSWER_TOKENS)
-    # The first JSON object in the reply, read the way the checker reads its judge (answer/checker.py).
-    found, _ = json.JSONDecoder(strict=False).raw_decode(reply, reply.index("{"))
+    found = first_json(reply)
     by_question = {entry.get("id"): entry for entry in found["answers"] if isinstance(entry, dict)}
     return [cell(document, question, by_question.get(question["id"]), chunks, judge_model) for question in questions]
 

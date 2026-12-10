@@ -1,9 +1,8 @@
 """Step 10: check that the passages a sentence cites really back it. Numbers in code first, then a judge model."""
-import json
 import re
 
 from answer.citations import MARKER, sentences
-from answer.model import JUDGE_MODEL, Model, call_model
+from answer.model import JUDGE_MODEL, Model, call_model, first_json
 from shapes import Answer, Chunk, Verdict
 
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")      # 64,500 or 4.80 or 2026, as in search/keyword.py
@@ -38,10 +37,7 @@ def judge(sentence: str, passage: str, model: Model = call_model) -> tuple[bool,
     reply = model(JUDGE_MODEL, [{"role": "system", "content": JUDGE_RULES},
                                 {"role": "user", "content": f"Passage:\n{passage}\n\nSentence:\n{sentence}"}],
                   MAX_JUDGE_TOKENS)
-    # Read the first JSON object and ignore what comes after it: ``` fences, a note, or a second object (seen once
-    # in about 150 calls, and taking everything up to the last "}" then failed). strict=False accepts a line break
-    # inside the reason, which Haiku sometimes writes and strict JSON refuses.
-    verdict, _ = json.JSONDecoder(strict=False).raw_decode(reply, reply.index("{"))
+    verdict = first_json(reply)
     # Only a real true counts: "false" in quotes is a non-empty string, and Python would take it as true.
     return verdict["supported"] is True, verdict["reason"]
 

@@ -26,7 +26,7 @@ from pathlib import Path
 import httpx
 
 from answer.ask import build_search
-from answer.model import Model, call_model, usage
+from answer.model import Model, call_model, first_json, usage
 from answer.tables import Tables
 from answer.writer import is_refusal
 from chunking.chunker import chunk_document
@@ -76,8 +76,7 @@ def grade_answer(question: dict, answer: str, passages: dict[str, str] | None, m
         prompt += "\n\nPassages it cites:\n\n" + "\n\n".join(f"[{marker}] {text}" for marker, text in passages.items())
     reply = model(JUDGE_MODEL, [{"role": "system", "content": rules}, {"role": "user", "content": prompt}],
                   MAX_GRADE_TOKENS)
-    # The first JSON object in the reply, read the way the checker reads its judge (answer/checker.py).
-    verdict, _ = json.JSONDecoder().raw_decode(reply, reply.index("{"))
+    verdict = first_json(reply)
     facts = verdict["facts"]
     if len(facts) != len(question["key_facts"]):
         raise ValueError(f"the grader judged {len(facts)} key facts instead of {len(question['key_facts'])}")
