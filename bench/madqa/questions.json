@@ -1,0 +1,3508 @@
+[
+  {
+    "id": "madqa-train-17",
+    "type": "single_page",
+    "question": "What is the \"Total for Approach\" at the BENDSB site for the period ending on 04/01/2021?",
+    "files": [
+      "22069949.pdf"
+    ],
+    "reference": "621",
+    "key_facts": [
+      "621"
+    ],
+    "answer_variants": [
+      [
+        "621"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "22069949.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/17",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-22",
+    "type": "single_page",
+    "question": "The LAMC segment with which ID has a higher proposed speed limit: 249 or 56?",
+    "files": [
+      "4390408.pdf"
+    ],
+    "reference": "56",
+    "key_facts": [
+      "56"
+    ],
+    "answer_variants": [
+      [
+        "56"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4390408.pdf",
+        "page": 2
+      }
+    ],
+    "madqa_id": "train/22",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-30",
+    "type": "single_page",
+    "question": "When does Ashley Senft's notary commission expire?",
+    "files": [
+      "1099820.pdf"
+    ],
+    "reference": "3/28/16",
+    "key_facts": [
+      "3/28/16"
+    ],
+    "answer_variants": [
+      [
+        "3/28/16"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1099820.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/30",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-36",
+    "type": "single_page",
+    "question": "What time did Trooper Naquin and his sergeant go to a magistra te to seek a warrant to draw the defendant’s blood to test it for impairing substances?",
+    "files": [
+      "23989008.pdf"
+    ],
+    "reference": "4:22AM",
+    "key_facts": [
+      "4:22AM"
+    ],
+    "answer_variants": [
+      [
+        "4:22AM"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "23989008.pdf",
+        "page": 2
+      }
+    ],
+    "madqa_id": "train/36",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-41",
+    "type": "single_page",
+    "question": "Who is the contractor for permit No. B20-000627?",
+    "files": [
+      "21014960.pdf"
+    ],
+    "reference": "AEI - David Donalds",
+    "key_facts": [
+      "AEI - David Donalds"
+    ],
+    "answer_variants": [
+      [
+        "AEI - David Donalds"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "21014960.pdf",
+        "page": 8
+      }
+    ],
+    "madqa_id": "train/41",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-75",
+    "type": "single_page",
+    "question": "What businesses were combined when the Lockheed Martin Corporation was formed?",
+    "files": [
+      "404262.pdf"
+    ],
+    "reference": "Lockheed Corporation; Martin Marietta Corporation",
+    "key_facts": [
+      "Lockheed Corporation",
+      "Martin Marietta Corporation"
+    ],
+    "answer_variants": [
+      [
+        "Lockheed Corporation",
+        "Martin Marietta Corporation"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "404262.pdf",
+        "page": 11
+      }
+    ],
+    "madqa_id": "train/75",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-76",
+    "type": "single_page",
+    "question": "Where is Jose A. Lopez supposed to be held at?",
+    "files": [
+      "6794603.pdf"
+    ],
+    "reference": "Hartford",
+    "key_facts": [
+      "Hartford"
+    ],
+    "answer_variants": [
+      [
+        "Hartford"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6794603.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/76",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-81",
+    "type": "cross_document",
+    "question": "Which company's Form 8-K was filed earlier: Arthur J. Gallagher & CO. or FBL Financial Group, Inc.?",
+    "files": [
+      "21071168.pdf",
+      "7219617.pdf"
+    ],
+    "reference": "FBL Financial Group, Inc.",
+    "key_facts": [
+      "FBL Financial Group, Inc."
+    ],
+    "answer_variants": [
+      [
+        "FBL Financial Group, Inc."
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "7219617.pdf",
+        "page": 1
+      },
+      {
+        "document": "21071168.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/81",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-88",
+    "type": "single_page",
+    "question": "What rank does Joseph R. Fuentes hold?",
+    "files": [
+      "3124346.pdf"
+    ],
+    "reference": "Colonel",
+    "key_facts": [
+      "Colonel"
+    ],
+    "answer_variants": [
+      [
+        "Colonel"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3124346.pdf",
+        "page": 4
+      }
+    ],
+    "madqa_id": "train/88",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-101",
+    "type": "single_page",
+    "question": "What products did the 2006 natural resource sales by The Aleut Corporation consist of?",
+    "files": [
+      "12797.pdf"
+    ],
+    "reference": "gravel; rock",
+    "key_facts": [
+      "gravel",
+      "rock"
+    ],
+    "answer_variants": [
+      [
+        "gravel",
+        "rock"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "12797.pdf",
+        "page": 9
+      }
+    ],
+    "madqa_id": "train/101",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-106",
+    "type": "cross_page",
+    "question": "What Judge issued a search warrant of the Minneapolis Police Department Administration premises?",
+    "files": [
+      "3913967.pdf"
+    ],
+    "reference": "Stephen Muehlberg",
+    "key_facts": [
+      "Stephen Muehlberg"
+    ],
+    "answer_variants": [
+      [
+        "Stephen Muehlberg"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3913967.pdf",
+        "page": 5
+      },
+      {
+        "document": "3913967.pdf",
+        "page": 6
+      }
+    ],
+    "madqa_id": "train/106",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-131",
+    "type": "single_page",
+    "question": "When was the Arrest Warrant against Jose A. Lopez issued?",
+    "files": [
+      "6794603.pdf"
+    ],
+    "reference": "3/3/20",
+    "key_facts": [
+      "3/3/20"
+    ],
+    "answer_variants": [
+      [
+        "3/3/20"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6794603.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/131",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-138",
+    "type": "single_page",
+    "question": "By how much did the lost workday incident rate decrease at Alcoa in 2012?",
+    "files": [
+      "2941258.pdf"
+    ],
+    "reference": "11%",
+    "key_facts": [
+      "11%"
+    ],
+    "answer_variants": [
+      [
+        "11%"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "2941258.pdf",
+        "page": 13
+      }
+    ],
+    "madqa_id": "train/138",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-142",
+    "type": "cross_document",
+    "question": "Whose bail was set at a higher amount: Jose A. Lopez's or Todd E. Blevons's?",
+    "files": [
+      "25365035.pdf",
+      "6794603.pdf"
+    ],
+    "reference": "Jose A. Lopez's",
+    "key_facts": [
+      "Jose A. Lopez's"
+    ],
+    "answer_variants": [
+      [
+        "Jose A. Lopez's"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6794603.pdf",
+        "page": 3
+      },
+      {
+        "document": "25365035.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/142",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-166",
+    "type": "single_page",
+    "question": "What are the three types of on-budget assistance from the U.S. government to the Afghan government?",
+    "files": [
+      "1010670.pdf"
+    ],
+    "reference": "direct assistance, which is comprised of host country contracts and government-to-government awards and is the focus of this audit; contributions to multi-donor trust funds; direct budget support",
+    "key_facts": [
+      "direct assistance, which is comprised of host country contracts and government-to-government awards and is the focus of this audit",
+      "contributions to multi-donor trust funds",
+      "direct budget support"
+    ],
+    "answer_variants": [
+      [
+        "direct assistance, which is comprised of host country contracts and government-to-government awards and is the focus of this audit",
+        "contributions to multi-donor trust funds",
+        "direct budget support"
+      ],
+      [
+        "direct assistance (host country contracts and government-to-government awards)",
+        "contributions to multi-donor trust funds",
+        "direct budget support"
+      ],
+      [
+        "direct assistance",
+        "contributions to multi-donor trust funds",
+        "direct budget support"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1010670.pdf",
+        "page": 2
+      }
+    ],
+    "madqa_id": "train/166",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-188",
+    "type": "single_page",
+    "question": "According to the report by the NJ State Police Office of Professional Standards, what was the punishment for falsifying reports and records?",
+    "files": [
+      "3124346.pdf"
+    ],
+    "reference": "written reprimand",
+    "key_facts": [
+      "written reprimand"
+    ],
+    "answer_variants": [
+      [
+        "written reprimand"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3124346.pdf",
+        "page": 23
+      }
+    ],
+    "madqa_id": "train/188",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-190",
+    "type": "single_page",
+    "question": "How much of the Alaska Trust is owned by The Aleut Corporation and its subsidiaries?",
+    "files": [
+      "12797.pdf"
+    ],
+    "reference": "73%",
+    "key_facts": [
+      "73%"
+    ],
+    "answer_variants": [
+      [
+        "73%"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "12797.pdf",
+        "page": 22
+      }
+    ],
+    "madqa_id": "train/190",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-212",
+    "type": "single_page",
+    "question": "Why was WR’s Management Control Approach (MCA) rated as Level 3 (Needs Improvement)?",
+    "files": [
+      "3127462.pdf"
+    ],
+    "reference": "To reflect that additional work is required by WR senior management to enhance WR’s framework for identifying risk and weaknesses in internal controls globally.",
+    "key_facts": [
+      "To reflect that additional work is required by WR senior management to enhance WR’s framework for identifying risk and weaknesses in internal controls globally."
+    ],
+    "answer_variants": [
+      [
+        "To reflect that additional work is required by WR senior management to enhance WR’s framework for identifying risk and weaknesses in internal controls globally."
+      ],
+      [
+        "Because additional work is required by WR senior management to enhance WR’s framework for identifying risk and weaknesses in internal controls globally."
+      ],
+      [
+        "It was rated Level 3 because additional work is required by WR senior management to enhance WR’s global framework for identifying risks and internal control weaknesses."
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3127462.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/212",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-215",
+    "type": "single_page",
+    "question": "According to TVA, what percentage of the 158 billion kilowatt hours of electricity was nuclear in 2019?",
+    "files": [
+      "7010859.pdf"
+    ],
+    "reference": "39",
+    "key_facts": [
+      "39"
+    ],
+    "answer_variants": [
+      [
+        "39"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "7010859.pdf",
+        "page": 10
+      }
+    ],
+    "madqa_id": "train/215",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-221",
+    "type": "single_page",
+    "question": "Does the segment encompassing Huston St between Hazeltine Av and Cedros Av have a speed limit in place?",
+    "files": [
+      "4390408.pdf"
+    ],
+    "reference": "yes",
+    "key_facts": [
+      "yes"
+    ],
+    "answer_variants": [
+      [
+        "yes"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4390408.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/221",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-232",
+    "type": "single_page",
+    "question": "Did Detective Thomas Winders II apprear before the Judge Mark Blumstein in person or electronically in relation to a Search Warrant for 1132 N.W. 118 STREET MIAMI, FL 33168?",
+    "files": [
+      "6658851.pdf"
+    ],
+    "reference": "electronically",
+    "key_facts": [
+      "electronically"
+    ],
+    "answer_variants": [
+      [
+        "electronically"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6658851.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/232",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-247",
+    "type": "single_page",
+    "question": "When was the Preelection Report of Warwick Sabin filed?",
+    "files": [
+      "5025883.pdf"
+    ],
+    "reference": "10/30/18",
+    "key_facts": [
+      "10/30/18"
+    ],
+    "answer_variants": [
+      [
+        "10/30/18"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "5025883.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/247",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-256",
+    "type": "single_page",
+    "question": "What is James Burland's daytime telephone?",
+    "files": [
+      "23684638.pdf"
+    ],
+    "reference": "225-767-7163",
+    "key_facts": [
+      "225-767-7163"
+    ],
+    "answer_variants": [
+      [
+        "225-767-7163"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "23684638.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/256",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-272",
+    "type": "single_page",
+    "question": "What are the initial maturities of investments classified as cash equivalents in Bristol Bay Native Corporation's accounting policies?",
+    "files": [
+      "10516.pdf"
+    ],
+    "reference": "three months or less",
+    "key_facts": [
+      "three months or less"
+    ],
+    "answer_variants": [
+      [
+        "three months or less"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "10516.pdf",
+        "page": 27
+      }
+    ],
+    "madqa_id": "train/272",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-295",
+    "type": "single_page",
+    "question": "What was Keeffe's Total Unpaid Balance of Assessment?",
+    "files": [
+      "320912.pdf"
+    ],
+    "reference": "$16638.11",
+    "key_facts": [
+      "$16638.11"
+    ],
+    "answer_variants": [
+      [
+        "$16638.11"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "320912.pdf",
+        "page": 5
+      }
+    ],
+    "madqa_id": "train/295",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-313",
+    "type": "single_page",
+    "question": "What share of WCPB LLC did The Aleut Corporation purchase in 1998?",
+    "files": [
+      "12797.pdf"
+    ],
+    "reference": "16%",
+    "key_facts": [
+      "16%"
+    ],
+    "answer_variants": [
+      [
+        "16%"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "12797.pdf",
+        "page": 29
+      }
+    ],
+    "madqa_id": "train/313",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-345",
+    "type": "single_page",
+    "question": "When was the Serach Warrant for 12828 N. Mountainside Dr. #101, Fountain Hills, AZ 85268 supposed to be executed?",
+    "files": [
+      "20420677.pdf"
+    ],
+    "reference": "On or before November 18, 2020",
+    "key_facts": [
+      "On or before November 18, 2020"
+    ],
+    "answer_variants": [
+      [
+        "On or before November 18, 2020"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "20420677.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/345",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-385",
+    "type": "single_page",
+    "question": "How many exhibits are listed in the index of exhibits of Access Midstream Partners' Form 8-K?",
+    "files": [
+      "1084773.pdf"
+    ],
+    "reference": "5",
+    "key_facts": [
+      "5"
+    ],
+    "answer_variants": [
+      [
+        "5"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1084773.pdf",
+        "page": 11
+      }
+    ],
+    "madqa_id": "train/385",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-401",
+    "type": "single_page",
+    "question": "What is the BPR number of Nathaniel Sherman?",
+    "files": [
+      "23989008.pdf"
+    ],
+    "reference": "039392",
+    "key_facts": [
+      "039392"
+    ],
+    "answer_variants": [
+      [
+        "039392"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "23989008.pdf",
+        "page": 6
+      }
+    ],
+    "madqa_id": "train/401",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-402",
+    "type": "cross_page",
+    "question": "How many places were supposed to be searched according to the Search Warrant issued by Craig Richman September 8, 2022?",
+    "files": [
+      "22414738.pdf"
+    ],
+    "reference": "6",
+    "key_facts": [
+      "6"
+    ],
+    "answer_variants": [
+      [
+        "6"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "22414738.pdf",
+        "page": 1
+      },
+      {
+        "document": "22414738.pdf",
+        "page": 2
+      },
+      {
+        "document": "22414738.pdf",
+        "page": 3
+      },
+      {
+        "document": "22414738.pdf",
+        "page": 4
+      },
+      {
+        "document": "22414738.pdf",
+        "page": 5
+      },
+      {
+        "document": "22414738.pdf",
+        "page": 6
+      },
+      {
+        "document": "22414738.pdf",
+        "page": 7
+      }
+    ],
+    "madqa_id": "train/402",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-424",
+    "type": "single_page",
+    "question": "What sector does Corinthian Colleges, Inc. operate in?",
+    "files": [
+      "1015038.pdf"
+    ],
+    "reference": "Services",
+    "key_facts": [
+      "Services"
+    ],
+    "answer_variants": [
+      [
+        "Services"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1015038.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/424",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-427",
+    "type": "single_page",
+    "question": "Who was the Special Inspector General for the Afghanistan Reconstruction in 2014?",
+    "files": [
+      "1010670.pdf"
+    ],
+    "reference": "John F. Sopko",
+    "key_facts": [
+      "John F. Sopko"
+    ],
+    "answer_variants": [
+      [
+        "John F. Sopko"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1010670.pdf",
+        "page": 7
+      }
+    ],
+    "madqa_id": "train/427",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-441",
+    "type": "single_page",
+    "question": "What were the earnings of Bristol Environmental & Engineering Services in 2002?",
+    "files": [
+      "10516.pdf"
+    ],
+    "reference": "$3.729 million",
+    "key_facts": [
+      "$3.729 million"
+    ],
+    "answer_variants": [
+      [
+        "$3.729 million"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "10516.pdf",
+        "page": 4
+      }
+    ],
+    "madqa_id": "train/441",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-475",
+    "type": "single_page",
+    "question": "The search of information associated with patrick@northridgelabs.org is related to what Case number?",
+    "files": [
+      "3955532.pdf"
+    ],
+    "reference": "17-M-1256",
+    "key_facts": [
+      "17-M-1256"
+    ],
+    "answer_variants": [
+      [
+        "17-M-1256"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3955532.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/475",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-534",
+    "type": "single_page",
+    "question": "What was the bail amount set for Jose A. Lopez?",
+    "files": [
+      "6794603.pdf"
+    ],
+    "reference": "$750,000",
+    "key_facts": [
+      "$750,000"
+    ],
+    "answer_variants": [
+      [
+        "$750,000"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6794603.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/534",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-545",
+    "type": "single_page",
+    "question": "How much did Howard Wright pledge?",
+    "files": [
+      "4482175.pdf"
+    ],
+    "reference": "$25,000.00",
+    "key_facts": [
+      "$25,000.00"
+    ],
+    "answer_variants": [
+      [
+        "$25,000.00"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4482175.pdf",
+        "page": 6
+      }
+    ],
+    "madqa_id": "train/545",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-566",
+    "type": "single_page",
+    "question": "When was Steven Lee Brown Jr. born?",
+    "files": [
+      "23989008.pdf"
+    ],
+    "reference": "08/22/1995",
+    "key_facts": [
+      "08/22/1995"
+    ],
+    "answer_variants": [
+      [
+        "08/22/1995"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "23989008.pdf",
+        "page": 7
+      }
+    ],
+    "madqa_id": "train/566",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-567",
+    "type": "single_page",
+    "question": "Who conducted integrated audits of Barrick Gold Corporation's 2012 and 2011 consolidated financial statements?",
+    "files": [
+      "1009970.pdf"
+    ],
+    "reference": "PwC",
+    "key_facts": [
+      "PwC"
+    ],
+    "answer_variants": [
+      [
+        "PwC"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1009970.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/567",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-571",
+    "type": "single_page",
+    "question": "Who audited the financial report of Ohio Valley University?",
+    "files": [
+      "21158494.pdf"
+    ],
+    "reference": "Suttle & Stalnaker",
+    "key_facts": [
+      "Suttle & Stalnaker"
+    ],
+    "answer_variants": [
+      [
+        "Suttle & Stalnaker"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "21158494.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/571",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-573",
+    "type": "single_page",
+    "question": "Who is the registrant on Form 8-K with commission file number 1-5805?",
+    "files": [
+      "1308629.pdf"
+    ],
+    "reference": "JPMorgan Chase & Co.",
+    "key_facts": [
+      "JPMorgan Chase & Co."
+    ],
+    "answer_variants": [
+      [
+        "JPMorgan Chase & Co."
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1308629.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/573",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-578",
+    "type": "single_page",
+    "question": "Who applied for a Search Warrant for training records and other data on Police Officer Mohamed Noor and Police Officer Matthew Harrity?",
+    "files": [
+      "3913967.pdf"
+    ],
+    "reference": "Brent Petersen",
+    "key_facts": [
+      "Brent Petersen"
+    ],
+    "answer_variants": [
+      [
+        "Brent Petersen"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3913967.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/578",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-582",
+    "type": "single_page",
+    "question": "What is the Case Number related to the search of information associated with account identified as ray.sw.chan@gmail.com that is within the possession, custody, or control of Google, Inc.?",
+    "files": [
+      "5683801.pdf"
+    ],
+    "reference": "2:18-MJ-1881",
+    "key_facts": [
+      "2:18-MJ-1881"
+    ],
+    "answer_variants": [
+      [
+        "2:18-MJ-1881"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "5683801.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/582",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-586",
+    "type": "cross_page",
+    "question": "When did the Judge sign a Search Warrant for 1132 N.W. 118 STREET MIAMI, FL 33168?",
+    "files": [
+      "6658851.pdf"
+    ],
+    "reference": "October 16, 2019",
+    "key_facts": [
+      "October 16, 2019"
+    ],
+    "answer_variants": [
+      [
+        "October 16, 2019"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6658851.pdf",
+        "page": 3
+      },
+      {
+        "document": "6658851.pdf",
+        "page": 4
+      }
+    ],
+    "madqa_id": "train/586",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-606",
+    "type": "single_page",
+    "question": "What were the five classifications of the 2013 referrals of the Office of the State Forensic Examiner?",
+    "files": [
+      "4347386.pdf"
+    ],
+    "reference": "Natural Cause; Accident; Suicide; Homicide; Undetermined",
+    "key_facts": [
+      "Natural Cause",
+      "Accident",
+      "Suicide",
+      "Homicide",
+      "Undetermined"
+    ],
+    "answer_variants": [
+      [
+        "Natural Cause",
+        "Accident",
+        "Suicide",
+        "Homicide",
+        "Undetermined"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4347386.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/606",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-607",
+    "type": "single_page",
+    "question": "By how many percent did Xcel Energy reduce the carbon emissions related to generation serving for its customers between 2005 and 2019?",
+    "files": [
+      "6952063.pdf"
+    ],
+    "reference": "44",
+    "key_facts": [
+      "44"
+    ],
+    "answer_variants": [
+      [
+        "44"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6952063.pdf",
+        "page": 6
+      }
+    ],
+    "madqa_id": "train/607",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-639",
+    "type": "single_page",
+    "question": "In what year was the Veterans Independent Enterprises of Washington formated?",
+    "files": [
+      "6230745.pdf"
+    ],
+    "reference": "1988",
+    "key_facts": [
+      "1988"
+    ],
+    "answer_variants": [
+      [
+        "1988"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6230745.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/639",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-651",
+    "type": "single_page",
+    "question": "What is the position of Rick Martinez at Seaboard Foods?",
+    "files": [
+      "24638178.pdf"
+    ],
+    "reference": "Construction Manager",
+    "key_facts": [
+      "Construction Manager"
+    ],
+    "answer_variants": [
+      [
+        "Construction Manager"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "24638178.pdf",
+        "page": 23
+      }
+    ],
+    "madqa_id": "train/651",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-655",
+    "type": "single_page",
+    "question": "What is the CIK number of Corinthian Colleges, Inc.?",
+    "files": [
+      "1015038.pdf"
+    ],
+    "reference": "0001066134",
+    "key_facts": [
+      "0001066134"
+    ],
+    "answer_variants": [
+      [
+        "0001066134"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1015038.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/655",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-662",
+    "type": "single_page",
+    "question": "How many sworn members did the New Jersey State Police have in 2015?",
+    "files": [
+      "3124346.pdf"
+    ],
+    "reference": "2,600",
+    "key_facts": [
+      "2,600"
+    ],
+    "answer_variants": [
+      [
+        "2,600"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3124346.pdf",
+        "page": 7
+      }
+    ],
+    "madqa_id": "train/662",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-666",
+    "type": "single_page",
+    "question": "What is the value of the BGI SDP Stock Fund's asset in Tom Cole's financial disclosure report?",
+    "files": [
+      "3899967.pdf"
+    ],
+    "reference": "$1,001 - $15,000",
+    "key_facts": [
+      "$1,001 - $15,000"
+    ],
+    "answer_variants": [
+      [
+        "$1,001 - $15,000"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3899967.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/666",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-668",
+    "type": "single_page",
+    "question": "How many incidents did the New Jersey State Police classify between 2011 and 2015?",
+    "files": [
+      "3124346.pdf"
+    ],
+    "reference": "3,528",
+    "key_facts": [
+      "3,528"
+    ],
+    "answer_variants": [
+      [
+        "3,528"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3124346.pdf",
+        "page": 9
+      }
+    ],
+    "madqa_id": "train/668",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-690",
+    "type": "single_page",
+    "question": "Was Neila B. Radin the senior vice president at JPMorgan Chase & Co. in 2014?",
+    "files": [
+      "1308629.pdf"
+    ],
+    "reference": "Yes",
+    "key_facts": [
+      "Yes"
+    ],
+    "answer_variants": [
+      [
+        "Yes"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1308629.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/690",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-693",
+    "type": "single_page",
+    "question": "Who was the majority shareholder of FBL Financial Group, Inc. in 2008?",
+    "files": [
+      "21071168.pdf"
+    ],
+    "reference": "Iowa Farm Bureau Federation",
+    "key_facts": [
+      "Iowa Farm Bureau Federation"
+    ],
+    "answer_variants": [
+      [
+        "Iowa Farm Bureau Federation"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "21071168.pdf",
+        "page": 2
+      }
+    ],
+    "madqa_id": "train/693",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-699",
+    "type": "single_page",
+    "question": "Who was using the account identified as ray.sw.chan@gmail.com?",
+    "files": [
+      "5683801.pdf"
+    ],
+    "reference": "Raymond Chan",
+    "key_facts": [
+      "Raymond Chan"
+    ],
+    "answer_variants": [
+      [
+        "Raymond Chan"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "5683801.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/699",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-707",
+    "type": "single_page",
+    "question": "What does MOTCA stand for as far as Afgan Ministries and Government Entities go?",
+    "files": [
+      "1010670.pdf"
+    ],
+    "reference": "Ministry of Transport and Civil Aviation",
+    "key_facts": [
+      "Ministry of Transport and Civil Aviation"
+    ],
+    "answer_variants": [
+      [
+        "Ministry of Transport and Civil Aviation"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1010670.pdf",
+        "page": 11
+      }
+    ],
+    "madqa_id": "train/707",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-722",
+    "type": "single_page",
+    "question": "Did the President and Fellows of Harvard College sell, exchange, dispose of, or transfer more than 25% of its net assets in 2013?",
+    "files": [
+      "2082110.pdf"
+    ],
+    "reference": "No",
+    "key_facts": [
+      "No"
+    ],
+    "answer_variants": [
+      [
+        "No"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "2082110.pdf",
+        "page": 4
+      }
+    ],
+    "madqa_id": "train/722",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-728",
+    "type": "single_page",
+    "question": "What was the net sales increase for products between December 2010 and 2011 as stated in Lockheed Martin Corporation Consolidated Statements of Earnings?",
+    "files": [
+      "404262.pdf"
+    ],
+    "reference": "$545 millions",
+    "key_facts": [
+      "$545 millions"
+    ],
+    "answer_variants": [
+      [
+        "$545 millions"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "404262.pdf",
+        "page": 59
+      }
+    ],
+    "madqa_id": "train/728",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-737",
+    "type": "single_page",
+    "question": "Was night search approved in the Search Warrant by Craig Richman on the 8th of September 2022?",
+    "files": [
+      "22414738.pdf"
+    ],
+    "reference": "No",
+    "key_facts": [
+      "No"
+    ],
+    "answer_variants": [
+      [
+        "No"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "22414738.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/737",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-756",
+    "type": "cross_page",
+    "question": "Who had a higher Unpaid Balance of Assessment: Lauren Salzman or Barbara Jeske?",
+    "files": [
+      "320912.pdf"
+    ],
+    "reference": "Barbara Jeske",
+    "key_facts": [
+      "Barbara Jeske"
+    ],
+    "answer_variants": [
+      [
+        "Barbara Jeske"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "320912.pdf",
+        "page": 4
+      },
+      {
+        "document": "320912.pdf",
+        "page": 6
+      }
+    ],
+    "madqa_id": "train/756",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-762",
+    "type": "single_page",
+    "question": "What is SA Andrew Civetti's contact number?",
+    "files": [
+      "5683801.pdf"
+    ],
+    "reference": "310-996-4564",
+    "key_facts": [
+      "310-996-4564"
+    ],
+    "answer_variants": [
+      [
+        "310-996-4564"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "5683801.pdf",
+        "page": 10
+      }
+    ],
+    "madqa_id": "train/762",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-764",
+    "type": "single_page",
+    "question": "What is the royalties revenue of the Prager University Foundation?",
+    "files": [
+      "4366769.pdf"
+    ],
+    "reference": "$13,609",
+    "key_facts": [
+      "$13,609"
+    ],
+    "answer_variants": [
+      [
+        "$13,609"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4366769.pdf",
+        "page": 9
+      }
+    ],
+    "madqa_id": "train/764",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-774",
+    "type": "single_page",
+    "question": "What was Cafritz's Unpaid Balance of Assessment?",
+    "files": [
+      "320912.pdf"
+    ],
+    "reference": "$17721.50",
+    "key_facts": [
+      "$17721.50"
+    ],
+    "answer_variants": [
+      [
+        "$17721.50"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "320912.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/774",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-807",
+    "type": "single_page",
+    "question": "How much voting shares of Equinox Minerals Limited did Barrick acquire on June 1, 2011?",
+    "files": [
+      "1009970.pdf"
+    ],
+    "reference": "83%",
+    "key_facts": [
+      "83%"
+    ],
+    "answer_variants": [
+      [
+        "83%"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1009970.pdf",
+        "page": 26
+      }
+    ],
+    "madqa_id": "train/807",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-819",
+    "type": "cross_page",
+    "question": "In what city are the principal executive offices of the company where Neila B. Radin is senior vice president?",
+    "files": [
+      "1308629.pdf"
+    ],
+    "reference": "New York",
+    "key_facts": [
+      "New York"
+    ],
+    "answer_variants": [
+      [
+        "New York"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1308629.pdf",
+        "page": 1
+      },
+      {
+        "document": "1308629.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/819",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-826",
+    "type": "cross_page",
+    "question": "How much did fixed-price contracts contribute to Lockheed Martin Corporation's total net sales in 2011?",
+    "files": [
+      "404262.pdf"
+    ],
+    "reference": "45%",
+    "key_facts": [
+      "45%"
+    ],
+    "answer_variants": [
+      [
+        "45%"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "404262.pdf",
+        "page": 51
+      },
+      {
+        "document": "404262.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/826",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-830",
+    "type": "single_page",
+    "question": "What was Bob Jones paid for his work during the campaign?",
+    "files": [
+      "5025881.pdf"
+    ],
+    "reference": "$2,000",
+    "key_facts": [
+      "$2,000"
+    ],
+    "answer_variants": [
+      [
+        "$2,000"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "5025881.pdf",
+        "page": 6
+      }
+    ],
+    "madqa_id": "train/830",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-852",
+    "type": "single_page",
+    "question": "How many courses does Rollins College offer?",
+    "files": [
+      "21115927.pdf"
+    ],
+    "reference": "More than 500",
+    "key_facts": [
+      "More than 500"
+    ],
+    "answer_variants": [
+      [
+        "More than 500"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "21115927.pdf",
+        "page": 9
+      }
+    ],
+    "madqa_id": "train/852",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-856",
+    "type": "single_page",
+    "question": "What is the color of \"101\" numbers on the building at 12828 N. Mountainside Dr., Unit #101, Fountain Hills, AZ 85268?",
+    "files": [
+      "20420677.pdf"
+    ],
+    "reference": "Red-brown",
+    "key_facts": [
+      "Red-brown"
+    ],
+    "answer_variants": [
+      [
+        "Red-brown"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "20420677.pdf",
+        "page": 2
+      }
+    ],
+    "madqa_id": "train/856",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-866",
+    "type": "single_page",
+    "question": "How much does Filer 35-2191964 owe to The Carey Group?",
+    "files": [
+      "5022037.pdf"
+    ],
+    "reference": "$17,700",
+    "key_facts": [
+      "$17,700"
+    ],
+    "answer_variants": [
+      [
+        "$17,700"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "5022037.pdf",
+        "page": 16
+      }
+    ],
+    "madqa_id": "train/866",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-894",
+    "type": "single_page",
+    "question": "What is Juan Antonio Gonzalez's Bar number?",
+    "files": [
+      "22131375.pdf"
+    ],
+    "reference": "897388",
+    "key_facts": [
+      "897388"
+    ],
+    "answer_variants": [
+      [
+        "897388"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "22131375.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/894",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-897",
+    "type": "cross_page",
+    "question": "Which Tax Warrant shows higher amount due: 328777728 or 705830912?",
+    "files": [
+      "3141905.pdf"
+    ],
+    "reference": "328777728",
+    "key_facts": [
+      "328777728"
+    ],
+    "answer_variants": [
+      [
+        "328777728"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3141905.pdf",
+        "page": 10
+      },
+      {
+        "document": "3141905.pdf",
+        "page": 11
+      }
+    ],
+    "madqa_id": "train/897",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-933",
+    "type": "single_page",
+    "question": "What was the Case number in the matter of the search of 12828 N. Mountainside Dr. #101, Fountain Hills, AZ 85268?",
+    "files": [
+      "20420677.pdf"
+    ],
+    "reference": "20-3262MB",
+    "key_facts": [
+      "20-3262MB"
+    ],
+    "answer_variants": [
+      [
+        "20-3262MB"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "20420677.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/933",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-939",
+    "type": "single_page",
+    "question": "How many billions of dollars of consideration did Access Midstream Partners, L.P. pay to CMD for CMO?",
+    "files": [
+      "1084773.pdf"
+    ],
+    "reference": "2.16",
+    "key_facts": [
+      "2.16"
+    ],
+    "answer_variants": [
+      [
+        "2.16"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1084773.pdf",
+        "page": 7
+      }
+    ],
+    "madqa_id": "train/939",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-995",
+    "type": "single_page",
+    "question": "In what period did the \"Speed\" column for the PLVENB site show the number 474?",
+    "files": [
+      "22069949.pdf"
+    ],
+    "reference": "10/2/2021 - 01/01/2022",
+    "key_facts": [
+      "10/2/2021 - 01/01/2022"
+    ],
+    "answer_variants": [
+      [
+        "10/2/2021 - 01/01/2022"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "22069949.pdf",
+        "page": 4
+      }
+    ],
+    "madqa_id": "train/995",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-997",
+    "type": "cross_page",
+    "question": "What was the lost workday incident rate in 2012 of the company that celebrated its 125th anniversary in 2013?",
+    "files": [
+      "2941258.pdf"
+    ],
+    "reference": "0.08",
+    "key_facts": [
+      "0.08"
+    ],
+    "answer_variants": [
+      [
+        "0.08"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "2941258.pdf",
+        "page": 13
+      },
+      {
+        "document": "2941258.pdf",
+        "page": 17
+      }
+    ],
+    "madqa_id": "train/997",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1012",
+    "type": "single_page",
+    "question": "How many people did Seaboard Foods employ outside of Oklahoma in 2021?",
+    "files": [
+      "24638178.pdf"
+    ],
+    "reference": "1858",
+    "key_facts": [
+      "1858"
+    ],
+    "answer_variants": [
+      [
+        "1858"
+      ],
+      [
+        "1,858"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "24638178.pdf",
+        "page": 5
+      }
+    ],
+    "madqa_id": "train/1012",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1018",
+    "type": "single_page",
+    "question": "When was Todd E Blevons born?",
+    "files": [
+      "25365035.pdf"
+    ],
+    "reference": "12/1/1981",
+    "key_facts": [
+      "12/1/1981"
+    ],
+    "answer_variants": [
+      [
+        "12/1/1981"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "25365035.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/1018",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1033",
+    "type": "single_page",
+    "question": "How many miles does LAMC segment 205.1 have?",
+    "files": [
+      "4390408.pdf"
+    ],
+    "reference": "3.7",
+    "key_facts": [
+      "3.7"
+    ],
+    "answer_variants": [
+      [
+        "3.7"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4390408.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/1033",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1054",
+    "type": "single_page",
+    "question": "What is the longest segment in Attachment C, \"Establish Speed Limit in LAMC\"?",
+    "files": [
+      "4390408.pdf"
+    ],
+    "reference": "Vermont Av between Beverly Bl and Olympic Bl; 501.6",
+    "key_facts": [
+      "Vermont Av between Beverly Bl and Olympic Bl",
+      "501.6"
+    ],
+    "answer_variants": [
+      [
+        "Vermont Av between Beverly Bl and Olympic Bl",
+        "501.6"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4390408.pdf",
+        "page": 4
+      }
+    ],
+    "madqa_id": "train/1054",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1075",
+    "type": "single_page",
+    "question": "What Division was Detective Thomas Winders II assigned to in August 2019?",
+    "files": [
+      "6658851.pdf"
+    ],
+    "reference": "Special Investigations Division, Narcotics Bureau, Major Investigations, Squad A",
+    "key_facts": [
+      "Special Investigations Division, Narcotics Bureau, Major Investigations, Squad A"
+    ],
+    "answer_variants": [
+      [
+        "Special Investigations Division, Narcotics Bureau, Major Investigations, Squad A"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6658851.pdf",
+        "page": 6
+      }
+    ],
+    "madqa_id": "train/1075",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1098",
+    "type": "single_page",
+    "question": "What year were the most employee volunteer hours recorded by Alcoa?",
+    "files": [
+      "2941258.pdf"
+    ],
+    "reference": "2012",
+    "key_facts": [
+      "2012"
+    ],
+    "answer_variants": [
+      [
+        "2012"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "2941258.pdf",
+        "page": 19
+      }
+    ],
+    "madqa_id": "train/1098",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1120",
+    "type": "single_page",
+    "question": "What was the rarest cause of death determined by the North Dakota forensic examiner in 2013?",
+    "files": [
+      "4347386.pdf"
+    ],
+    "reference": "homicide",
+    "key_facts": [
+      "homicide"
+    ],
+    "answer_variants": [
+      [
+        "homicide"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4347386.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/1120",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1124",
+    "type": "single_page",
+    "question": "How much did The Aleut Corporation and its subsidiaries invest in long-term investments in 2007?",
+    "files": [
+      "12797.pdf"
+    ],
+    "reference": "$9,807,000",
+    "key_facts": [
+      "$9,807,000"
+    ],
+    "answer_variants": [
+      [
+        "$9,807,000"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "12797.pdf",
+        "page": 17
+      }
+    ],
+    "madqa_id": "train/1124",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1137",
+    "type": "single_page",
+    "question": "What entity is Thomas Mack the president of?",
+    "files": [
+      "12797.pdf"
+    ],
+    "reference": "The Aleut Corporation",
+    "key_facts": [
+      "The Aleut Corporation"
+    ],
+    "answer_variants": [
+      [
+        "The Aleut Corporation"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "12797.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/1137",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1139",
+    "type": "single_page",
+    "question": "Is Walter D. Bay a janitor at Arthur J. Gallagher & CO.?",
+    "files": [
+      "7219617.pdf"
+    ],
+    "reference": "No",
+    "key_facts": [
+      "No"
+    ],
+    "answer_variants": [
+      [
+        "No"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "7219617.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/1139",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1147",
+    "type": "single_page",
+    "question": "What was the rating of WR's Management Control Approach in the Group Internal Audit 2011?",
+    "files": [
+      "3127462.pdf"
+    ],
+    "reference": "3",
+    "key_facts": [
+      "3"
+    ],
+    "answer_variants": [
+      [
+        "3"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3127462.pdf",
+        "page": 2
+      }
+    ],
+    "madqa_id": "train/1147",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1150",
+    "type": "single_page",
+    "question": "What percentage of the 2024 Illinois Rainy Day Fund constitutes the 2019 one?",
+    "files": [
+      "24436366.pdf"
+    ],
+    "reference": "0.2%",
+    "key_facts": [
+      "0.2%"
+    ],
+    "answer_variants": [
+      [
+        "0.2%"
+      ],
+      [
+        "0.2 percent"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "24436366.pdf",
+        "page": 6
+      }
+    ],
+    "madqa_id": "train/1150",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1153",
+    "type": "single_page",
+    "question": "Was there any handwritten note among the seized items at 1100 Ocean Blvd, Palm Beach FL 33480?",
+    "files": [
+      "22131375.pdf"
+    ],
+    "reference": "Yes",
+    "key_facts": [
+      "Yes"
+    ],
+    "answer_variants": [
+      [
+        "Yes"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "22131375.pdf",
+        "page": 6
+      }
+    ],
+    "madqa_id": "train/1153",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1159",
+    "type": "single_page",
+    "question": "Where was Sheila Kuehl's office located?",
+    "files": [
+      "22414738.pdf"
+    ],
+    "reference": "821 Kenneth Hahn Hall of Administration, 500 W. Temple Street, LosAngeles, Ca.90012",
+    "key_facts": [
+      "821 Kenneth Hahn Hall of Administration, 500 W. Temple Street, LosAngeles, Ca.90012"
+    ],
+    "answer_variants": [
+      [
+        "821 Kenneth Hahn Hall of Administration, 500 W. Temple Street, LosAngeles, Ca.90012"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "22414738.pdf",
+        "page": 5
+      }
+    ],
+    "madqa_id": "train/1159",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1174",
+    "type": "single_page",
+    "question": "What was the name of place holding the fundraising event on 9-20-18?",
+    "files": [
+      "4952030.pdf"
+    ],
+    "reference": "Bar 101",
+    "key_facts": [
+      "Bar 101"
+    ],
+    "answer_variants": [
+      [
+        "Bar 101"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4952030.pdf",
+        "page": 28
+      }
+    ],
+    "madqa_id": "train/1174",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1184",
+    "type": "single_page",
+    "question": "To whom did the Lockheed Martin Corporation deliver software enabling GPS technology in the New York area airspace?",
+    "files": [
+      "404262.pdf"
+    ],
+    "reference": "the Federal Aviation Administration",
+    "key_facts": [
+      "the Federal Aviation Administration"
+    ],
+    "answer_variants": [
+      [
+        "the Federal Aviation Administration"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "404262.pdf",
+        "page": 6
+      }
+    ],
+    "madqa_id": "train/1184",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1196",
+    "type": "single_page",
+    "question": "Were the cost of fuel sold and terminal operating costs of the The Aleut Corporation and its subsidiaries highest in 2006, 2005 or 2004?",
+    "files": [
+      "12797.pdf"
+    ],
+    "reference": "2006",
+    "key_facts": [
+      "2006"
+    ],
+    "answer_variants": [
+      [
+        "2006"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "12797.pdf",
+        "page": 19
+      }
+    ],
+    "madqa_id": "train/1196",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1210",
+    "type": "single_page",
+    "question": "How many people volunteered for the President and Fellows of Harvard College in 2013?",
+    "files": [
+      "2082110.pdf"
+    ],
+    "reference": "23,000",
+    "key_facts": [
+      "23,000"
+    ],
+    "answer_variants": [
+      [
+        "23,000"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "2082110.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/1210",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1217",
+    "type": "single_page",
+    "question": "Where was the Apple iPhone XS, IMEI No. 862998037340728 located after the Search Warrant was issued?",
+    "files": [
+      "6226301.pdf"
+    ],
+    "reference": "In the possession o f Homeland Security Investigations, 2255 Niels Bohr Ct., San Diego, CA, 92154",
+    "key_facts": [
+      "In the possession o f Homeland Security Investigations, 2255 Niels Bohr Ct., San Diego, CA, 92154"
+    ],
+    "answer_variants": [
+      [
+        "In the possession o f Homeland Security Investigations, 2255 Niels Bohr Ct., San Diego, CA, 92154"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6226301.pdf",
+        "page": 8
+      }
+    ],
+    "madqa_id": "train/1217",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1223",
+    "type": "cross_page",
+    "question": "Which period has the largest sum of the \"Total for Approach\" amounts?",
+    "files": [
+      "22069949.pdf"
+    ],
+    "reference": "04/02/2021 - 07/01/2021",
+    "key_facts": [
+      "04/02/2021 - 07/01/2021"
+    ],
+    "answer_variants": [
+      [
+        "04/02/2021 - 07/01/2021"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "22069949.pdf",
+        "page": 1
+      },
+      {
+        "document": "22069949.pdf",
+        "page": 2
+      },
+      {
+        "document": "22069949.pdf",
+        "page": 3
+      },
+      {
+        "document": "22069949.pdf",
+        "page": 4
+      },
+      {
+        "document": "22069949.pdf",
+        "page": 5
+      }
+    ],
+    "madqa_id": "train/1223",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1239",
+    "type": "single_page",
+    "question": "Who audited Lockheed's consolidated balance sheets?",
+    "files": [
+      "404262.pdf"
+    ],
+    "reference": "Ernst & Young LLP",
+    "key_facts": [
+      "Ernst & Young LLP"
+    ],
+    "answer_variants": [
+      [
+        "Ernst & Young LLP"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "404262.pdf",
+        "page": 58
+      }
+    ],
+    "madqa_id": "train/1239",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1250",
+    "type": "single_page",
+    "question": "In 2019, who was President & CEO of the institution founded in 1933 and engaged in proactive stewardship of the Tennessee River?",
+    "files": [
+      "7010859.pdf"
+    ],
+    "reference": "Jeff Lyash",
+    "key_facts": [
+      "Jeff Lyash"
+    ],
+    "answer_variants": [
+      [
+        "Jeff Lyash"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "7010859.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/1250",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1259",
+    "type": "single_page",
+    "question": "What was the average tenure of the senior management at Seaboard Foods in 2021?",
+    "files": [
+      "24638178.pdf"
+    ],
+    "reference": "13.3 years",
+    "key_facts": [
+      "13.3 years"
+    ],
+    "answer_variants": [
+      [
+        "13.3 years"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "24638178.pdf",
+        "page": 11
+      }
+    ],
+    "madqa_id": "train/1259",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1264",
+    "type": "single_page",
+    "question": "Which site has the highest number in the \"Speed\" column for the period ending on 10/01/2021?",
+    "files": [
+      "22069949.pdf"
+    ],
+    "reference": "SB Newport Ave @ Goff Middle; NEGMSB",
+    "key_facts": [
+      "SB Newport Ave @ Goff Middle",
+      "NEGMSB"
+    ],
+    "answer_variants": [
+      [
+        "SB Newport Ave @ Goff Middle",
+        "NEGMSB"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "22069949.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/1264",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1265",
+    "type": "single_page",
+    "question": "What was the program service revenue of the Veterans Independent Enterprises of Washington in 2015?",
+    "files": [
+      "6230745.pdf"
+    ],
+    "reference": "$1,052,640",
+    "key_facts": [
+      "$1,052,640"
+    ],
+    "answer_variants": [
+      [
+        "$1,052,640"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6230745.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/1265",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1309",
+    "type": "single_page",
+    "question": "What is the purpose of Presbyterian Healthcare Services?",
+    "files": [
+      "23694894.pdf"
+    ],
+    "reference": "Presbyterian exists to improve the health of the patients, members and communities we serve.",
+    "key_facts": [
+      "Presbyterian exists to improve the health of the patients, members and communities we serve."
+    ],
+    "answer_variants": [
+      [
+        "Presbyterian exists to improve the health of the patients, members and communities we serve."
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "23694894.pdf",
+        "page": 26
+      }
+    ],
+    "madqa_id": "train/1309",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1318",
+    "type": "single_page",
+    "question": "What is the ZIP Code of the principal executive offices of Arthur J. Gallagher & CO.?",
+    "files": [
+      "7219617.pdf"
+    ],
+    "reference": "60008-4050",
+    "key_facts": [
+      "60008-4050"
+    ],
+    "answer_variants": [
+      [
+        "60008-4050"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "7219617.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/1318",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1358",
+    "type": "single_page",
+    "question": "How much cash did the Ohio Valley University report to have as of June 30, 2009?",
+    "files": [
+      "21158494.pdf"
+    ],
+    "reference": "$ 193,931",
+    "key_facts": [
+      "$ 193,931"
+    ],
+    "answer_variants": [
+      [
+        "$ 193,931"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "21158494.pdf",
+        "page": 4
+      }
+    ],
+    "madqa_id": "train/1358",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1368",
+    "type": "single_page",
+    "question": "When did Special Agent Allie Peters request a Search Warrant for an Apple iPhone XS, IMEI No. 862998037340728?",
+    "files": [
+      "6226301.pdf"
+    ],
+    "reference": "July 24, 2019",
+    "key_facts": [
+      "July 24, 2019"
+    ],
+    "answer_variants": [
+      [
+        "July 24, 2019"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6226301.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/1368",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1381",
+    "type": "cross_page",
+    "question": "What is the IRS Employer Identification number of company that has 108,238 miles of electric transmission lines?",
+    "files": [
+      "6952063.pdf"
+    ],
+    "reference": "41-0448030",
+    "key_facts": [
+      "41-0448030"
+    ],
+    "answer_variants": [
+      [
+        "41-0448030"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6952063.pdf",
+        "page": 1
+      },
+      {
+        "document": "6952063.pdf",
+        "page": 5
+      }
+    ],
+    "madqa_id": "train/1381",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1390",
+    "type": "cross_page",
+    "question": "Who controbuted more during the event on 7-18-18: Matthew Stump DDS or Katharine B Becker?",
+    "files": [
+      "4952030.pdf"
+    ],
+    "reference": "They contributed the same amount.",
+    "key_facts": [
+      "They contributed the same amount."
+    ],
+    "answer_variants": [
+      [
+        "They contributed the same amount."
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4952030.pdf",
+        "page": 18
+      },
+      {
+        "document": "4952030.pdf",
+        "page": 17
+      }
+    ],
+    "madqa_id": "train/1390",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1392",
+    "type": "single_page",
+    "question": "How old was Blevons during the incident?",
+    "files": [
+      "25365035.pdf"
+    ],
+    "reference": "42",
+    "key_facts": [
+      "42"
+    ],
+    "answer_variants": [
+      [
+        "42"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "25365035.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/1392",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1395",
+    "type": "cross_page",
+    "question": "What time was Steven Brown taken to Tennova for treatment?",
+    "files": [
+      "23989008.pdf"
+    ],
+    "reference": "Around 3:20 AM",
+    "key_facts": [
+      "Around 3:20 AM"
+    ],
+    "answer_variants": [
+      [
+        "Around 3:20 AM"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "23989008.pdf",
+        "page": 1
+      },
+      {
+        "document": "23989008.pdf",
+        "page": 2
+      }
+    ],
+    "madqa_id": "train/1395",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1397",
+    "type": "single_page",
+    "question": "Who was the chief financial officer of FBL Financial Group, Inc. in 2008?",
+    "files": [
+      "21071168.pdf"
+    ],
+    "reference": "James P. Brannen",
+    "key_facts": [
+      "James P. Brannen"
+    ],
+    "answer_variants": [
+      [
+        "James P. Brannen"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "21071168.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/1397",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1413",
+    "type": "single_page",
+    "question": "What is the status of the permit number B20-001101?",
+    "files": [
+      "21014960.pdf"
+    ],
+    "reference": "Issued",
+    "key_facts": [
+      "Issued"
+    ],
+    "answer_variants": [
+      [
+        "Issued"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "21014960.pdf",
+        "page": 36
+      }
+    ],
+    "madqa_id": "train/1413",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1428",
+    "type": "single_page",
+    "question": "What project did the City of Corcoran plan to finance with building permit fees?",
+    "files": [
+      "6305741.pdf"
+    ],
+    "reference": "remodeling its City Hall",
+    "key_facts": [
+      "remodeling its City Hall"
+    ],
+    "answer_variants": [
+      [
+        "remodeling its City Hall"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6305741.pdf",
+        "page": 7
+      }
+    ],
+    "madqa_id": "train/1428",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1430",
+    "type": "single_page",
+    "question": "Were the majority of misconduct complaints received the NJ State Police Office of Professional Standards initiated internally or by members of the public?",
+    "files": [
+      "3124346.pdf"
+    ],
+    "reference": "members of the public",
+    "key_facts": [
+      "members of the public"
+    ],
+    "answer_variants": [
+      [
+        "members of the public"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3124346.pdf",
+        "page": 11
+      }
+    ],
+    "madqa_id": "train/1430",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1453",
+    "type": "single_page",
+    "question": "What were Micheal Pence's Employer Contributions to his Health Savings Accounts?",
+    "files": [
+      "3105373.pdf"
+    ],
+    "reference": "$2,003",
+    "key_facts": [
+      "$2,003"
+    ],
+    "answer_variants": [
+      [
+        "$2,003"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3105373.pdf",
+        "page": 13
+      }
+    ],
+    "madqa_id": "train/1453",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1462",
+    "type": "cross_page",
+    "question": "Which attachment in the document with proposed speed limits to LAMC enumerates the fewest segments?",
+    "files": [
+      "4390408.pdf"
+    ],
+    "reference": "C; Establish Speed Limit in LAMC",
+    "key_facts": [
+      "C",
+      "Establish Speed Limit in LAMC"
+    ],
+    "answer_variants": [
+      [
+        "C",
+        "Establish Speed Limit in LAMC"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4390408.pdf",
+        "page": 1
+      },
+      {
+        "document": "4390408.pdf",
+        "page": 2
+      },
+      {
+        "document": "4390408.pdf",
+        "page": 3
+      },
+      {
+        "document": "4390408.pdf",
+        "page": 4
+      }
+    ],
+    "madqa_id": "train/1462",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1470",
+    "type": "single_page",
+    "question": "What did Special Agent Brent Petersen take into custody during a search of Deputy Chief Bruce Folkens, Minneapolis Police Department?",
+    "files": [
+      "3913967.pdf"
+    ],
+    "reference": "8GB flash drive containing training data; DVD-Rs containing personnel data",
+    "key_facts": [
+      "8GB flash drive containing training data",
+      "DVD-Rs containing personnel data"
+    ],
+    "answer_variants": [
+      [
+        "8GB flash drive containing training data",
+        "DVD-Rs containing personnel data"
+      ],
+      [
+        "1 - 8GB flash drive containing training data",
+        "2 - DVD-Rs containing personnel data"
+      ],
+      [
+        "1. 8GB flash drive containing training data",
+        "2. DVD-Rs containing personnel data"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3913967.pdf",
+        "page": 7
+      }
+    ],
+    "madqa_id": "train/1470",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1474",
+    "type": "single_page",
+    "question": "When did Corinthian Colleges, Inc. file its Form 8-K?",
+    "files": [
+      "1015038.pdf"
+    ],
+    "reference": "01/06/14",
+    "key_facts": [
+      "01/06/14"
+    ],
+    "answer_variants": [
+      [
+        "01/06/14"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1015038.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/1474",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1480",
+    "type": "single_page",
+    "question": "How many natural gas customers does Xcel Energy have?",
+    "files": [
+      "6952063.pdf"
+    ],
+    "reference": "2,100,000",
+    "key_facts": [
+      "2,100,000"
+    ],
+    "answer_variants": [
+      [
+        "2,100,000"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "6952063.pdf",
+        "page": 5
+      }
+    ],
+    "madqa_id": "train/1480",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1484",
+    "type": "single_page",
+    "question": "What was the Permanent Fund Book Balance for FY2006?",
+    "files": [
+      "12797.pdf"
+    ],
+    "reference": "$6,321,000",
+    "key_facts": [
+      "$6,321,000"
+    ],
+    "answer_variants": [
+      [
+        "$6,321,000"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "12797.pdf",
+        "page": 10
+      }
+    ],
+    "madqa_id": "train/1484",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1486",
+    "type": "single_page",
+    "question": "Did Seaboard Foods report any USDA Noncompliance Records for Animal Welfare in 2021?",
+    "files": [
+      "24638178.pdf"
+    ],
+    "reference": "no",
+    "key_facts": [
+      "no"
+    ],
+    "answer_variants": [
+      [
+        "no"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "24638178.pdf",
+        "page": 20
+      }
+    ],
+    "madqa_id": "train/1486",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1491",
+    "type": "single_page",
+    "question": "By when should the Search and Seizure Warrant from 8/5/22 be executed?",
+    "files": [
+      "22131375.pdf"
+    ],
+    "reference": "August 19, 2022",
+    "key_facts": [
+      "August 19, 2022"
+    ],
+    "answer_variants": [
+      [
+        "August 19, 2022"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "22131375.pdf",
+        "page": 2
+      }
+    ],
+    "madqa_id": "train/1491",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1496",
+    "type": "single_page",
+    "question": "Approximately how many households are affected by the data compromised by JPMorgan Chase & Co.?",
+    "files": [
+      "1308629.pdf"
+    ],
+    "reference": "76,000,000",
+    "key_facts": [
+      "76,000,000"
+    ],
+    "answer_variants": [
+      [
+        "76,000,000"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1308629.pdf",
+        "page": 2
+      }
+    ],
+    "madqa_id": "train/1496",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1511",
+    "type": "single_page",
+    "question": "How many consultations to the State Forensic Examiner were conducted in Burleigh County in 2013?",
+    "files": [
+      "4347386.pdf"
+    ],
+    "reference": "12",
+    "key_facts": [
+      "12"
+    ],
+    "answer_variants": [
+      [
+        "12"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4347386.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "train/1511",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1519",
+    "type": "single_page",
+    "question": "Approximately, how many children participate each year in the TVA Science Kids World Water Monitoring program?",
+    "files": [
+      "7010859.pdf"
+    ],
+    "reference": "10,000",
+    "key_facts": [
+      "10,000"
+    ],
+    "answer_variants": [
+      [
+        "10,000"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "7010859.pdf",
+        "page": 29
+      }
+    ],
+    "madqa_id": "train/1519",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1537",
+    "type": "single_page",
+    "question": "How high was the non-surety bond on which Blevons was released?",
+    "files": [
+      "25365035.pdf"
+    ],
+    "reference": "$25,000",
+    "key_facts": [
+      "$25,000"
+    ],
+    "answer_variants": [
+      [
+        "$25,000"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "25365035.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/1537",
+    "split": "train"
+  },
+  {
+    "id": "madqa-train-1538",
+    "type": "single_page",
+    "question": "What is the Filer ID of Our Children Our Committment?",
+    "files": [
+      "5022037.pdf"
+    ],
+    "reference": "35-2191964",
+    "key_facts": [
+      "35-2191964"
+    ],
+    "answer_variants": [
+      [
+        "35-2191964"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "5022037.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "train/1538",
+    "split": "train"
+  },
+  {
+    "id": "madqa-dev-7",
+    "type": "single_page",
+    "question": "Who signed the BBNC's audit committee report from 2002?",
+    "files": [
+      "10516.pdf"
+    ],
+    "reference": "Robert J. Clark, Committee Chairman",
+    "key_facts": [
+      "Robert J. Clark, Committee Chairman"
+    ],
+    "answer_variants": [
+      [
+        "Robert J. Clark, Committee Chairman"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "10516.pdf",
+        "page": 34
+      }
+    ],
+    "madqa_id": "dev/7",
+    "split": "dev"
+  },
+  {
+    "id": "madqa-dev-114",
+    "type": "single_page",
+    "question": "Which of the Alaska Native groups tell stories of the great warrior Apanurpaq?",
+    "files": [
+      "10516.pdf"
+    ],
+    "reference": "Yup’ik Eskimo people",
+    "key_facts": [
+      "Yup’ik Eskimo people"
+    ],
+    "answer_variants": [
+      [
+        "Yup’ik Eskimo people"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "10516.pdf",
+        "page": 9
+      }
+    ],
+    "madqa_id": "dev/114",
+    "split": "dev"
+  },
+  {
+    "id": "madqa-dev-120",
+    "type": "single_page",
+    "question": "What is Tedd Druck's address?",
+    "files": [
+      "1099820.pdf"
+    ],
+    "reference": "685 Strawberry Rd, New Freedom, PA 17349",
+    "key_facts": [
+      "685 Strawberry Rd, New Freedom, PA 17349"
+    ],
+    "answer_variants": [
+      [
+        "685 Strawberry Rd, New Freedom, PA 17349"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "1099820.pdf",
+        "page": 5
+      }
+    ],
+    "madqa_id": "dev/120",
+    "split": "dev"
+  },
+  {
+    "id": "madqa-dev-150",
+    "type": "single_page",
+    "question": "What is the name of the researcher who had a speech on China's Voluntary Emission Reduction System in Doha in 2012?",
+    "files": [
+      "2941258.pdf"
+    ],
+    "reference": "Lai Yulin",
+    "key_facts": [
+      "Lai Yulin"
+    ],
+    "answer_variants": [
+      [
+        "Lai Yulin"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "2941258.pdf",
+        "page": 17
+      }
+    ],
+    "madqa_id": "dev/150",
+    "split": "dev"
+  },
+  {
+    "id": "madqa-dev-153",
+    "type": "single_page",
+    "question": "Who is the Employer of Steve Murch?",
+    "files": [
+      "4482175.pdf"
+    ],
+    "reference": "BigOven",
+    "key_facts": [
+      "BigOven"
+    ],
+    "answer_variants": [
+      [
+        "BigOven"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4482175.pdf",
+        "page": 8
+      }
+    ],
+    "madqa_id": "dev/153",
+    "split": "dev"
+  },
+  {
+    "id": "madqa-dev-157",
+    "type": "single_page",
+    "question": "When did Latoya Cantrell file her Candidate's report for 2022?",
+    "files": [
+      "23684638.pdf"
+    ],
+    "reference": "2/15/2023",
+    "key_facts": [
+      "2/15/2023"
+    ],
+    "answer_variants": [
+      [
+        "2/15/2023"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "23684638.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "dev/157",
+    "split": "dev"
+  },
+  {
+    "id": "madqa-dev-175",
+    "type": "single_page",
+    "question": "What kind of contribution did CBE STRATEGIC make?",
+    "files": [
+      "4482175.pdf"
+    ],
+    "reference": "Consulting Services",
+    "key_facts": [
+      "Consulting Services"
+    ],
+    "answer_variants": [
+      [
+        "Consulting Services"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "4482175.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "dev/175",
+    "split": "dev"
+  },
+  {
+    "id": "madqa-dev-176",
+    "type": "single_page",
+    "question": "What was the Balance of funds at close of reporting period as stated in the Preelection Report by Baker Kurrus?",
+    "files": [
+      "5025881.pdf"
+    ],
+    "reference": "$51,557",
+    "key_facts": [
+      "$51,557"
+    ],
+    "answer_variants": [
+      [
+        "$51,557"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "5025881.pdf",
+        "page": 1
+      }
+    ],
+    "madqa_id": "dev/176",
+    "split": "dev"
+  },
+  {
+    "id": "madqa-dev-185",
+    "type": "single_page",
+    "question": "What is the Total Amount Due for the Tax Warrant 1922842624?",
+    "files": [
+      "3141905.pdf"
+    ],
+    "reference": "$7,082.05",
+    "key_facts": [
+      "$7,082.05"
+    ],
+    "answer_variants": [
+      [
+        "$7,082.05"
+      ]
+    ],
+    "evidence": [
+      {
+        "document": "3141905.pdf",
+        "page": 3
+      }
+    ],
+    "madqa_id": "dev/185",
+    "split": "dev"
+  }
+]
