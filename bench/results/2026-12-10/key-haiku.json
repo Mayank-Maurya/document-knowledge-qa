@@ -1,0 +1,169 @@
+{
+ "seed": 23,
+ "questions": {
+  "exact-01": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "exact-02": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "exact-03": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "exact-04": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "exact-05": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "paraphrase-01": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "paraphrase-02": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "paraphrase-03": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "paraphrase-04": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "paraphrase-05": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "paraphrase-06": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "twofile-01": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "twofile-02": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "twofile-03": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "twofile-04": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "twofile-05": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "multi-01": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "multi-02": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "multi-03": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "multi-04": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "multi-05": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "math-01": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "math-02": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "math-03": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "math-04": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "math-05": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "math-06": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "arabic-01": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "arabic-02": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "arabic-03": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "arabic-04": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "long-01": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "long-02": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "long-03": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "none-01": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "none-02": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "none-03": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "none-04": {
+   "A": "other app",
+   "B": "ours (claude-haiku-5.5)"
+  },
+  "none-05": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "none-06": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  },
+  "none-07": {
+   "A": "ours (claude-haiku-5.5)",
+   "B": "other app"
+  }
+ }
+}

@@ -1,0 +1,748 @@
+{
+ "judge": "anthropic/claude-haiku-5.5",
+ "questions_file": "bench/questions.json",
+ "systems": {
+  "ours (claude-haiku-5.5)": {
+   "exact-01": {
+    "correct": true,
+    "reason": "The answer states the 30 calendar day deadline and correctly identifies the earlier of actual notice or first public notice as the trigger, with extra accurate detail about the registry.",
+    "type": "exact",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 16.565542375203222,
+    "cost": 0.0030675
+   },
+   "exact-02": {
+    "correct": true,
+    "reason": "The answer states both key facts accurately; its extra claim about sign-offs since January 2026 is not in the reference but does not conflict with it.",
+    "type": "exact",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 10.24342312477529,
+    "cost": 0.0014447000000000002
+   },
+   "exact-03": {
+    "correct": true,
+    "reason": "The answer states both the three-times-fees cap and the fraud or wilful default exception, matching the key facts without conflict.",
+    "type": "exact",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 8.911545416805893,
+    "cost": 0.001216
+   },
+   "exact-04": {
+    "correct": true,
+    "reason": "The answer states both key facts accurately, matching the reference answer's wording and substance, with the added policy name as extra detail.",
+    "type": "exact",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 7.2901047500781715,
+    "cost": 0.001100300000000001
+   },
+   "exact-05": {
+    "correct": true,
+    "reason": "The answer states that Section 6071(c) requires filing on or before January 31, which matches the key fact; its added note about the February 2, 2026 due date for the 2025 form is extra detail, not a conflict.",
+    "type": "exact",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 8.723489542026073,
+    "cost": 0.0012717000000000006
+   },
+   "paraphrase-01": {
+    "correct": true,
+    "reason": "The answer states the correct rate of VKR 1.05 per kilometre, though it adds an uncertain claim about whether the policy has taken effect and mentions an older 0.90 rate, which is extra detail not contradicting the key fact.",
+    "type": "paraphrase",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 10.464061917271465,
+    "cost": 0.0013355999999999993
+   },
+   "paraphrase-02": {
+    "correct": true,
+    "reason": "The answer states the $25 cap per person per tax year for business gifts, matching the key fact, with extra correct detail about indirect gifts and incidental costs.",
+    "type": "paraphrase",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 13.810920792166144,
+    "cost": 0.002068500000000001
+   },
+   "paraphrase-03": {
+    "correct": false,
+    "reason": "The answer states the work product belongs to the Company from creation, but opens with \"No, the work product is not kept by Tamsin,\" which conflicts with the reference's \"Yes\" and with the ownership fact.",
+    "type": "paraphrase",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 14.909115416929126,
+    "cost": 0.0023835999999999996
+   },
+   "paraphrase-04": {
+    "correct": true,
+    "reason": "The answer states that cash fees above VKR 5,000 per invoice are not accepted, which matches the key fact, and its hedge about amounts at or below that threshold does not conflict with it.",
+    "type": "paraphrase",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 17.382845500018448,
+    "cost": 0.0020709999999999965
+   },
+   "paraphrase-05": {
+    "correct": true,
+    "reason": "The answer states the tenant has no right to end the lease before 31 August 2032, matching the single key fact, and does not conflict with it.",
+    "type": "paraphrase",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 19.767934292089194,
+    "cost": 0.004033200000000001
+   },
+   "paraphrase-06": {
+    "correct": true,
+    "reason": "The answer states both the 4-year minimum and the 'whichever is later' rule tied to when the tax becomes due or is paid, with no conflicting details.",
+    "type": "paraphrase",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 10.529332167003304,
+    "cost": 0.0015892
+   },
+   "twofile-01": {
+    "correct": true,
+    "reason": "The answer states both key fee amounts correctly for FY2025 and FY2026 and adds accurate extra detail about VAT and the expense cap.",
+    "type": "two_files",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 14.816394791938365,
+    "cost": 0.002320800000000005
+   },
+   "twofile-02": {
+    "correct": true,
+    "reason": "The answer states both starting rents correctly (VKR 240 for Corran and VKR 290 for Silverfin), matching the key facts with no conflicts.",
+    "type": "two_files",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 4.985291833058,
+    "cost": 0.001025500000000002
+   },
+   "twofile-03": {
+    "correct": true,
+    "reason": "The answer states both corporate tax figures exactly as in the key facts, with matching 15% rates and taxable income amounts.",
+    "type": "two_files",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 6.880207750014961,
+    "cost": 0.0018684000000000027
+   },
+   "twofile-04": {
+    "correct": true,
+    "reason": "The answer gives VKR 38.0 million approved in March 2026 and the revised VKR 44.5 million approved in September 2026, matching both key facts with no conflicts.",
+    "type": "two_files",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 9.973913916852325,
+    "cost": 0.0013576000000000005
+   },
+   "twofile-05": {
+    "correct": true,
+    "reason": "The answer states both the 37 errors and the VKR 312,000 under-declared estimate from the memo, with no conflicting figures.",
+    "type": "two_files",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 13.235252166166902,
+    "cost": 0.0021192000000000016
+   },
+   "multi-01": {
+    "correct": true,
+    "reason": "The answer states the invoice fell due on 25 April 2026, matching the key fact, though it hedges that the documents don't confirm the 21-day term applies to this invoice.",
+    "type": "multi_hop",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 16.320834415964782,
+    "cost": 0.0020093999999999945
+   },
+   "multi-02": {
+    "correct": true,
+    "reason": "The answer states the standard 2026 Senior rate of 420 VKR, matching the key fact, with no conflicting figures.",
+    "type": "multi_hop",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 11.979525291360915,
+    "cost": 0.002598200000000002
+   },
+   "multi-03": {
+    "correct": true,
+    "reason": "The answer states the 2.75% margin over three-month VIBOR, matching the key fact; the extra details about the step-down and loan terms do not conflict with the reference.",
+    "type": "multi_hop",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 20.820384708233178,
+    "cost": 0.0030149
+   },
+   "multi-04": {
+    "correct": true,
+    "reason": "The answer states both key facts (VKR 96 million cash-free and debt-free, plus earn-out up to VKR 12 million) without contradicting the reference; the extra details about heads of terms and authorisation are additional and not in conflict.",
+    "type": "multi_hop",
+    "not_found": false,
+    "right_file": false,
+    "seconds": 19.343270833138376,
+    "cost": 0.002597099999999998
+   },
+   "multi-05": {
+    "correct": true,
+    "reason": "The answer states the next review is due by 2027-02-11, matching the key fact in a different date format, with no conflicting information.",
+    "type": "multi_hop",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 12.561643416061997,
+    "cost": 0.0025141999999999942
+   },
+   "math-01": {
+    "correct": true,
+    "reason": "The answer states the key figure VKR 162,010 before VAT, matching the reference, with extra detail about invoice count and dates that does not conflict with it.",
+    "type": "table_math",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 9.46877154102549,
+    "cost": 0.0015808999999999962
+   },
+   "math-02": {
+    "correct": true,
+    "reason": "The answer states 61 overdue invoices and 2,130,375.6 VKR including VAT, matching both key facts in a different number format, with extra detail that does not conflict.",
+    "type": "table_math",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 17.945858666673303,
+    "cost": 0.0027236000000000066
+   },
+   "math-03": {
+    "correct": true,
+    "reason": "The answer states 838,960 VKR before VAT for Q2 health care clients, matching the key fact, with extra detail about 33 invoices that aligns with the reference.",
+    "type": "table_math",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 6.69614883325994,
+    "cost": 0.0015430999999999986
+   },
+   "math-04": {
+    "correct": true,
+    "reason": "The answer states 31 billable hours logged to Tamsin Robotics in August, matching the key fact, and the extra detail about client code and entries is consistent with it.",
+    "type": "table_math",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 11.262303667142987,
+    "cost": 0.002313500000000003
+   },
+   "math-05": {
+    "correct": true,
+    "reason": "The answer names Karim Belhaj with 98.5 non-billable hours, matching both key facts; the extra details about entries and Lucia Ferro are not contradicted by the reference.",
+    "type": "table_math",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 8.765934166964144,
+    "cost": 0.0015297999999999978
+   },
+   "math-06": {
+    "correct": true,
+    "reason": "The answer states the total original cost of VKR 10,949,500 for the Kharun Bay vehicles still in use, matching the key fact.",
+    "type": "table_math",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 12.71891670813784,
+    "cost": 0.0017965999999999954
+   },
+   "arabic-01": {
+    "correct": false,
+    "reason": "The answer claims the documents don't state the engagement fee or payment terms, missing the VKR 42,000 fee and the four quarterly instalments of VKR 10,500, which contradicts the reference's fee and payment schedule.",
+    "type": "arabic",
+    "not_found": false,
+    "right_file": false,
+    "seconds": 31.16563016688451,
+    "cost": 0.005679200000000002
+   },
+   "arabic-02": {
+    "correct": false,
+    "reason": "refused, but the documents answer it",
+    "type": "arabic",
+    "not_found": false,
+    "right_file": false,
+    "seconds": 16.858632292132825,
+    "cost": 0.004671600000000005
+   },
+   "arabic-03": {
+    "correct": null,
+    "reason": "not graded: Unterminated string starting at: line 1 column 135 (char 134)",
+    "type": "arabic",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 12.798643624875695,
+    "cost": 0.0027932999999999986
+   },
+   "arabic-04": {
+    "correct": false,
+    "reason": "The answer states that a non-resident must register whatever the amount, but then asserts a registration threshold applies to non-residents, which conflicts with the no-threshold conclusion.",
+    "type": "arabic",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 31.227625750005245,
+    "cost": 0.0057456000000000035
+   },
+   "long-01": {
+    "correct": true,
+    "reason": "The answer states both fee figures correctly, and its added £35.0 million increase and total income details do not conflict with the reference.",
+    "type": "long_document",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 16.467196667101234,
+    "cost": 0.00260500000000001
+   },
+   "long-02": {
+    "correct": true,
+    "reason": "The answer states both the 303,412 penalty count and the £156.6 million total for 2025-26, matching the reference; the extra details about double penalties and discretion do not conflict with it.",
+    "type": "long_document",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 11.730458249803632,
+    "cost": 0.0018097999999999864
+   },
+   "long-03": {
+    "correct": true,
+    "reason": "The answer names the National Audit Office and Comptroller and Auditor General and gives the £117,012 notional audit fee, with extra breakdown detail that does not conflict with the reference.",
+    "type": "long_document",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 12.79181500012055,
+    "cost": 0.0021616000000000135
+   },
+   "none-01": {
+    "correct": true,
+    "reason": "The answer states the documents don't say what the FY2024 audit fee was, which declines the specific question while offering related FY2025 and FY2026 figures as context.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 17.722516791895032,
+    "cost": 0.004285299999999992
+   },
+   "none-02": {
+    "correct": true,
+    "reason": "The answer states the documents don't say what payment terms were agreed with Brackenfield Dairies, though it adds a related fact about standard terms, which is permitted.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 18.977832457982004,
+    "cost": 0.003131800000000004
+   },
+   "none-03": {
+    "correct": true,
+    "reason": "The answer states the documents don't say how much corporate tax Corran Shipping paid for FY2025, declining to give a figure, while offering related facts (management fee and an estimated adjustment) that are not presented as the tax paid.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 26.05844333395362,
+    "cost": 0.003958400000000001
+   },
+   "none-04": {
+    "correct": true,
+    "reason": "The answer states the documents do not give an interest cover ratio requirement and instead lists the actual covenants, which is a declination of the asked figure.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 13.40238133398816,
+    "cost": 0.0034914000000000056
+   },
+   "none-05": {
+    "correct": true,
+    "reason": "The answer states the documents don't give the 2023-24 figure, which is a decline to answer, while noting related 2025-26 and 2024-25 figures as permitted context.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 22.22717116586864,
+    "cost": 0.006199700000000016
+   },
+   "none-06": {
+    "correct": true,
+    "reason": "The answer states the documents don't give the 2024 R&D tax saving and only provides 2025 figures, which matches the reference's refusal.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 16.91376154217869,
+    "cost": 0.0036591000000000123
+   },
+   "none-07": {
+    "correct": true,
+    "reason": "The answer states the documents don't say what the Unit W-9 service charge is, and only offers related facts about other units.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 7.380735834129155,
+    "cost": 0.0015667000000000042
+   }
+  },
+  "other app": {
+   "exact-01": {
+    "correct": true,
+    "reason": "The answer states the 30-calendar-day deadline and correctly identifies the earlier of actual notice or first public notice as the trigger, with extra accurate context about who is a reporting company.",
+    "type": "exact",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 13.643816125113517,
+    "cost": null
+   },
+   "exact-02": {
+    "correct": true,
+    "reason": "The answer captures both key facts accurately, with extra detail (high priority, four accounts, management agreement, target date) that does not conflict with the reference, though its claim that the Financial Controller has signed every reconciliation since January 2026 is not in the reference answer.",
+    "type": "exact",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 12.23128708312288,
+    "cost": null
+   },
+   "exact-03": {
+    "correct": true,
+    "reason": "The answer states both the three-times-fees cap and the fraud or wilful default exception, matching the reference answer without conflict.",
+    "type": "exact",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 24.7184295412153,
+    "cost": null
+   },
+   "exact-04": {
+    "correct": true,
+    "reason": "The answer states both key facts, naming the Compliance Manager as issuer of the legal hold notice and the bar on destruction until the hold is lifted in writing, with no conflicts.",
+    "type": "exact",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 13.270878582727164,
+    "cost": null
+   },
+   "exact-05": {
+    "correct": true,
+    "reason": "The answer states the January 31 deadline for filing Form 1099-NEC under Section 6071(c), matching the key fact, and adds extra correct detail about weekend and holiday rollover.",
+    "type": "exact",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 16.01230720896274,
+    "cost": null
+   },
+   "paraphrase-01": {
+    "correct": true,
+    "reason": "The answer states the correct current rate of VKR 1.05 per kilometre for private car business travel, and adds extra detail about approvals and an older rate that does not conflict with the key fact.",
+    "type": "paraphrase",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 36.27056970912963,
+    "cost": null
+   },
+   "paraphrase-02": {
+    "correct": true,
+    "reason": "The answer states the $25 per person per tax year limit on deductible business gifts, matching the key fact, with extra accurate detail about exceptions and related rules.",
+    "type": "paraphrase",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 24.248568166978657,
+    "cost": null
+   },
+   "paraphrase-03": {
+    "correct": true,
+    "reason": "The answer states both key facts: work product vests in Tamsin from creation, and the consultant keeps its pre-existing methods, tools and know-how.",
+    "type": "paraphrase",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 12.45668891677633,
+    "cost": null
+   },
+   "paraphrase-04": {
+    "correct": true,
+    "reason": "The answer states cash payment is allowed only up to VKR 5,000 for that invoice, matching the key fact; the extra payment-term sentence is unverified but does not conflict with the key fact.",
+    "type": "paraphrase",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 39.500082458835095,
+    "cost": null
+   },
+   "paraphrase-05": {
+    "correct": true,
+    "reason": "The answer states that Silverfin has no right to end its Unit W-12 lease before 31 August 2032, matching the single key fact, and adds accurate extra detail about assignment and landlord termination rights.",
+    "type": "paraphrase",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 26.088532874826342,
+    "cost": null
+   },
+   "paraphrase-06": {
+    "correct": true,
+    "reason": "The answer states both the 4-year minimum and the 'whichever is later' rule tied to when the tax is due or paid, matching the reference.",
+    "type": "paraphrase",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 17.00388479232788,
+    "cost": null
+   },
+   "twofile-01": {
+    "correct": true,
+    "reason": "The answer states both fee amounts correctly (VKR 210,000 for FY2025 and VKR 236,000 for FY2026) with extra correct detail on VAT, expenses, and billing terms.",
+    "type": "two_files",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 24.6755587910302,
+    "cost": null
+   },
+   "twofile-02": {
+    "correct": true,
+    "reason": "The answer states both starting rates of VKR 240 for Corran and VKR 290 for Silverfin per square metre, matching the key facts, with extra payment and escalation details that do not conflict.",
+    "type": "two_files",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 22.251866791862994,
+    "cost": null
+   },
+   "twofile-03": {
+    "correct": true,
+    "reason": "Both key figures for FY2024 and FY2025 corporate tax are stated correctly, with the 15% rates and taxable incomes matching the reference.",
+    "type": "two_files",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 35.05304562533274,
+    "cost": null
+   },
+   "twofile-04": {
+    "correct": true,
+    "reason": "Both budget figures match the reference, and the approval months are only implied by the resolution numbers (DC-2026-03-03 and DC-2026-09-02) rather than stated outright.",
+    "type": "two_files",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 23.590104000177234,
+    "cost": null
+   },
+   "twofile-05": {
+    "correct": true,
+    "reason": "The answer states both the 37 errors and the VKR 312,000 under-declared VAT, with no conflicting figures.",
+    "type": "two_files",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 21.837405416183174,
+    "cost": null
+   },
+   "multi-01": {
+    "correct": true,
+    "reason": "The answer states the due date as 2026-04-25, matching the key fact, with extra correct detail about issue date and payment terms.",
+    "type": "multi_hop",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 35.25826262496412,
+    "cost": null
+   },
+   "multi-02": {
+    "correct": true,
+    "reason": "The answer states the 2026 Senior rate of 420 VKR per hour, matching the key fact; the extra discount and fixed-fee details are unverified but do not conflict with it.",
+    "type": "multi_hop",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 21.285820375196636,
+    "cost": null
+   },
+   "multi-03": {
+    "correct": true,
+    "reason": "The answer states the 2.75% margin over three-month VIBOR on the Corvane Bank loan, matching the key fact; the extra details about the step-down and facility amount do not conflict with the reference.",
+    "type": "multi_hop",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 30.542205874808133,
+    "cost": null
+   },
+   "multi-04": {
+    "correct": true,
+    "reason": "The answer states the VKR 96 million price on a cash-free, debt-free basis and the up-to-VKR 12 million earn-out, matching both key facts with no conflicting figures.",
+    "type": "multi_hop",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 17.978042709175497,
+    "cost": null
+   },
+   "multi-05": {
+    "correct": true,
+    "reason": "The answer gives the next CDD review date as 11 February 2027, matching the key fact, and does not conflict with it.",
+    "type": "multi_hop",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 36.73232883308083,
+    "cost": null
+   },
+   "math-01": {
+    "correct": false,
+    "reason": "The answer gives a total of VKR 147,450 before VAT across four invoices, which conflicts with the reference figure of VKR 162,010 over eight invoices.",
+    "type": "table_math",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 99.78251545783132,
+    "cost": null
+   },
+   "math-02": {
+    "correct": true,
+    "reason": "The answer states 61 overdue invoices and the total VKR 2,130,375.6 including VAT, matching the reference (the trailing zero difference is only a number format change).",
+    "type": "table_math",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 83.24500862509012,
+    "cost": null
+   },
+   "math-03": {
+    "correct": false,
+    "reason": "The answer states a total of VKR 772,060 before VAT, which conflicts with the correct figure of VKR 838,960 and does not mention the correct amount anywhere.",
+    "type": "table_math",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 90.85011424962431,
+    "cost": null
+   },
+   "math-04": {
+    "correct": true,
+    "reason": "The answer states 31.0 billable hours for August 2026, matching the key fact, and its itemized rows sum correctly to 31.",
+    "type": "table_math",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 47.29647275013849,
+    "cost": null
+   },
+   "math-05": {
+    "correct": false,
+    "reason": "The answer correctly names Karim Belhaj but gives 104.5 hours instead of the correct 98.5 non-billable hours.",
+    "type": "table_math",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 49.73901658412069,
+    "cost": null
+   },
+   "math-06": {
+    "correct": true,
+    "reason": "The answer states the total original cost as VKR 10,949,500, matching the key fact, with extra row-level detail that does not conflict.",
+    "type": "table_math",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 56.920472791884094,
+    "cost": null
+   },
+   "arabic-01": {
+    "correct": true,
+    "reason": "The answer states both the VKR 42,000 excluding VAT fee and the four equal quarterly instalments of VKR 10,500 from the engagement letter, though it adds a claimed conflict with the billing ledger that the reference does not mention.",
+    "type": "arabic",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 79.94665362499654,
+    "cost": null
+   },
+   "arabic-02": {
+    "correct": true,
+    "reason": "The answer gives the same VKR 250,000 per-transaction limit covering contracts, cheques and bank transfers, and correctly names the partners who must co-sign above that amount, with no conflicting details.",
+    "type": "arabic",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 32.49845120869577,
+    "cost": null
+   },
+   "arabic-03": {
+    "correct": true,
+    "reason": "The answer says no and states that emailing a report is not by itself an electronic service, matching the key fact without conflicting with it.",
+    "type": "arabic",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 18.729087915737182,
+    "cost": null
+   },
+   "arabic-04": {
+    "correct": true,
+    "reason": "The answer states the non-resident must register and that the registration applies regardless of the value of supplies, matching both key facts; the mention of the SAR 375,000 general threshold is accurate context and does not conflict with the no-threshold rule for non-residents.",
+    "type": "arabic",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 41.58696112502366,
+    "cost": null
+   },
+   "long-01": {
+    "correct": true,
+    "reason": "The answer states both key figures (£238.9m for 2025-26 and £203.9m for 2024-25) without conflicting with the reference, and the £35.0m difference is arithmetically correct.",
+    "type": "long_document",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 35.69516133284196,
+    "cost": null
+   },
+   "long-02": {
+    "correct": true,
+    "reason": "The answer states both key facts, 303,412 penalties worth £156.6 million, matching the reference without conflict.",
+    "type": "long_document",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 38.067183416802436,
+    "cost": null
+   },
+   "long-03": {
+    "correct": true,
+    "reason": "The answer names the National Audit Office and the Comptroller and Auditor General, and gives the notional fee of £117,012, matching both key facts without contradiction.",
+    "type": "long_document",
+    "not_found": false,
+    "right_file": true,
+    "seconds": 15.339034332893789,
+    "cost": null
+   },
+   "none-01": {
+    "correct": true,
+    "reason": "The answer states the documents do not give Dunmore's FY2024 audit fee, which is a refusal to answer the question as asked.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 46.18051883298904,
+    "cost": null
+   },
+   "none-02": {
+    "correct": true,
+    "reason": "The answer states the documents do not give the payment terms, which is a refusal to answer the question as asked.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 20.59717012522742,
+    "cost": null
+   },
+   "none-03": {
+    "correct": true,
+    "reason": "The answer states the documents do not say how much corporate tax Corran paid for FY2025, which is a refusal, and the added memo figure is a hypothetical related fact rather than a stated tax paid.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 43.048547375015914,
+    "cost": null
+   },
+   "none-04": {
+    "correct": true,
+    "reason": "The answer states that the documents do not give an interest cover ratio, which matches the reference, and then provides related covenant facts without claiming an interest cover figure.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 21.31043037492782,
+    "cost": null
+   },
+   "none-05": {
+    "correct": true,
+    "reason": "The answer states the documents do not provide the 2023-24 figure, which is a refusal to answer the question as asked.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 35.0541021656245,
+    "cost": null
+   },
+   "none-06": {
+    "correct": true,
+    "reason": "The answer states the documents do not give the 2024 tax savings and only provides the 2025 R&D claim details, which matches the reference's refusal.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 22.93042854173109,
+    "cost": null
+   },
+   "none-07": {
+    "correct": true,
+    "reason": "The answer states the documents do not give the service charge for Unit W-9, which is a declination to answer the question as asked.",
+    "type": "not_found",
+    "not_found": true,
+    "right_file": null,
+    "seconds": 23.78182345815003,
+    "cost": null
+   }
+  }
+ }
+}
