@@ -25,9 +25,6 @@ CELL_MODEL = JUDGE_MODEL
 # full of numbers). The usual rule of 4 counted them as 40% fewer tokens than they were.
 CHARS_PER_TOKEN = 2.5
 PASSAGE_TOKENS = 4_000        # passages shown for one question when a long document is searched
-GRID_QUESTIONS = 20           # a typical grid's questions
-# Longer than this (80,000 tokens), searching for each of 20 questions sends fewer tokens than the whole document once.
-LONG = GRID_QUESTIONS * PASSAGE_TOKENS
 NOT_ANSWERED = ("not found", "not applicable", "unclear")
 TYPES = ("yes/no", "choice", "date", "amount", "text")
 
@@ -57,11 +54,18 @@ def answer_document(document_id: str, questions: list[dict], model: Model = call
     question is {"id", "question", "type"}, plus "options" for a choice."""
     document, = load_documents([document_id])
     chunks = load_chunks([document_id])
-    # Short or long, by the stored size as sent: every passage with its headings, more than the document's own text.
-    if sum(len(chunk.search_text) for chunk in chunks) / CHARS_PER_TOKEN <= LONG:
+    # Short or long, by the stored size as sent (every passage with its headings, more than the document's own text).
+    # Longer than every question's passages put together, searching for each question sends fewer tokens.
+    if sum(len(chunk.search_text) for chunk in chunks) / CHARS_PER_TOKEN <= len(questions) * PASSAGE_TOKENS:
         return answer_from(document, questions, chunks, model, judge_model)      # the whole document, one call
-    # Long: the store's search, filtered to this one document, on the vectors saved when it was indexed.
-    search, by_id = build_search([document_id]), {chunk.id: chunk for chunk in chunks}
+    return answer_by_search(document, questions, chunks, model, judge_model)
+
+
+def answer_by_search(document: Document, questions: list[dict], chunks: list[Chunk], model: Model = call_model,
+                     judge_model: Model = call_model) -> list[Cell]:
+    """The long path: each question answered from its best passages, found by the store's search filtered to this one
+    document, on the vectors saved when it was indexed. chunks are all of the document's."""
+    search, by_id = build_search([document.id]), {chunk.id: chunk for chunk in chunks}
     return [cell for question in questions
             for cell in answer_from(document, [question], best(search(question["question"]), by_id), model, judge_model)]
 

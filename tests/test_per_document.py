@@ -98,7 +98,6 @@ def test_a_short_document_goes_whole_from_the_store_with_all_its_questions_in_on
 
 
 def test_a_long_document_is_searched_inside_itself_for_each_question(stored, monkeypatch):
-    monkeypatch.setattr(per_document, "LONG", 10)                 # every document counts as long
     # Room for one passage (these are 88 to 149 characters) per question, whatever a token is counted as.
     monkeypatch.setattr(per_document, "PASSAGE_TOKENS", 160 / per_document.CHARS_PER_TOKEN)
     model = FakeModel(reply(), reply())
@@ -112,11 +111,24 @@ def test_a_long_document_is_searched_inside_itself_for_each_question(stored, mon
 def test_the_size_is_counted_on_what_is_sent_each_passage_with_its_headings(stored, monkeypatch):
     sent = sum(len(chunk.search_text) for chunk in CHUNKS)
     assert sent > len(TEXT)                                        # the headings repeat in every passage
-    # A threshold the document's text is under and the passages sent are over.
-    monkeypatch.setattr(per_document, "LONG", (len(TEXT) + sent) / 2 / per_document.CHARS_PER_TOKEN)
+    # A threshold, for two questions, that the document's text is under and the passages sent are over.
+    monkeypatch.setattr(per_document, "PASSAGE_TOKENS", (len(TEXT) + sent) / 2 / per_document.CHARS_PER_TOKEN / 2)
     model = FakeModel(reply(), reply())
     answer_document("lease-x", [RENT, INSURER], model, no_judge)
     assert len(model.calls) == 2                                   # long: searched, one call per question
+
+
+def test_short_or_long_counts_the_questions_asked(stored, monkeypatch):
+    sent = sum(len(chunk.search_text) for chunk in CHUNKS) / per_document.CHARS_PER_TOKEN
+    monkeypatch.setattr(per_document, "PASSAGE_TOKENS", 0.75 * sent)     # one question's passages < the document < two's
+    two = FakeModel(reply())
+    answer_document("lease-x", [RENT, INSURER], two, no_judge)
+    (_, messages), = two.calls
+    assert all(chunk.text in messages[1]["content"] for chunk in CHUNKS)      # short: whole, one call
+    one = FakeModel(reply())
+    answer_document("lease-x", [RENT], one, no_judge)
+    (_, messages), = one.calls
+    assert not all(chunk.text in messages[1]["content"] for chunk in CHUNKS)  # long: only the passages found
 
 
 def test_a_document_not_in_the_store_raises_before_any_call(store):

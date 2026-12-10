@@ -5,8 +5,8 @@
 
 1. One call per question, with the whole document.
 2. One call per document, with the whole document and all 10 questions: answer_document's short path.
-3. One call per question, with the passages found inside the document: answer_document's long path. The threshold is
-   lowered to 0 for this way only, so every lease takes it; lease 10 is over the real threshold and takes it anyway.
+3. One call per question, with the passages found inside the document: answer_document's long path, called directly
+   so every lease takes it; lease 10 is over the threshold and would take it anyway.
 
 The leases are put in the store first, chunked and embedded once like an indexed file, and skipped while their text
 stays the same. Every answer is checked the same way (answer/per_document.py): the judge is Haiku 5.5 in every way.
@@ -25,7 +25,7 @@ from pathlib import Path
 
 import answer.per_document as per_document
 from answer.model import WRITER_MODEL, call_model, usage
-from answer.per_document import NOT_ANSWERED, answer_document, answer_from
+from answer.per_document import NOT_ANSWERED, answer_by_search, answer_from
 from eval.make_leases import QUESTIONS, leases
 from search.vector import Embedder
 from shapes import Document
@@ -104,7 +104,6 @@ def run(way: str) -> dict:
     spent = {}
     model, judge = metered(spent, "answer"), metered(spent, "check")
     per_document.CELL_MODEL = WRITER_MODEL if way == "2-sonnet" else per_document.JUDGE_MODEL
-    per_document.LONG = 0 if way == "3" else per_document.GRID_QUESTIONS * per_document.PASSAGE_TOKENS
     cells, started = [], time.perf_counter()
     made = leases()
     store([document for document, _ in made])
@@ -115,7 +114,7 @@ def run(way: str) -> dict:
         for questions in units:
             try:
                 if way == "3":
-                    found = answer_document(document.id, questions, model, judge)
+                    found = answer_by_search(document, questions, chunks, model, judge)
                 else:
                     found = answer_from(document, questions, chunks, model, judge)
             except (ValueError, KeyError, TypeError, RuntimeError) as error:
