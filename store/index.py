@@ -54,9 +54,11 @@ def index(paths: list[Path], parser: Parser | None = None, embedder: Embedder | 
 
 
 def add(document: Document, source: str, sha256: str, embedder: Embedder) -> list[Chunk]:
-    """Chunk a parsed document, embed its chunks and save it all, replacing the version from the same source."""
+    """Chunk a parsed document, embed its chunks and save it all, replacing the version from the same source. A
+    document with no chunks (a blank scan, an empty file) is saved too, so it is skipped the next time."""
     chunks = chunk_document(document)
-    save(document, chunks, embedder.embed_passages([chunk.search_text for chunk in chunks]), source, sha256, PIPELINE)
+    texts = [chunk.search_text for chunk in chunks]
+    save(document, chunks, embedder.embed_passages(texts) if texts else [], source, sha256, PIPELINE)
     return chunks
 
 

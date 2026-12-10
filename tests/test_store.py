@@ -91,6 +91,14 @@ def test_a_change_to_the_parser_chunker_or_model_indexes_a_stored_file_again(sto
     assert counts(first[0]) == (1, 2)                              # replaced, not stored twice
 
 
+def test_a_file_with_no_chunks_is_stored_empty_and_skipped_the_next_time(store, topics, tmp_path):
+    parser, path = FakeParser(), tmp_path / "blank.md"
+    path.write_text("# Scanned page\n")                          # a heading alone: no chunks
+    ids = index([path], parser, topics)
+    assert index([path], parser, topics) == ids and parser.calls == 1
+    assert load_documents(ids)[0].name == "blank.md" and load_chunks(ids) == []
+
+
 def test_a_crash_while_replacing_a_file_leaves_the_earlier_version_whole(store, topics, tmp_path):
     path = tmp_path / "policy.md"
     path.write_text(POLICY)

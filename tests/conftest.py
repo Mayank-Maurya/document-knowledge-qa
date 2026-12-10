@@ -43,7 +43,7 @@ class TopicEmbedder:
 
     def embed_passages(self, texts: list[str]) -> np.ndarray:
         self.calls += 1
-        return np.array([self.embed_query(text) for text in texts])
+        return np.stack([self.embed_query(text) for text in texts])      # like the real one, it fails on no texts
 
 
 @pytest.fixture
