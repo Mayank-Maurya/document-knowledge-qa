@@ -18,7 +18,8 @@ def put(chunks: list[Chunk], embedder) -> None:
     for doc_id in dict.fromkeys(chunk.doc_id for chunk in chunks):
         own = [chunk for chunk in chunks if chunk.doc_id == doc_id]
         save(Document(id=doc_id, name=f"{doc_id}.md", text="", page_starts=[0]), own,
-             embedder.embed_passages([chunk.search_text for chunk in own]), source=doc_id, sha256=doc_id)
+             embedder.embed_passages([chunk.search_text for chunk in own]), source=doc_id, sha256=doc_id,
+             pipeline="test")
 
 
 def ids(hits):

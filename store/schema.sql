@@ -1,5 +1,6 @@
 -- The store: every indexed document and its chunks, with each chunk's vector. Safe to run again: nothing here
--- changes a table that is already there. Applied by `python -m store.db`.
+-- changes a table that is already there. Applied by `python -m store.db`. There are no migrations: after changing
+-- this file, drop the tables (DROP TABLE chunks, documents), run it again and index the files again.
 
 CREATE EXTENSION IF NOT EXISTS vector;          -- pgvector: the vector type and its distance operators
 
@@ -8,6 +9,7 @@ CREATE TABLE IF NOT EXISTS documents (
     name        text NOT NULL,                  -- the file's name, "office_lease.pdf"
     source_path text NOT NULL,                  -- where the file was when it was indexed
     sha256      text NOT NULL,                  -- of the file's bytes: the same hash means the same file, so it is skipped
+    pipeline    text NOT NULL,                  -- the code and model that made its chunks and vectors (store/index.py)
     text        text NOT NULL,                  -- the parsed text, which every chunk's start and end point into
     page_starts integer[] NOT NULL,             -- where each page starts in the text; a spreadsheet's sheets are pages
     pages       integer NOT NULL,

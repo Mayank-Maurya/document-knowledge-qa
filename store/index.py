@@ -3,19 +3,26 @@
     python -m store.index eval/documents bench/documents      # files or folders
     python -m store.index --remove eval/documents/nda.md      # take files out of the store
 
-A file whose bytes are stored already is skipped, so indexing a folder again parses only new and changed files. A
-changed file replaces the version indexed from the same path, in one transaction. The tables must exist first:
-python -m store.db.
+A file whose bytes are stored already, by the same pipeline, is skipped, so indexing a folder again parses only new
+and changed files. A changed file replaces the version indexed from the same path, in one transaction. The tables
+must exist first: python -m store.db.
 """
+import hashlib
 import sys
 import time
 from pathlib import Path
 
 from chunking.chunker import chunk_document
 from parsing.parser import Parser
-from search.vector import Embedder
+from search.vector import MODEL_NAME, Embedder
 from shapes import Chunk, Document
 from store.db import file_hash, find, load_chunks, load_documents, remove, save
+
+ROOT = Path(__file__).parent.parent
+# What makes a file's stored chunks and vectors: the parser's code, the chunker's code and the embedding model. Change
+# any of them and this hash changes, so every file is indexed again (tests/test_bench_set.py keys its cache this way).
+PIPELINE = hashlib.sha256((ROOT / "parsing" / "parser.py").read_bytes()
+                          + (ROOT / "chunking" / "chunker.py").read_bytes() + MODEL_NAME.encode()).hexdigest()[:16]
 
 
 def index(paths: list[Path], parser: Parser | None = None, embedder: Embedder | None = None) -> list[str]:
@@ -24,7 +31,7 @@ def index(paths: list[Path], parser: Parser | None = None, embedder: Embedder | 
     ids = []
     for path in paths:
         sha256 = file_hash(path)
-        stored = find(sha256)
+        stored = find(sha256, PIPELINE)
         if stored:
             ids.append(stored)
             continue
@@ -40,7 +47,7 @@ def index(paths: list[Path], parser: Parser | None = None, embedder: Embedder | 
 def add(document: Document, source: str, sha256: str, embedder: Embedder) -> list[Chunk]:
     """Chunk a parsed document, embed its chunks and save it all, replacing the version from the same source."""
     chunks = chunk_document(document)
-    save(document, chunks, embedder.embed_passages([chunk.search_text for chunk in chunks]), source, sha256)
+    save(document, chunks, embedder.embed_passages([chunk.search_text for chunk in chunks]), source, sha256, PIPELINE)
     return chunks
 
 

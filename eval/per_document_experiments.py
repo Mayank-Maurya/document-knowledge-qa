@@ -30,7 +30,7 @@ from eval.make_leases import QUESTIONS, leases
 from search.vector import Embedder
 from shapes import Document
 from store.db import find, load_chunks
-from store.index import add
+from store.index import PIPELINE, add
 
 WAYS = {"1": "one call per question, whole document", "2": "one call per document, whole document",
         "3": "one call per question, passages found in the document",
@@ -93,7 +93,7 @@ def metered(spent: dict, part: str):
 def store(documents: list[Document]) -> None:
     """Put the leases in the store, as if each were an indexed file: chunked and embedded only when its text is new."""
     hashes = {document.id: hashlib.sha256(document.text.encode()).hexdigest() for document in documents}
-    new = [document for document in documents if find(hashes[document.id]) != document.id]
+    new = [document for document in documents if find(hashes[document.id], PIPELINE) != document.id]
     embedder = Embedder() if new else None
     for document in new:
         add(document, f"eval/make_leases.py: {document.name}", hashes[document.id], embedder)

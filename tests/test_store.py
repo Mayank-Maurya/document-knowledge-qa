@@ -83,6 +83,15 @@ def test_an_unchanged_file_is_skipped_and_a_changed_one_replaced_with_no_chunks_
         load_documents(first)
 
 
+def test_a_change_to_the_parser_chunker_or_model_indexes_a_stored_file_again(store, topics, tmp_path, monkeypatch):
+    parser, path = FakeParser(), tmp_path / "policy.md"
+    path.write_text(POLICY)
+    first = index([path], parser, topics)
+    monkeypatch.setattr("store.index.PIPELINE", "another chunker")
+    assert index([path], parser, topics) == first and parser.calls == 2
+    assert counts(first[0]) == (1, 2)                              # replaced, not stored twice
+
+
 def test_a_crash_while_replacing_a_file_leaves_the_earlier_version_whole(store, topics, tmp_path):
     path = tmp_path / "policy.md"
     path.write_text(POLICY)

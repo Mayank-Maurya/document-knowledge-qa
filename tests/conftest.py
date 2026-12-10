@@ -18,15 +18,15 @@ TOPICS = ["tax", "rent", "leave"]
 
 @pytest.fixture
 def store():
-    """The test database with its tables made and emptied."""
+    """The test database, with its tables new and empty."""
     if not URL:
         pytest.skip(f"needs DATABASE_URL in .env, a Postgres server with pgvector, and a database named {TEST_DATABASE}")
     try:
-        setup()
+        with connect() as connection:        # made again each time, so they always follow store/schema.sql
+            connection.execute("DROP TABLE IF EXISTS chunks, documents")
     except psycopg.OperationalError as error:
         pytest.skip(f"no {TEST_DATABASE} database to test with: {error}")
-    with connect() as connection:
-        connection.execute("TRUNCATE documents, chunks")
+    setup()
 
 
 class TopicEmbedder:

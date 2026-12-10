@@ -43,23 +43,24 @@ def as_vector(vector) -> str:
     return "[" + ",".join(str(float(number)) for number in vector) + "]"
 
 
-def find(sha256: str) -> str | None:
-    """The id of the stored document with this hash, or None."""
+def find(sha256: str, pipeline: str) -> str | None:
+    """The id of the stored document with this hash, made by this pipeline, or None."""
     with connect() as connection:
-        row = connection.execute("SELECT id FROM documents WHERE sha256 = %s", (sha256,)).fetchone()
+        row = connection.execute("SELECT id FROM documents WHERE sha256 = %s AND pipeline = %s",
+                                 (sha256, pipeline)).fetchone()
     return row[0] if row else None
 
 
-def save(document: Document, chunks: list[Chunk], vectors, source: str, sha256: str) -> None:
+def save(document: Document, chunks: list[Chunk], vectors, source: str, sha256: str, pipeline: str) -> None:
     """Write a document and its chunks, each with its vector, replacing any earlier version from the same source. One
     transaction: if anything fails part way, all of it is rolled back, and the earlier version is still there whole."""
     tokens = round(sum(len(chunk.search_text) for chunk in chunks) / CHARS_PER_TOKEN)
     with connect() as connection, connection.cursor() as cursor:
         cursor.execute("DELETE FROM documents WHERE source_path = %s OR id = %s", (source, document.id))
-        cursor.execute("INSERT INTO documents (id, name, source_path, sha256, text, page_starts, pages, tokens) "
-                       "VALUES (%s, %s, %s, %s, %s, %s, %s, %s)", (document.id, document.name, source, sha256,
-                                                                    document.text, document.page_starts,
-                                                                    len(document.page_starts), tokens))
+        cursor.execute("INSERT INTO documents (id, name, source_path, sha256, pipeline, text, page_starts, pages, "
+                       "tokens) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)",
+                       (document.id, document.name, source, sha256, pipeline, document.text, document.page_starts,
+                        len(document.page_starts), tokens))
         # COPY streams all the rows in one command, where an INSERT per chunk would wait for the server each time.
         with cursor.copy('COPY chunks (id, document_id, position, start, "end", page, heading, table_header, text, '
                          'embedding) FROM STDIN') as copy:

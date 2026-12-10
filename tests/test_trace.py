@@ -30,7 +30,8 @@ QUESTION = "How much is the security deposit?"
 @pytest.fixture
 def search(store):
     save(Document(id="doc1", name="lease.pdf", text="x" * 500, page_starts=[0]), LEASE,
-         Embedder().embed_passages([chunk.search_text for chunk in LEASE]), source="lease.pdf", sha256="lease")
+         Embedder().embed_passages([chunk.search_text for chunk in LEASE]), source="lease.pdf", sha256="lease",
+         pipeline="test")
     return build_search(["doc1"])
 
 
