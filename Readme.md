@@ -317,7 +317,7 @@ Each file is parsed, chunked and embedded once, and kept in Postgres with pgvect
 
 ```bash
 python -m store.db                                       # the tables, from store/schema.sql; safe to run again
-python -m store.index eval/documents bench/documents     # files or folders
+python -m store.index eval/documents bench/documents     # files or folders; a file that fails is named at the end
 python -m store.index --remove eval/documents/nda.md     # take a file out
 ```
 

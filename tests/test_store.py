@@ -1,6 +1,5 @@
 import re
 
-import psycopg
 import pytest
 
 from answer.ask import build_search
@@ -9,7 +8,7 @@ from parsing.common import file_id
 from search.vector import Embedder
 from shapes import Document
 from store.db import connect, load_chunks, load_documents, remove, source_files
-from store.index import add, index
+from store.index import add, files_in, index
 
 LEDGER = """## Sheet: Clients
 
@@ -99,10 +98,31 @@ def test_a_crash_while_replacing_a_file_leaves_the_earlier_version_whole(store, 
     before = load_documents(first), load_chunks(first)
 
     path.write_text(SHORTER)
-    with pytest.raises(psycopg.errors.DataException, match="384 dimensions"):
+    with pytest.raises(RuntimeError, match="384 dimensions"):
         index([path], FakeParser(), WrongSizeEmbedder())
     assert (load_documents(first), load_chunks(first)) == before
     assert counts(first[0]) == (1, len(before[1]))
+
+
+def test_a_file_that_fails_is_named_after_the_others_are_indexed(store, topics, tmp_path):
+    class FailsOnBad(FakeParser):
+        def parse(self, path) -> Document:
+            if path.name == "bad.md":
+                raise RuntimeError("conversion failed")
+            return super().parse(path)
+    bad, good = tmp_path / "bad.md", tmp_path / "good.md"
+    bad.write_text(SHORTER), good.write_text(POLICY)
+    with pytest.raises(RuntimeError, match=r"1 of 2 files failed to index:\n.*bad.md: RuntimeError: conversion failed"):
+        index([bad, good], FailsOnBad(), topics)
+    assert [document.name for document in load_documents([file_id(good)])] == ["good.md"]
+
+
+def test_a_folder_gives_its_files_but_not_its_subfolders_or_hidden_files(tmp_path):
+    (tmp_path / "sub").mkdir()
+    for name in ("b.md", "a.pdf", ".DS_Store", "sub/c.md"):
+        (tmp_path / name).write_text("x")
+    gone = tmp_path / "removed.md"                    # a file named on its own is kept, for --remove
+    assert files_in([tmp_path, gone]) == [tmp_path / "a.pdf", tmp_path / "b.md", gone]
 
 
 def test_two_documents_chunks_stay_apart(store, topics, tmp_path):

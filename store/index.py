@@ -27,21 +27,29 @@ PIPELINE = hashlib.sha256((ROOT / "parsing" / "parser.py").read_bytes()
 
 def index(paths: list[Path], parser: Parser | None = None, embedder: Embedder | None = None) -> list[str]:
     """Make sure every file is in the store, and return their document ids in order. Only a file whose bytes aren't
-    stored yet is parsed, chunked and embedded, and the parser and the embedder are loaded only then."""
-    ids = []
+    stored yet is parsed, chunked and embedded, and the parser and the embedder are loaded only then. A file that fails
+    doesn't stop the others: they are indexed, then a RuntimeError names every file that failed."""
+    ids, failed = [], []
     for path in paths:
-        sha256 = file_hash(path)
-        stored = find(sha256, PIPELINE)
-        if stored:
-            move(stored, str(path.resolve()), path.name)       # in case the file was moved or renamed since
-            ids.append(stored)
+        try:
+            sha256 = file_hash(path)
+            stored = find(sha256, PIPELINE)
+            if stored:
+                move(stored, str(path.resolve()), path.name)       # in case the file was moved or renamed since
+                ids.append(stored)
+                continue
+            started = time.perf_counter()
+            parser, embedder = parser or Parser(ocr_lang=["eng"]), embedder or Embedder()
+            document = parser.parse(path)
+            chunks = add(document, str(path.resolve()), sha256, embedder)
+        except Exception as error:          # any error at all: one bad file must not stop a folder of good ones
+            print(f"failed {path.name}: {type(error).__name__}: {error}")
+            failed.append(f"{path}: {type(error).__name__}: {error}")
             continue
-        started = time.perf_counter()
-        parser, embedder = parser or Parser(ocr_lang=["eng"]), embedder or Embedder()
-        document = parser.parse(path)
-        chunks = add(document, str(path.resolve()), sha256, embedder)
         print(f"indexed {path.name}: {len(chunks)} chunks in {time.perf_counter() - started:.1f} s")
         ids.append(document.id)
+    if failed:
+        raise RuntimeError(f"{len(failed)} of {len(paths)} files failed to index:\n" + "\n".join(failed))
     return ids
 
 
@@ -52,6 +60,14 @@ def add(document: Document, source: str, sha256: str, embedder: Embedder) -> lis
     return chunks
 
 
+def files_in(paths: list[Path]) -> list[Path]:
+    """The files named, and the files in the folders named (not their subfolders), without hidden ones (".DS_Store")."""
+    files = []
+    for path in paths:
+        files += sorted(file for file in path.iterdir() if file.is_file()) if path.is_dir() else [path]
+    return [file for file in files if not file.name.startswith(".")]
+
+
 def load_files(paths: list[Path]) -> tuple[list[Document], list[Chunk]]:
     """Index the files (nothing to do for those already stored), then read them back: documents and chunks, in order."""
     ids = index(paths)
@@ -59,12 +75,13 @@ def load_files(paths: list[Path]) -> tuple[list[Document], list[Chunk]]:
 
 
 if __name__ == "__main__":
-    named = [Path(argument) for argument in sys.argv[1:] if argument != "--remove"]
-    files = [file for path in named for file in (sorted(path.iterdir()) if path.is_dir() else [path])
-             if not file.name.startswith(".")]
+    files = files_in([Path(argument) for argument in sys.argv[1:] if argument != "--remove"])
     started = time.perf_counter()
     if "--remove" in sys.argv:
         print(f"removed {remove([str(file.resolve()) for file in files])} documents")
     else:
-        index(files)
+        try:
+            index(files)
+        except RuntimeError as error:
+            sys.exit(str(error))            # exit status 1; the other files are in the store
         print(f"{len(files)} files in the store, {time.perf_counter() - started:.1f} s")
