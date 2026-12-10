@@ -77,6 +77,12 @@ def test_a_line_break_inside_the_judges_reason_is_read():
     assert judge("The Tenant returns the deposit.", LEASE, FakeJudge(reply)) == (False, "The passage names\nthe Landlord.")
 
 
+def test_only_a_real_true_from_the_judge_counts_as_supported():
+    for supported in ('"false"', '"true"', '"no"', '1', 'null'):
+        reply = f'{{"supported": {supported}, "reason": "Unsure."}}'
+        assert judge("The Tenant returns the deposit.", LEASE, FakeJudge(reply)) == (False, "Unsure."), supported
+
+
 def test_each_cited_sentence_is_checked_against_all_the_passages_it_cites():
     chunks = {"c1": Chunk(id="c1", doc_id="d", start=0, end=9, page=1, heading="Rent", table_header="",
                           text="Rent is AZD 9."),

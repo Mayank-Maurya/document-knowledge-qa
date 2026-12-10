@@ -42,7 +42,8 @@ def judge(sentence: str, passage: str, model: Model = call_model) -> tuple[bool,
     # in about 150 calls, and taking everything up to the last "}" then failed). strict=False accepts a line break
     # inside the reason, which Haiku sometimes writes and strict JSON refuses.
     verdict, _ = json.JSONDecoder(strict=False).raw_decode(reply, reply.index("{"))
-    return verdict["supported"], verdict["reason"]
+    # Only a real true counts: "false" in quotes is a non-empty string, and Python would take it as true.
+    return verdict["supported"] is True, verdict["reason"]
 
 
 def check(sentence: str, passage: str, model: Model = call_model) -> Verdict:
