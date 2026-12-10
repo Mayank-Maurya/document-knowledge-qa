@@ -12,8 +12,6 @@ CREATE TABLE IF NOT EXISTS documents (
     pipeline    text NOT NULL,                  -- the code and model that made its chunks and vectors (store/index.py)
     text        text NOT NULL,                  -- the parsed text, which every chunk's start and end point into
     page_starts integer[] NOT NULL,             -- where each page starts in the text; a spreadsheet's sheets are pages
-    pages       integer NOT NULL,
-    tokens      integer NOT NULL,               -- an estimate of the whole document as sent: every passage with its headings
     indexed_at  timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS documents_sha256 ON documents (sha256);
