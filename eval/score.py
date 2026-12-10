@@ -27,16 +27,11 @@ from search.keyword import KeywordIndex
 from search.rerank import Reranker
 from search.vector import Embedder, VectorIndex
 from shapes import Chunk, Document, Hit
-from store.index import load_files
+from store.index import files_in, load_files
 
 EVAL = Path(__file__).parent
 SearchFn = Callable[[str, int], list[Hit]]      # (question, top_k) -> hits, best first
 Range = tuple[str, int, int]                    # (doc_id, start, end) of an answer in its document's text
-
-
-def document_paths(folder: Path = EVAL / "documents") -> list[Path]:
-    """The files in a documents folder, in name order, without hidden ones (".DS_Store")."""
-    return [path for path in sorted(folder.iterdir()) if not path.name.startswith(".")]
 
 
 def answer_range(document: Document, quote: str) -> Range:
@@ -135,7 +130,7 @@ def print_report(results: dict[str, tuple[dict, dict]], seconds: dict[str, float
 
 if __name__ == "__main__":
     started = time.perf_counter()
-    documents, chunks = load_files(document_paths())       # parses and embeds only files the store doesn't have
+    documents, chunks = load_files(files_in([EVAL / "documents"]))     # parses and embeds only files not stored yet
     questions = [question for question in load_questions(documents) if searchable(question)]
     print(f"{len(documents)} documents, {len(chunks)} chunks, {len(questions)} questions, follow-ups and worked-out "
           f"answers left out "

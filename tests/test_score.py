@@ -1,8 +1,9 @@
 import pytest
 
 from chunking.chunker import chunk_document
-from eval.score import answer_range, document_paths, load_questions, overlaps, score, searchable, sheet_range
+from eval.score import EVAL, answer_range, load_questions, overlaps, score, searchable, sheet_range
 from parsing.parser import Parser
+from store.index import files_in
 from shapes import Chunk, Document, Hit
 
 
@@ -90,7 +91,7 @@ def test_every_golden_answer_is_found_once_and_sits_inside_a_chunk():
     # If the parser or a document changes, this catches a golden answer that no longer matches the text,
     # or one that no chunk could ever return (in a heading line or a table's header row).
     parser = Parser(ocr_lang=["eng"])
-    documents = [parser.parse(path) for path in document_paths()]
+    documents = [parser.parse(path) for path in files_in([EVAL / "documents"])]
     questions = load_questions(documents)
     chunks = [chunk for document in documents for chunk in chunk_document(document)]
     assert len(questions) >= 40

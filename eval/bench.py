@@ -40,10 +40,10 @@ from answer.model import Model, call_model, first_json, usage
 from answer.tables import Tables
 from eval.answer_score import JUDGE_MODEL, MAX_GRADE_TOKENS, grade_answer
 from eval.diagnose import diagnose
-from eval.score import document_paths, load_questions
+from eval.score import load_questions
 from eval.trace import run_agent, save
 from store.db import source_files
-from store.index import load_files
+from store.index import files_in, load_files
 
 OURS = "ours"
 SEED = 23                 # the A/B coin flips: fixed, so the sheet and its key come out the same on every run
@@ -90,7 +90,7 @@ def run(questions_path: Path, folder: Path, out: Path, model: str | None = None)
     answers and runs the agent instead of WRITER_MODEL; the checker stays as it is."""
     if model:       # the agent, and its retry of an answer with wrong markers, ask for WRITER_MODEL by name
         agent.WRITER_MODEL = citations.WRITER_MODEL = model
-    documents, chunks = load_files(document_paths(folder))
+    documents, chunks = load_files(files_in([folder]))
     by_id, ids = {chunk.id: chunk for chunk in chunks}, [document.id for document in documents]
     search, tables = build_search(ids), Tables(source_files(ids), documents)
     questions = load_questions(documents, questions_path)

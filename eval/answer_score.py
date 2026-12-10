@@ -31,10 +31,10 @@ from answer.tables import Tables
 from answer.writer import is_refusal
 from eval.diagnose import cited_chunks, chunks_of, diagnose, gold_rank, ranges_found
 from eval.explain import mark
-from eval.score import document_paths, load_questions
+from eval.score import load_questions
 from eval.trace import RUNS, record_calls, run, run_agent, save
 from store.db import source_files
-from store.index import load_files
+from store.index import files_in, load_files
 
 JUDGE_MODEL = "anthropic/claude-haiku-5.5"    # grades the answers: cheap, and its own constant so it can be swapped
 MAX_GRADE_TOKENS = 3000       # Haiku 5.5 reasons before replying, and that counts too
@@ -232,7 +232,7 @@ if __name__ == "__main__":
 
     mode = "agent" if "--agent" in sys.argv else "no-rewrite" if "--no-rewrite" in sys.argv else "rewrite"
     selectors = [arg for arg in sys.argv[1:] if not arg.startswith("--")]
-    documents, chunks = load_files(document_paths())
+    documents, chunks = load_files(files_in([EVAL / "documents"]))
     by_id, names = {chunk.id: chunk for chunk in chunks}, {document.id: document.name for document in documents}
     questions = load_questions(documents)
     unknown = [selector for selector in selectors if not select(questions, [selector])]
