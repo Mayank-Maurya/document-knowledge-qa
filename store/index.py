@@ -10,19 +10,29 @@ must exist first: python -m store.db.
 import hashlib
 import sys
 import time
+from importlib.metadata import version
 from pathlib import Path
 
 from chunking.chunker import chunk_document
 from parsing.parser import Parser
-from search.vector import MODEL_NAME, Embedder
+from search.vector import Embedder
 from shapes import Chunk, Document
 from store.db import file_hash, find, load_chunks, load_documents, move, remove, save
 
 ROOT = Path(__file__).parent.parent
-# What makes a file's stored chunks and vectors: the parser's code, the chunker's code and the embedding model. Change
-# any of them and this hash changes, so every file is indexed again (tests/test_bench_set.py keys its cache this way).
-PIPELINE = hashlib.sha256((ROOT / "parsing" / "parser.py").read_bytes()
-                          + (ROOT / "chunking" / "chunker.py").read_bytes() + MODEL_NAME.encode()).hexdigest()[:16]
+# What makes a file's stored text, chunks and vectors: the parser and the Docling versions under it, the chunker,
+# Chunk.search_text in shapes.py (what is embedded), and the embedder in search/vector.py (its model, its "passage: "
+# prefix and max_length). A change to any of them changes the hash, and every file is indexed again.
+PIPELINE_FILES = ["parsing/parser.py", "chunking/chunker.py", "shapes.py", "search/vector.py"]
+DOCLING = ["docling", "docling-core", "docling-parse"]
+
+
+def pipeline(root: Path = ROOT) -> str:
+    code = b"".join((root / name).read_bytes() for name in PIPELINE_FILES)
+    return hashlib.sha256(code + "".join(version(package) for package in DOCLING).encode()).hexdigest()[:16]
+
+
+PIPELINE = pipeline()
 
 
 def index(paths: list[Path], parser: Parser | None = None, embedder: Embedder | None = None) -> list[str]:

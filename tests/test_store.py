@@ -1,4 +1,5 @@
 import re
+from importlib.metadata import version
 
 import pytest
 
@@ -8,7 +9,7 @@ from parsing.common import file_id
 from search.vector import Embedder
 from shapes import Document
 from store.db import connect, load_chunks, load_documents, remove, source_files
-from store.index import add, files_in, index
+from store.index import ROOT, add, files_in, index, pipeline
 
 LEDGER = """## Sheet: Clients
 
@@ -97,6 +98,22 @@ def test_a_file_with_no_chunks_is_stored_empty_and_skipped_the_next_time(store, 
     ids = index([path], parser, topics)
     assert index([path], parser, topics) == ids and parser.calls == 1
     assert load_documents(ids)[0].name == "blank.md" and load_chunks(ids) == []
+
+
+def test_the_pipeline_hash_changes_with_each_file_and_docling_version_that_shapes_the_vectors(tmp_path, monkeypatch):
+    names = ["parsing/parser.py", "chunking/chunker.py", "shapes.py", "search/vector.py"]
+    for name in names:
+        (tmp_path / name).parent.mkdir(exist_ok=True)
+        (tmp_path / name).write_bytes((ROOT / name).read_bytes())
+    before = pipeline(tmp_path)
+    for name in names:
+        original = (tmp_path / name).read_bytes()
+        (tmp_path / name).write_bytes(original + b"\n# changed")
+        assert pipeline(tmp_path) != before, name
+        (tmp_path / name).write_bytes(original)
+    for changed in ("docling", "docling-core", "docling-parse"):
+        monkeypatch.setattr("store.index.version", lambda package: "99.0" if package == changed else version(package))
+        assert pipeline(tmp_path) != before, changed
 
 
 def test_a_crash_while_replacing_a_file_leaves_the_earlier_version_whole(store, topics, tmp_path):
