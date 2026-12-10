@@ -1,6 +1,7 @@
 import pytest
 
 from search.rerank import Reranker
+from search.vector import Embedder
 from shapes import Chunk, Hit
 
 
@@ -36,3 +37,8 @@ def test_an_english_question_puts_the_arabic_answer_first(reranker):
 
 def test_nothing_to_rerank_gives_nothing(reranker):
     assert reranker.rerank("any question", []) == []
+
+
+def test_the_model_is_loaded_once_for_every_reranker_and_embedder():
+    assert Reranker(CHUNKS).model is Reranker([]).model
+    assert Embedder().model is Embedder().model

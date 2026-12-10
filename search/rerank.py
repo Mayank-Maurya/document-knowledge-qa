@@ -1,5 +1,6 @@
 import sys
 import time
+from functools import cache
 from pathlib import Path
 
 import torch
@@ -15,13 +16,19 @@ from store.index import load_files
 MODEL_NAME = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
 
 
+@cache
+def load_model() -> tuple:
+    """The tokenizer and the model, loaded once per process: every search shares them."""
+    model = AutoModelForSequenceClassification.from_pretrained(MODEL_NAME).eval()
+    return AutoTokenizer.from_pretrained(MODEL_NAME), model
+
+
 class Reranker:
     """Reads the question and each passage together and scores how well the passage answers it."""
 
     def __init__(self, chunks: list[Chunk]):
         self.by_id = {chunk.id: chunk for chunk in chunks}
-        self.tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-        self.model = AutoModelForSequenceClassification.from_pretrained(MODEL_NAME).eval()
+        self.tokenizer, self.model = load_model()
 
     def rerank(self, question: str, hits: list[Hit]) -> list[Hit]:
         """The same hits, re-ordered by the cross-encoder's score, ranks renumbered from 1."""

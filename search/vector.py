@@ -1,4 +1,5 @@
 import sys
+from functools import cache
 from pathlib import Path
 
 import numpy as np
@@ -12,12 +13,17 @@ from store.db import as_vector, connect
 MODEL_NAME = "intfloat/multilingual-e5-small"
 
 
+@cache
+def load_model() -> tuple:
+    """The tokenizer and the model, loaded once per process: every search and index shares them."""
+    return AutoTokenizer.from_pretrained(MODEL_NAME), AutoModel.from_pretrained(MODEL_NAME).eval()
+
+
 class Embedder:
     """Turns texts into vectors: one row of 384 numbers per text, each row of length 1."""
 
     def __init__(self):
-        self.tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-        self.model = AutoModel.from_pretrained(MODEL_NAME).eval()
+        self.tokenizer, self.model = load_model()
 
     def embed(self, texts: list[str], batch_size: int = 32) -> np.ndarray:
         """Run the model over the texts in batches and average each text's word vectors into one vector."""
