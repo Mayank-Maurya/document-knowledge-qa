@@ -1,0 +1,7529 @@
+{
+ "date": "2026-12-10",
+ "ways": {
+  "1": {
+   "way": "one call per question, whole document",
+   "model": "anthropic/claude-haiku-5.5",
+   "seconds": 270.22768479119986,
+   "spent": {
+    "answer": {
+     "calls": 100,
+     "prompt_tokens": 3510770,
+     "completion_tokens": 10779,
+     "cost": 0.9671976999999998,
+     "seconds": 157.54989574756473
+    },
+    "check": {
+     "calls": 87,
+     "prompt_tokens": 31871,
+     "completion_tokens": 6879,
+     "cost": 0.0066265999999998325,
+     "seconds": 112.60463104723021
+    }
+   },
+   "cells": [
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "rent",
+     "value": "NVD 202,000 a year",
+     "condition": "payable yearly in advance on each anniversary of the start of the Term, without any deduction or set-off",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       112,
+       394
+      ],
+      [
+       1741,
+       1921
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 202,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "rent_frequency",
+     "value": "yearly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1741,
+       1921
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "yearly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "start",
+     "value": "1 April 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1727
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 April 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "end",
+     "value": "31 March 2035",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1727
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 March 2035",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "deposit",
+     "value": "NVD 50,500",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1947,
+       2167
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 50,500",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "Only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3777,
+       3937
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 April 2031, by at least 12 months' written notice to the Landlord, and only if the Tenant has paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5572,
+       5738
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "break_notice",
+     "value": "At least 12 months' written notice",
+     "condition": "Only to end the Lease on 1 April 2031, and only if the Tenant has paid all the Rent due by that date. The notice must be delivered by hand or sent by recorded delivery, since email is not valid.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5572,
+       5738
+      ],
+      [
+       6351,
+       6747
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "12 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3956,
+       4134
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "use",
+     "value": "offices",
+     "condition": "only for offices, and for no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2180,
+       2257
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "office",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "rent",
+     "value": "NVD 872,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       114,
+       429
+      ],
+      [
+       1773,
+       1949
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 872,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "rent_frequency",
+     "value": "quarterly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1949
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "quarterly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "start",
+     "value": "1 June 2026",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1704,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 June 2026",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "end",
+     "value": "31 May 2036",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1704,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 May 2036",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "deposit",
+     "value": "NVD 218,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1975,
+       2196
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 218,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "sublet",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3811,
+       3910
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5521,
+       5590
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3929,
+       4107
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "use",
+     "value": "a restaurant",
+     "condition": "only for a restaurant, and for no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2209,
+       2291
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "restaurant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "rent",
+     "value": "NVD 729,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       119,
+       420
+      ],
+      [
+       1767,
+       1934
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 729,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1767,
+       1934
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "start",
+     "value": "1 April 2026",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1695,
+       1753
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 April 2026",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "end",
+     "value": "31 March 2031",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1695,
+       1753
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 March 2031",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "deposit",
+     "value": null,
+     "condition": "",
+     "answer_type": "amount",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "sublet",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 April 2029, by giving the Landlord at least 3 months' written notice, and only as long as the Tenant has paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5189,
+       5354
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "break_notice",
+     "value": "at least 3 months' written notice",
+     "condition": "Only if the Tenant has paid all the Rent due by 1 April 2029, the break date. The notice ends the Lease on that date, not at the end of the Term.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5189,
+       5354
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "3 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "insurer",
+     "value": "the landlord",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3573,
+       3753
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the landlord",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "use",
+     "value": "the storage and distribution of goods",
+     "condition": "only that purpose; no other purpose is permitted",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       1947,
+       2054
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "storage",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "rent",
+     "value": "NVD 737,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       116,
+       416
+      ],
+      [
+       1769,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 737,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "rent_frequency",
+     "value": "quarterly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1769,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "quarterly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "start",
+     "value": "1 October 2027",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1691,
+       1755
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 October 2027",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "end",
+     "value": "30 September 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1691,
+       1755
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "30 September 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "deposit",
+     "value": "NVD 184,250",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1971,
+       2192
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 184,250",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "Only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3811,
+       3971
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5582,
+       5651
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3990,
+       4168
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "use",
+     "value": "only for a medical clinic",
+     "condition": "and for no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2205,
+       2291
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "clinic",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "rent",
+     "value": "NVD 382,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       120,
+       430
+      ],
+      [
+       1777,
+       1944
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 382,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "payable monthly in advance on the first day of each month, without any deduction or set-off",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1777,
+       1944
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "start",
+     "value": "1 April 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1705,
+       1763
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 April 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "end",
+     "value": "31 March 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1705,
+       1763
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 March 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "deposit",
+     "value": "NVD 95,500",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1970,
+       2190
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 95,500",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "sublet",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3824,
+       3923
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 April 2028, by giving the Landlord at least 9 months' written notice, and only if the Tenant has paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5560,
+       5725
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "needs review",
+     "citations": [],
+     "reason": "\"At least 9 months' written notice, Only if the Tenant has paid all the Rent due by 1 April 2028, the break date. The notice ends the Lease on that date, not at the end of the Term on 31 March 2030.\": not in the passage: 31, 2030",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "9 month",
+     "grade": "needs review"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "insurer",
+     "value": "the landlord",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3942,
+       4122
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the landlord",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "use",
+     "value": "a retail shop selling furniture",
+     "condition": "only; no other purpose is permitted",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2203,
+       2304
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "furniture",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "rent",
+     "value": "NVD 770,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1940
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 770,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "payable monthly in advance on the first day of each month, without any deduction or set-off",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1940
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "start",
+     "value": "1 January 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1696,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 January 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "end",
+     "value": "31 December 2029",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1696,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 December 2029",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "deposit",
+     "value": null,
+     "condition": "",
+     "answer_type": "amount",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "sublet",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5148,
+       5217
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3558,
+       3736
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "use",
+     "value": "a fitness studio, and for no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       1953,
+       2039
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "fitness",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "rent",
+     "value": "NVD 847,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       110,
+       394
+      ],
+      [
+       1739,
+       1906
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 847,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1739,
+       1906
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "start",
+     "value": "1 July 2027",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1725
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 July 2027",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "end",
+     "value": "30 June 2032",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1725
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "30 June 2032",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "deposit",
+     "value": "NVD 211,750",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1932,
+       2153
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 211,750",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "Only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3772,
+       3932
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 July 2030, by giving the Landlord at least 6 months' written notice, and only if the Tenant has paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5567,
+       5731
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "break_notice",
+     "value": "at least 6 months' written notice",
+     "condition": "Only if the Tenant has paid all the Rent due by 1 July 2030, the break date",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5567,
+       5731
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "6 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3951,
+       4129
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "use",
+     "value": "a dental surgery",
+     "condition": "only; no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2166,
+       2252
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "dental",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "rent",
+     "value": "NVD 564,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1738,
+       1914
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 564,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "rent_frequency",
+     "value": null,
+     "condition": "",
+     "answer_type": "choice",
+     "status": "unclear",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "unclear",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "start",
+     "value": "1 July 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1668,
+       1724
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 July 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "end",
+     "value": "30 June 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1668,
+       1724
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "30 June 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "deposit",
+     "value": "NVD 141,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1940,
+       2161
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 141,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "sublet",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3784,
+       3883
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5494,
+       5563
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3902,
+       4080
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "use",
+     "value": "a bakery with a café",
+     "condition": "only; no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2174,
+       2264
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "bakery",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "rent",
+     "value": "NVD 624,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       113,
+       408
+      ],
+      [
+       1753,
+       1929
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 624,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "rent_frequency",
+     "value": "quarterly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1753,
+       1929
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "quarterly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "start",
+     "value": "1 July 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1683,
+       1739
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 July 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "end",
+     "value": "30 June 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1683,
+       1739
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "30 June 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "deposit",
+     "value": null,
+     "condition": "",
+     "answer_type": "amount",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "sublet",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 July 2028, by giving the Landlord at least 6 months' written notice, and only if the Tenant has paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5174,
+       5338
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "break_notice",
+     "value": "At least 6 months' written notice",
+     "condition": "Only to end the Lease on 1 July 2028, and only if the Tenant has paid all the Rent due by that date. Notice must be in writing, delivered by hand or sent by recorded delivery; email is not valid.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5174,
+       5338
+      ],
+      [
+       5951,
+       6347
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "6 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "insurer",
+     "value": "the landlord",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3558,
+       3738
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the landlord",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "use",
+     "value": "only a print and design workshop",
+     "condition": "and for no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       1942,
+       2039
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "print",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "rent",
+     "value": "NVD 153,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       119,
+       426
+      ],
+      [
+       1778,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 153,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1778,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "start",
+     "value": "1 September 2026",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1701,
+       1764
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 September 2026",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "end",
+     "value": "31 August 2029",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1701,
+       1764
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 August 2029",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "deposit",
+     "value": "NVD 38,250",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1971,
+       2191
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 38,250",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "Only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3827,
+       3987
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5598,
+       5667
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       4006,
+       4184
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "use",
+     "value": "offices and research laboratories",
+     "condition": "only; no other purpose is permitted",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2204,
+       2307
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "laborator",
+     "grade": "right"
+    }
+   ]
+  },
+  "2": {
+   "way": "one call per document, whole document",
+   "model": "anthropic/claude-haiku-5.5",
+   "seconds": 149.36425608303398,
+   "spent": {
+    "answer": {
+     "calls": 10,
+     "prompt_tokens": 353219,
+     "completion_tokens": 7617,
+     "cost": 0.10120919999999989,
+     "seconds": 39.137398874852806
+    },
+    "check": {
+     "calls": 88,
+     "prompt_tokens": 31178,
+     "completion_tokens": 7492,
+     "cost": 0.006863799999999642,
+     "seconds": 110.17836703592911
+    }
+   },
+   "cells": [
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "rent",
+     "value": "NVD 202,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       112,
+       394
+      ],
+      [
+       1741,
+       1921
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 202,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "rent_frequency",
+     "value": "yearly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1741,
+       1921
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "yearly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "start",
+     "value": "1 April 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1727
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 April 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "end",
+     "value": "31 March 2035",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1727
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 March 2035",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "deposit",
+     "value": "NVD 50,500",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1947,
+       2167
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 50,500",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "Only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3777,
+       3937
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "break",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "needs review",
+     "citations": [],
+     "reason": "\"Yes, Only on 1 April 2031, and only if the Tenant has paid all the Rent due by that date.\": The sentence omits the passage's condition that the Tenant must give at least 12 months' written notice before ending the lease on 1 April 2031.",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "needs review"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "break_notice",
+     "value": "at least 12 months' written notice",
+     "condition": "Applies to the break on 1 April 2031; the Tenant must have paid all Rent due by that date.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5572,
+       5738
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "12 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3956,
+       4134
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "use",
+     "value": "offices only",
+     "condition": "No other purpose is permitted.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2180,
+       2257
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "office",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "rent",
+     "value": "NVD 872,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1949
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 872,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "rent_frequency",
+     "value": "quarterly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1949
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "quarterly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "start",
+     "value": "1 June 2026",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1704,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 June 2026",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "end",
+     "value": "31 May 2036",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1704,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 May 2036",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "deposit",
+     "value": "NVD 218,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1975,
+       2196
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 218,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "sublet",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3811,
+       3910
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5521,
+       5590
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "The tenant must insure the Building against the Insured Risks for its full rebuilding cost, with a reputable insurer.",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3929,
+       4107
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "use",
+     "value": "a restaurant, and for no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2209,
+       2291
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "restaurant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "rent",
+     "value": "NVD 729,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1767,
+       1934
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 729,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "Payable monthly in advance on the first day of each month, without any deduction or set-off.",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1767,
+       1934
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "start",
+     "value": "1 April 2026",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1695,
+       1753
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 April 2026",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "end",
+     "value": "31 March 2031",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1695,
+       1753
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 March 2031",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "deposit",
+     "value": null,
+     "condition": "",
+     "answer_type": "amount",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "sublet",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 April 2029, by giving at least 3 months' written notice, and only if the Tenant has paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5189,
+       5354
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "break_notice",
+     "value": "At least 3 months' written notice",
+     "condition": "Notice applies to ending the Lease on 1 April 2029, and the Tenant must have paid all Rent due by that date.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5189,
+       5354
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "3 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "insurer",
+     "value": "the landlord",
+     "condition": "The Landlord must insure the Building against the Insured Risks for its full rebuilding cost.",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3573,
+       3753
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the landlord",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "use",
+     "value": "storage and distribution of goods, and for no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       1947,
+       2054
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "storage",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "rent",
+     "value": "NVD 737,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       116,
+       416
+      ],
+      [
+       1769,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 737,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "rent_frequency",
+     "value": "quarterly",
+     "condition": "payable by equal payments quarterly in advance on the Quarter Days, without any deduction or set-off",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1769,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "quarterly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "start",
+     "value": "1 October 2027",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1691,
+       1755
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 October 2027",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "end",
+     "value": "30 September 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1691,
+       1755
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "30 September 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "deposit",
+     "value": "NVD 184,250",
+     "condition": "returnable less any sum the Tenant owes, within two months after the end of the Term",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1971,
+       2192
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 184,250",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3811,
+       3971
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5582,
+       5651
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "the Tenant must insure the Building against the Insured Risks for its full rebuilding cost, with a reputable insurer",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3990,
+       4168
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "use",
+     "value": "only a medical clinic",
+     "condition": "for no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2205,
+       2291
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "clinic",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "rent",
+     "value": "NVD 382,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1777,
+       1944
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 382,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "payable monthly in advance on the first day of each month, without any deduction or set-off",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1777,
+       1944
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "start",
+     "value": "1 April 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1705,
+       1763
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 April 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "end",
+     "value": "31 March 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1705,
+       1763
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 March 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "deposit",
+     "value": "NVD 95,500",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1970,
+       2190
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 95,500",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "sublet",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3824,
+       3923
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "break",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "needs review",
+     "citations": [],
+     "reason": "\"Yes, only on 1 April 2028, and only if the tenant has paid all the Rent due by that date\": The sentence omits the passage's condition that the tenant must give the Landlord at least 9 months' written notice to end the lease on 1 April 2028.",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "needs review"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "needs review",
+     "citations": [],
+     "reason": "\"at least 9 months' written notice, given on 1 April 2028 break date; notice must be in writing and delivered by hand or recorded delivery\": The sentence omits the passage's condition that the tenant must have paid all Rent due by the break date, and its phrase 'given on 1 April 2028' misstates timing, since 1 April 2028 is the break date the notice ends the lease on, not the date notice is given.",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "9 month",
+     "grade": "needs review"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "insurer",
+     "value": "the landlord",
+     "condition": "for the Building against the Insured Risks, at its full rebuilding cost",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3942,
+       4122
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the landlord",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "use",
+     "value": "a retail shop selling furniture",
+     "condition": "only that use, and no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2203,
+       2304
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "furniture",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "rent",
+     "value": "NVD 770,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1940
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 770,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1940
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "start",
+     "value": "1 January 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1696,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 January 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "end",
+     "value": "31 December 2029",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1696,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 December 2029",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "deposit",
+     "value": null,
+     "condition": "",
+     "answer_type": "amount",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "sublet",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5148,
+       5217
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3558,
+       3736
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "use",
+     "value": "a fitness studio, and for no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       1953,
+       2039
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "fitness",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "rent",
+     "value": "NVD 847,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1739,
+       1906
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 847,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "Payable monthly in advance on the first day of each month, without deduction or set-off.",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1739,
+       1906
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "start",
+     "value": "1 July 2027",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1725
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 July 2027",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "end",
+     "value": "30 June 2032",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1725
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "30 June 2032",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "deposit",
+     "value": "NVD 211,750",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1932,
+       2153
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 211,750",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "Only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3772,
+       3932
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "break",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "needs review",
+     "citations": [],
+     "reason": "\"Yes, Only on 1 July 2030, and only if the Tenant has paid all the Rent due by that date.\": The sentence omits the condition that the Tenant must give the Landlord at least 6 months' written notice before ending the lease on 1 July 2030.",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "needs review"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "break_notice",
+     "value": "At least 6 months' written notice",
+     "condition": "Must be given to the Landlord in writing; the Tenant must also have paid all Rent due by the break date.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5567,
+       5731
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "6 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "The policy must be with a reputable insurer for the Building's full rebuilding cost, and produced to the other party on request.",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3951,
+       4129
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "use",
+     "value": "A dental surgery only",
+     "condition": "No other purpose is permitted.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2166,
+       2252
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "dental",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "rent",
+     "value": "NVD 564,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1738,
+       1914
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 564,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "rent_frequency",
+     "value": null,
+     "condition": "",
+     "answer_type": "choice",
+     "status": "unclear",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "unclear",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "start",
+     "value": "1 July 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1668,
+       1724
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 July 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "end",
+     "value": "30 June 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1668,
+       1724
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "30 June 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "deposit",
+     "value": "NVD 141,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1940,
+       2161
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 141,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "sublet",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3784,
+       3883
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5494,
+       5563
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "The insurance must be for the Building's full rebuilding cost, with a reputable insurer.",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3902,
+       4080
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "use",
+     "value": "a bakery with a café, and for no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2174,
+       2264
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "bakery",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "rent",
+     "value": "NVD 624,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1753,
+       1929
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 624,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "rent_frequency",
+     "value": "quarterly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1753,
+       1929
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "quarterly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "start",
+     "value": "1 July 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1683,
+       1739
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 July 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "end",
+     "value": "30 June 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1683,
+       1739
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "30 June 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "deposit",
+     "value": null,
+     "condition": "",
+     "answer_type": "amount",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "sublet",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "break",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "needs review",
+     "citations": [],
+     "reason": "\"Yes, Only on 1 July 2028, and only if the Tenant has paid all the Rent due by that date.\": The sentence leaves out the passage's condition that the tenant must give at least 6 months' written notice, while its 'only if' wording implies the rent condition is the only one.",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "needs review"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "break_notice",
+     "value": "at least 6 months' written notice",
+     "condition": "Notice must be given to end the lease on 1 July 2028, and the Tenant must have paid all Rent due by that date.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5174,
+       5338
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "6 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "insurer",
+     "value": "the landlord",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3558,
+       3738
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the landlord",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "use",
+     "value": "only for a print and design workshop",
+     "condition": "No other purpose is permitted.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       1942,
+       2039
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "print",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "rent",
+     "value": "NVD 153,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1778,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 153,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "payable monthly in advance on the first day of each month, without any deduction or set-off",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1778,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "start",
+     "value": "1 September 2026",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1701,
+       1764
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 September 2026",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "end",
+     "value": "31 August 2029",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1701,
+       1764
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 August 2029",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "deposit",
+     "value": "NVD 38,250",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1971,
+       2191
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 38,250",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3827,
+       3987
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5598,
+       5667
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "the Tenant must insure the Building against the Insured Risks for its full rebuilding cost, with a reputable insurer",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       4006,
+       4184
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "use",
+     "value": "offices and research laboratories only",
+     "condition": "for no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2204,
+       2307
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "laborator",
+     "grade": "right"
+    }
+   ]
+  },
+  "3": {
+   "way": "one call per question, passages found in the document",
+   "model": "anthropic/claude-haiku-5.5",
+   "seconds": 415.45601720781997,
+   "spent": {
+    "answer": {
+     "calls": 100,
+     "prompt_tokens": 513376,
+     "completion_tokens": 9257,
+     "cost": 0.05596610000000003,
+     "seconds": 133.25991561822593
+    },
+    "check": {
+     "calls": 88,
+     "prompt_tokens": 32853,
+     "completion_tokens": 7518,
+     "cost": 0.007044300000000005,
+     "seconds": 112.35919753741473
+    }
+   },
+   "cells": [
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "rent",
+     "value": "NVD 202,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1741,
+       1921
+      ],
+      [
+       112,
+       394
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 202,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "rent_frequency",
+     "value": "yearly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1741,
+       1921
+      ],
+      [
+       112,
+       394
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "yearly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "start",
+     "value": "1 April 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1727
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 April 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "end",
+     "value": "31 March 2035",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1727
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 March 2035",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "deposit",
+     "value": "NVD 50,500",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1947,
+       2167
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 50,500",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3777,
+       3937
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 April 2031, by giving the Landlord at least 12 months' written notice, and only if all Rent due by that date has been paid.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5572,
+       5738
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "break_notice",
+     "value": "at least 12 months' written notice",
+     "condition": "The Tenant may end the Lease on 1 April 2031 only if it has paid all the Rent due by that date.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5572,
+       5738
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "12 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "for its full rebuilding cost, with a reputable insurer, and must produce the policy to the other party on request",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3956,
+       4134
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "use",
+     "value": "only for offices, and for no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2180,
+       2257
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "office",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "rent",
+     "value": "NVD 872,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1949
+      ],
+      [
+       114,
+       429
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 872,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "rent_frequency",
+     "value": "quarterly",
+     "condition": "payable by equal payments quarterly in advance on the Quarter Days, without any deduction or set-off",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1949
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "quarterly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "start",
+     "value": "1 June 2026",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1704,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 June 2026",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "end",
+     "value": "31 May 2036",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1704,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 May 2036",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "deposit",
+     "value": "NVD 218,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1975,
+       2196
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 218,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "sublet",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3811,
+       3910
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5521,
+       5590
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "Insurance must be for the Building's full rebuilding cost, with a reputable insurer, and the policy must be produced to the other party on request.",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3929,
+       4107
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "use",
+     "value": "only for a restaurant, and for no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2209,
+       2291
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "restaurant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "rent",
+     "value": "NVD 729,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1767,
+       1934
+      ],
+      [
+       119,
+       420
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 729,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1767,
+       1934
+      ],
+      [
+       119,
+       420
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "start",
+     "value": "1 April 2026",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1695,
+       1753
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 April 2026",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "end",
+     "value": "31 March 2031",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1695,
+       1753
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 March 2031",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "deposit",
+     "value": null,
+     "condition": "",
+     "answer_type": "amount",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "sublet",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 April 2029, by giving the Landlord at least 3 months' written notice, and only if the Tenant has paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5189,
+       5354
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "break_notice",
+     "value": "at least 3 months' written notice",
+     "condition": "The Tenant may end the Lease on 1 April 2029 only if it has paid all the Rent due by that date.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5189,
+       5354
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "3 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "insurer",
+     "value": "the landlord",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3573,
+       3753
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the landlord",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "use",
+     "value": "the storage and distribution of goods",
+     "condition": "only; no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       1947,
+       2054
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "storage",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "rent",
+     "value": "NVD 737,000 a year",
+     "condition": "payable by equal payments quarterly in advance on the Quarter Days, without any deduction or set-off",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1769,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 737,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "rent_frequency",
+     "value": "quarterly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1769,
+       1945
+      ],
+      [
+       116,
+       416
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "quarterly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "start",
+     "value": "1 October 2027",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1691,
+       1755
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 October 2027",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "end",
+     "value": "30 September 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1691,
+       1755
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "30 September 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "deposit",
+     "value": "NVD 184,250",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1971,
+       2192
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 184,250",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3811,
+       3971
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5582,
+       5651
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "wrong non-answer"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "for its full rebuilding cost, with a reputable insurer, and must produce the policy to the other party on request",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3990,
+       4168
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "use",
+     "value": "only for a medical clinic",
+     "condition": "for no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2205,
+       2291
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "clinic",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "rent",
+     "value": "NVD 382,000 a year",
+     "condition": "payable monthly in advance on the first day of each month, without any deduction or set-off",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1777,
+       1944
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 382,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1777,
+       1944
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "start",
+     "value": "1 April 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1705,
+       1763
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 April 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "end",
+     "value": "31 March 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1705,
+       1763
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 March 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "deposit",
+     "value": "NVD 95,500",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1970,
+       2190
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 95,500",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "sublet",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3824,
+       3923
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 April 2028, by giving the Landlord at least 9 months' written notice, and only if the Tenant has paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5560,
+       5725
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "break_notice",
+     "value": "at least 9 months' written notice",
+     "condition": "Only if the Tenant has paid all the Rent due by 1 April 2028, the break date, and the break may be exercised to end the Lease on 1 April 2028.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5560,
+       5725
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "9 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "insurer",
+     "value": "the landlord",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3942,
+       4122
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the landlord",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "use",
+     "value": "a retail shop selling furniture",
+     "condition": "for no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2203,
+       2304
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "furniture",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "rent",
+     "value": "NVD 770,000 a year",
+     "condition": "payable monthly in advance on the first day of each month, without any deduction or set-off",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1940
+      ],
+      [
+       118,
+       421
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 770,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1940
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "start",
+     "value": "1 January 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1696,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 January 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "end",
+     "value": "31 December 2029",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1696,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 December 2029",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "deposit",
+     "value": null,
+     "condition": "",
+     "answer_type": "amount",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "sublet",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5148,
+       5217
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "for its full rebuilding cost, with a reputable insurer, and must produce the policy to the other party on request",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3558,
+       3736
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "use",
+     "value": "a fitness studio, and for no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       1953,
+       2039
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "fitness",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "rent",
+     "value": "NVD 847,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1739,
+       1906
+      ],
+      [
+       110,
+       394
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 847,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1739,
+       1906
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "start",
+     "value": "1 July 2027",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1725
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 July 2027",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "end",
+     "value": "30 June 2032",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1725
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "30 June 2032",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "deposit",
+     "value": "NVD 211,750",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1932,
+       2153
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 211,750",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "Only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3772,
+       3932
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 July 2030, by giving the Landlord at least 6 months' written notice, and only if the Tenant has paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5567,
+       5731
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "break_notice",
+     "value": "At least 6 months' written notice",
+     "condition": "Only if the Tenant has paid all the Rent due by 1 July 2030, the date on which the Tenant may end the Lease",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5567,
+       5731
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "6 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3951,
+       4129
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "use",
+     "value": "only for a dental surgery, and for no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2166,
+       2252
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "dental",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "rent",
+     "value": "NVD 564,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1738,
+       1914
+      ],
+      [
+       107,
+       393
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 564,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "rent_frequency",
+     "value": null,
+     "condition": "",
+     "answer_type": "choice",
+     "status": "unclear",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "unclear",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "start",
+     "value": "1 July 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1668,
+       1724
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 July 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "end",
+     "value": "30 June 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1668,
+       1724
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "30 June 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "deposit",
+     "value": "NVD 141,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1940,
+       2161
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 141,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "sublet",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3784,
+       3883
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5494,
+       5563
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "for its full rebuilding cost, with a reputable insurer, and must produce the policy to the other party on request",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3902,
+       4080
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "use",
+     "value": "only for a bakery with a café, and for no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2174,
+       2264
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "bakery",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "rent",
+     "value": "NVD 624,000 a year",
+     "condition": "payable by equal payments quarterly in advance on the Quarter Days, without any deduction or set-off",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1753,
+       1929
+      ],
+      [
+       113,
+       408
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 624,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "rent_frequency",
+     "value": "quarterly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1753,
+       1929
+      ],
+      [
+       113,
+       408
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "quarterly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "start",
+     "value": "1 July 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1683,
+       1739
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 July 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "end",
+     "value": "30 June 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1683,
+       1739
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "30 June 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "deposit",
+     "value": null,
+     "condition": "",
+     "answer_type": "amount",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "sublet",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 July 2028, by giving the Landlord at least 6 months' written notice, and only if the Tenant has paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5174,
+       5338
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "break_notice",
+     "value": "at least 6 months' written notice",
+     "condition": "The Tenant may end the Lease on 1 July 2028 only if it has paid all the Rent due by that date.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5174,
+       5338
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "6 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "insurer",
+     "value": "the landlord",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3558,
+       3738
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the landlord",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "use",
+     "value": "only a print and design workshop",
+     "condition": "for no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       1942,
+       2039
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "print",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "rent",
+     "value": "NVD 153,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1778,
+       1945
+      ],
+      [
+       119,
+       426
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 153,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1778,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "start",
+     "value": "1 September 2026",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1701,
+       1764
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "1 September 2026",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "end",
+     "value": "31 August 2029",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1701,
+       1764
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "31 August 2029",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "deposit",
+     "value": "NVD 38,250",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1971,
+       2191
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "NVD 38,250",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "Only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3827,
+       3987
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5598,
+       5667
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       4006,
+       4184
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "use",
+     "value": "offices and research laboratories",
+     "condition": "only; no other purpose",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2204,
+       2307
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-haiku-5.5",
+     "expected": "laborator",
+     "grade": "right"
+    }
+   ]
+  },
+  "2-sonnet": {
+   "way": "one call per document, whole document (Sonnet 5.5)",
+   "model": "anthropic/claude-sonnet-5.5",
+   "seconds": 145.01725250016898,
+   "spent": {
+    "answer": {
+     "calls": 10,
+     "prompt_tokens": 353219,
+     "completion_tokens": 5070,
+     "cost": 0.7571380000000001,
+     "seconds": 38.37663108063862
+    },
+    "check": {
+     "calls": 88,
+     "prompt_tokens": 30995,
+     "completion_tokens": 8062,
+     "cost": 0.007130499999999998,
+     "seconds": 106.60393757931888
+    }
+   },
+   "cells": [
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "rent",
+     "value": "NVD 202,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1741,
+       1921
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 202,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "rent_frequency",
+     "value": "yearly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1741,
+       1921
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "yearly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "start",
+     "value": "1 April 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1727
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "1 April 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "end",
+     "value": "31 March 2035",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1727
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "31 March 2035",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "deposit",
+     "value": "NVD 50,500",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1947,
+       2167
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 50,500",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "Only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3777,
+       3937
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "The Tenant may end the Lease on 1 April 2031 only, with at least 12 months' written notice, and only if it has paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5572,
+       5738
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "break_notice",
+     "value": "at least 12 months' written notice",
+     "condition": "The Tenant must have paid all the Rent due by 1 April 2031, the date on which the Lease may be ended.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5572,
+       5738
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "12 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3956,
+       4134
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_01.md",
+     "doc_id": "lease-01",
+     "question_id": "use",
+     "value": "offices only",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2180,
+       2257
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "office",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "rent",
+     "value": "NVD 872,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1949
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 872,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "rent_frequency",
+     "value": "quarterly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1949
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "quarterly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "start",
+     "value": "1 June 2026",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1704,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "1 June 2026",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "end",
+     "value": "31 May 2036",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1704,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "31 May 2036",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "deposit",
+     "value": "NVD 218,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1975,
+       2196
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 218,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "sublet",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3811,
+       3910
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5521,
+       5590
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3929,
+       4107
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_02.md",
+     "doc_id": "lease-02",
+     "question_id": "use",
+     "value": "only for a restaurant",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2209,
+       2291
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "restaurant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "rent",
+     "value": "NVD 729,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1767,
+       1934
+      ],
+      [
+       119,
+       420
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 729,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "payable monthly in advance on the first day of each month",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1767,
+       1934
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "start",
+     "value": "1 April 2026",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1695,
+       1753
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "1 April 2026",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "end",
+     "value": "31 March 2031",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1695,
+       1753
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "31 March 2031",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "deposit",
+     "value": null,
+     "condition": "",
+     "answer_type": "amount",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "sublet",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "break",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "needs review",
+     "citations": [],
+     "reason": "\"Yes, Only on 1 April 2029, and only if the Tenant has paid all the Rent due by that date\": The passage also requires at least 3 months' written notice to end the lease, a condition the sentence leaves out.",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "Yes",
+     "grade": "needs review"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "needs review",
+     "citations": [],
+     "reason": "\"at least 3 months' written notice\": The passage gives the 3-month notice only for ending the lease on 1 April 2029 and only if the Tenant has paid all Rent due, and the sentence omits both conditions.",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "3 month",
+     "grade": "needs review"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "insurer",
+     "value": "the landlord",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3573,
+       3753
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "the landlord",
+     "grade": "right"
+    },
+    {
+     "document": "lease_03.md",
+     "doc_id": "lease-03",
+     "question_id": "use",
+     "value": "the storage and distribution of goods, and no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       1947,
+       2054
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "storage",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "rent",
+     "value": "NVD 737,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1769,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 737,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "rent_frequency",
+     "value": "quarterly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1769,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "quarterly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "start",
+     "value": "1 October 2027",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1691,
+       1755
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "1 October 2027",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "end",
+     "value": "30 September 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1691,
+       1755
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "30 September 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "deposit",
+     "value": "NVD 184,250",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1971,
+       2192
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 184,250",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3811,
+       3971
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5582,
+       5651
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3990,
+       4168
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_04.md",
+     "doc_id": "lease-04",
+     "question_id": "use",
+     "value": "a medical clinic, and no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2205,
+       2291
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "clinic",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "rent",
+     "value": "NVD 382,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1777,
+       1944
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 382,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "payable monthly in advance on the first day of each month",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1777,
+       1944
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "start",
+     "value": "1 April 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1705,
+       1763
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "1 April 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "end",
+     "value": "31 March 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1705,
+       1763
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "31 March 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "deposit",
+     "value": "NVD 95,500",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1970,
+       2190
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 95,500",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "sublet",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3824,
+       3923
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 April 2028, by at least 9 months' written notice, and only if the Tenant has paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5560,
+       5725
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "break_notice",
+     "value": "at least 9 months' written notice",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5560,
+       5725
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "9 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "insurer",
+     "value": "the landlord",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3942,
+       4122
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "the landlord",
+     "grade": "right"
+    },
+    {
+     "document": "lease_05.md",
+     "doc_id": "lease-05",
+     "question_id": "use",
+     "value": "a retail shop selling furniture, and no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2203,
+       2304
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "furniture",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "rent",
+     "value": "NVD 770,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1940
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 770,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "payable monthly in advance on the first day of each month",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1773,
+       1940
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "start",
+     "value": "1 January 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1696,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "1 January 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "end",
+     "value": "31 December 2029",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1696,
+       1759
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "31 December 2029",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "deposit",
+     "value": null,
+     "condition": "",
+     "answer_type": "amount",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "sublet",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5148,
+       5217
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3558,
+       3736
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_06.md",
+     "doc_id": "lease-06",
+     "question_id": "use",
+     "value": "a fitness studio only",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       1953,
+       2039
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "fitness",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "rent",
+     "value": "NVD 847,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       110,
+       394
+      ],
+      [
+       1739,
+       1906
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 847,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1739,
+       1906
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "start",
+     "value": "1 July 2027",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1725
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "1 July 2027",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "end",
+     "value": "30 June 2032",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1669,
+       1725
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "30 June 2032",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "deposit",
+     "value": "NVD 211,750",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1932,
+       2153
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 211,750",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "Only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3772,
+       3932
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 July 2030, by giving the Landlord at least 6 months' written notice, and the Tenant must have paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5567,
+       5731
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "break_notice",
+     "value": "at least 6 months' written notice",
+     "condition": "To end the Lease on 1 July 2030; the Tenant must have paid all Rent due by that date.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5567,
+       5731
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "6 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3951,
+       4129
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_07.md",
+     "doc_id": "lease-07",
+     "question_id": "use",
+     "value": "only for a dental surgery, and for no other purpose",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2166,
+       2252
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "dental",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "rent",
+     "value": "NVD 564,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       107,
+       393
+      ],
+      [
+       1738,
+       1914
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 564,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "rent_frequency",
+     "value": null,
+     "condition": "",
+     "answer_type": "choice",
+     "status": "unclear",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "unclear",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "start",
+     "value": "1 July 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1668,
+       1724
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "1 July 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "end",
+     "value": "30 June 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1668,
+       1724
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "30 June 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "deposit",
+     "value": "NVD 141,000",
+     "condition": "Payable on signing the Lease. The Landlord returns it, less any sum the Tenant owes, within two months after the end of the Term.",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1940,
+       2161
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 141,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "sublet",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3784,
+       3883
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5494,
+       5563
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3902,
+       4080
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_08.md",
+     "doc_id": "lease-08",
+     "question_id": "use",
+     "value": "A bakery with a café",
+     "condition": "Only for this use and no other purpose.",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2174,
+       2264
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "bakery",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "rent",
+     "value": "NVD 624,000",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       113,
+       408
+      ],
+      [
+       1753,
+       1929
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 624,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "rent_frequency",
+     "value": "quarterly",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1753,
+       1929
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "quarterly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "start",
+     "value": "1 July 2025",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1683,
+       1739
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "1 July 2025",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "end",
+     "value": "30 June 2030",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1683,
+       1739
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "30 June 2030",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "deposit",
+     "value": null,
+     "condition": "",
+     "answer_type": "amount",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "sublet",
+     "value": null,
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "not found",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "not found",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "break",
+     "value": "Yes",
+     "condition": "Only on 1 July 2028, with at least 6 months' written notice, and only if the Tenant has paid all the Rent due by that date.",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5174,
+       5338
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "break_notice",
+     "value": "at least 6 months' written notice",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       5174,
+       5338
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "6 month",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "insurer",
+     "value": "the landlord",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       3558,
+       3738
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "the landlord",
+     "grade": "right"
+    },
+    {
+     "document": "lease_09.md",
+     "doc_id": "lease-09",
+     "question_id": "use",
+     "value": "only for a print and design workshop",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       1942,
+       2039
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "print",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "rent",
+     "value": "NVD 153,000 a year",
+     "condition": "",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1778,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 153,000",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "rent_frequency",
+     "value": "monthly",
+     "condition": "payable monthly in advance on the first day of each month",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       1778,
+       1945
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "monthly",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "start",
+     "value": "1 September 2026",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1701,
+       1764
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "1 September 2026",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "end",
+     "value": "31 August 2029",
+     "condition": "",
+     "answer_type": "date",
+     "status": "answered",
+     "citations": [
+      [
+       1701,
+       1764
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "31 August 2029",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "deposit",
+     "value": "NVD 38,250",
+     "condition": "payable on signing the Lease",
+     "answer_type": "amount",
+     "status": "answered",
+     "citations": [
+      [
+       1971,
+       2191
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "NVD 38,250",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "sublet",
+     "value": "Yes",
+     "condition": "only with the Landlord's prior written consent, which the Landlord shall not unreasonably withhold",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       3827,
+       3987
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "Yes",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "break",
+     "value": "No",
+     "condition": "",
+     "answer_type": "yes/no",
+     "status": "answered",
+     "citations": [
+      [
+       5598,
+       5667
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "No",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "break_notice",
+     "value": null,
+     "condition": "",
+     "answer_type": "text",
+     "status": "not applicable",
+     "citations": [],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "not applicable",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "insurer",
+     "value": "the tenant",
+     "condition": "",
+     "answer_type": "choice",
+     "status": "answered",
+     "citations": [
+      [
+       4006,
+       4184
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "the tenant",
+     "grade": "right"
+    },
+    {
+     "document": "lease_10.md",
+     "doc_id": "lease-10",
+     "question_id": "use",
+     "value": "offices and research laboratories only",
+     "condition": "",
+     "answer_type": "text",
+     "status": "answered",
+     "citations": [
+      [
+       2204,
+       2307
+      ]
+     ],
+     "reason": "",
+     "model": "anthropic/claude-sonnet-5.5",
+     "expected": "laborator",
+     "grade": "right"
+    }
+   ]
+  }
+ }
+}

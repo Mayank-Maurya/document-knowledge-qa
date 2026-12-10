@@ -267,6 +267,47 @@ Each cell is Sonnet (8,000) · Haiku · the other app:
 - **Haiku against the other app:** only Haiku right on 3 (the same counts and sums), only the other app on 4, both on 33; one Haiku answer is left out because the judge's reply couldn't be read. Sign test: p = 1.0.
 - **Haiku against Sonnet:** about 16 times cheaper per answer and a little faster, and right on every count, sum and not-found question, including the one Sonnet's run fails. It loses the Arabic documents: on 2 of the 4 its searches never reached the Arabic file, so it said the documents don't say, or answered from the English ledger; on a third it found the guide but added a registration threshold the guide rules out; the fourth looks right, but its grade couldn't be read. It also answered "No" to a yes/no question whose facts it then gave right. One of its correct multi-hop answers cites only one of the two files it needed.
 
+## 8. Ask every document
+
+```bash
+python -m eval.per_document_experiments OUT.json 1 2 3        # the step-16 experiment, with Haiku 5.5
+python -m eval.per_document_experiments OUT.json 2-sonnet     # way 2 with Sonnet 5.5, added to OUT.json
+```
+
+The second job: a list of documents and a few questions, and every question answered for every document. `answer_document(document, questions)` in `answer/per_document.py` returns one `Cell` per question: a value in the question's type (yes/no, choice, date, amount or text), any condition the passage attaches to it, the characters it cites, and a status.
+
+- **A short document** goes to the model whole, as its numbered passages, with all its questions, in one call (Haiku 5.5).
+- **A long one**, over 80,000 tokens (20 questions × 4,000 tokens of passages), is searched inside itself for each question: keyword and vector search and the reranker, built from its own chunks only, then its best passages up to 4,000 tokens, one call per question.
+- **Silence is never "No".** The model may answer *not found*, *not applicable* or *unclear*, and those cells keep no value. An answer keeps its value only if it fits its type, cites a passage it was shown, has its numbers in that passage, and the judge (step 10) agrees the passage backs it with its condition. Anything else becomes *needs review*: no value, and the reason.
+
+**Experiment.** 10 made-up leases × 10 questions (`eval/make_leases.py`), every answer known by construction: 6 cells with nothing to find, 5 that don't apply, and 1 the lease contradicts itself on. Nine leases are 40,000 to 53,000 characters, the tenth 330,000 (about 150,000 tokens), so `answer_document` searches it at the real threshold. Three ways, with Haiku 5.5 answering, then way 2 again with Sonnet 5.5; Haiku 5.5 judges in all of them. Graded in code, so no model grades: exact for yes/no and choices, the same date or amount however it is written, the key word for text. Results are in `bench/results/2026-12-10/per-document.json`.
+
+| Way | Right | Invented a value | Other wrong | Needs review | Calls | Tokens in | Seconds | Cost |
+|---|---|---|---|---|---|---|---|---|
+| 1. One call per question, the whole document | 99 | 0 | 0 | 1 | 100 | 3,510,770 | 270 | $0.97 |
+| 2. One call per document, the whole document | 95 | 0 | 0 | 5 | 10 | 353,219 | 149 | $0.11 |
+| 3. One call per question, passages found inside it | 99 | 0 | 1 | 0 | 100 | 513,376 | 415 | $0.06 |
+| 2 with Sonnet 5.5 | 98 | 0 | 0 | 2 | 10 | 353,219 | 145 | $0.76 |
+
+Calls and tokens are the answering calls. Seconds and cost include the checks: 87 or 88 judge calls a way, about 110 s one after another and under 1 cent. Way 3's seconds include 170 s of building each lease's search indexes. For way 3 only, the threshold was lowered to 0, so every lease was searched.
+
+Per question, 8 of the 10 were right in all 40 cells. The other two:
+
+| Question | 1 | 2 | 3 | 2 with Sonnet |
+|---|---|---|---|---|
+| May the tenant end the lease before the term ends? (yes/no) | 10 | 6 | 10 | 9 |
+| How much notice must the tenant give to do that? (text) | 9 | 9 | 9 | 9 |
+
+- **No way invented a value**, and none gave a wrong one. The 6 cells with nothing to find came back *not found* and the self-contradicting rent frequency *unclear*, every time. Every miss but one is a cell the checker refused: the value was right each time, and what failed was the condition beside it, missing or wrong. The other is a *not found* that should have been *not applicable*.
+- **One call per document** reads each lease once: 10 times fewer tokens and 9 times cheaper than one call per question, and 4 times faster to answer (39 s against 158 s, before the checks).
+- **What it costs is the break column.** Asked in one call whether the tenant may end the lease early and how much notice it must give, the model put the notice only in the notice answer, so the "Yes" lost a condition its passage attaches, and the judge refused it: 4 times in 10 with Haiku, once with Sonnet. Asked on its own, the "Yes" carried its whole condition every time. That is how one long call went wrong here: not swapped answers, but answers that lean on each other.
+- **Searching inside the document** sent half again as many tokens as reading it once, but cost less, because the long lease read whole is a 150,000-token prompt, and above 100,000 tokens Haiku 5.5 costs five times as much per token (OpenRouter's price list). That lease is about three quarters of way 1's cost. Way 3's one miss is a writing problem: search showed the clause saying the tenant has no right to end the lease second, and the model still said *not found*.
+- **Haiku or Sonnet:** on way 2, Sonnet lost 2 cells to the checker where Haiku lost 5, neither was ever wrong, and Sonnet cost 7 times as much. Haiku stays the model for cells.
+- **A token isn't 4 characters.** These prompts came to 2.5 characters per token, and Haiku's own counts gave 3.2 on prose and 2.6 on the schedules full of room numbers. With 4, the long lease counted as 82,000 tokens and each 4,000-token passage budget let about 6,000 through. The code now counts 3, and way 3 was run again with it ($0.06; its first run, at 4, got 100 right).
+- **Spend:** $1.99 for every run, way 3's first included, by OpenRouter's per-call costs and by the key's usage before and after (which lags a few minutes behind).
+
+Honest limits: one kind of document, made up from one template, so cleaner than real leases; one run of each way, and answers vary between runs. The judge refuses a right answer that leaves out any condition its passage attaches, even one another question in the grid asks about: 7 of the 8 refusals. The checks run one after another; running them side by side is step 17's job.
+
 ## Where things are
 
 | Folder | What it holds |
@@ -274,6 +315,6 @@ Each cell is Sonnet (8,000) · Haiku · the other app:
 | `parsing/` | step 1: Docling parser |
 | `chunking/` | step 2: chunker |
 | `search/` | step 3: keyword, vector, hybrid, reranker |
-| `answer/` | steps 4 and 6: model call, writer, citations, checker, local judge, rewrite, agent, tables tool, and the `ask` and `chat` commands |
+| `answer/` | steps 4, 6 and 8: model call, writer, citations, checker, local judge, rewrite, agent, tables tool, per-document answers, and the `ask` and `chat` commands |
 | `eval/` | the made-up documents, labelled questions and sentences, the scoring scripts, and the trace with its explain view; runs are saved in `eval/runs/`, one folder per run and mode |
 | `tests/` | `pytest`, also run on GitHub for every push |

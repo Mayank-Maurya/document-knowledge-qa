@@ -7,7 +7,7 @@ before it becomes a value: the passages it cites were shown, their numbers match
 back it. An answer that fails becomes "needs review" with no value, so a document that says nothing never turns into
 "No" or 0.
 
-    python -m eval.per_document_experiments bench/results/2026-12-10/per-document.json    # the step-16 experiment
+    python -m eval.per_document_experiments OUT.json 1 2 3     # the step-16 experiment: three ways to fill a grid
 """
 import json
 
@@ -18,7 +18,8 @@ from answer.writer import MAX_ANSWER_TOKENS, passage
 from chunking.chunker import chunk_document
 from shapes import Cell, Chunk, Document, Hit
 
-CELL_MODEL = JUDGE_MODEL      # Haiku 5.5, the cheapest model; the step-16 experiment checks it scores well
+# Haiku 5.5: in the step-16 experiment it never gave a wrong value, like Sonnet 5.5, at a seventh of the cost.
+CELL_MODEL = JUDGE_MODEL
 # About, for English. Measured with Haiku 5.5's counts on 10 Dec 2026: 3.2 on prose, 2.6 on lists full of numbers;
 # the usual rule of 4 undercounted the step-16 leases by half.
 CHARS_PER_TOKEN = 3
