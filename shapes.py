@@ -56,3 +56,16 @@ class Answer:
     citations: dict[str, str]     # each marker the answer uses -> the id of the chunk shown under it, {"P2": "ab12-0007"}
     problems: list[str]           # what was still wrong with the markers after the one retry; empty when valid
     verdicts: list[Verdict]       # one per cited sentence, filled in by the checker (step 10)
+
+@dataclass
+class Cell:
+    doc_id: str
+    question_id: str
+    value: str | None             # the answer, in the question's type; None unless answered: silence is never "No" or 0
+    condition: str                # what the passage attaches to the answer, "only with the Landlord's consent"; or ""
+    answer_type: str              # the question's type: yes/no, choice, date, amount or text
+    status: str                   # answered, not found, not applicable, unclear, or needs review (it failed a check)
+    citations: list[tuple[int, int]]   # (start, end) in the document's text of each passage the answer cites
+    reason: str                   # for needs review: what was wrong with the answer; otherwise ""
+    model: str                    # the model that answered
+    # Step 17 adds prompt_version and source_hash, step 18 confidence.

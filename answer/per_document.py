@@ -1,0 +1,128 @@
+"""Step 16: every question for one document, answered as one typed, cited Cell per question.
+
+A short document goes to the model whole, with all its questions, in one call. A long one is searched inside itself
+for each question (keyword and vector search, fused and reranked, over its own chunks only), and each question is
+answered from its best passages. Either way the model replies in a fixed JSON shape, and code checks each answer
+before it becomes a value: the passages it cites were shown, their numbers match, and the judge (step 10) agrees they
+back it. An answer that fails becomes "needs review" with no value, so a document that says nothing never turns into
+"No" or 0.
+
+    python -m eval.per_document_experiments bench/results/2026-12-10/per-document.json    # the step-16 experiment
+"""
+import json
+
+from answer.ask import build_search
+from answer.checker import judge, missing_numbers
+from answer.model import JUDGE_MODEL, Model, call_model
+from answer.writer import MAX_ANSWER_TOKENS, passage
+from chunking.chunker import chunk_document
+from shapes import Cell, Chunk, Document, Hit
+
+CELL_MODEL = JUDGE_MODEL      # Haiku 5.5, the cheapest model; the step-16 experiment checks it scores well
+CHARS_PER_TOKEN = 4           # about, for English text
+PASSAGE_TOKENS = 4_000        # passages shown for one question when a long document is searched
+GRID_QUESTIONS = 20           # a typical grid's questions
+# Longer than this (80,000 tokens), searching for each of 20 questions sends fewer tokens than the whole document once.
+LONG = GRID_QUESTIONS * PASSAGE_TOKENS
+NOT_ANSWERED = ("not found", "not applicable", "unclear")
+
+RULES = """You fill in answers about one document. You get numbered passages from it, [P1], [P2] and so on, and a list of questions, each with an id and the kind of answer it takes.
+
+For each question give:
+- "status": "answered" when the passages state the answer. Otherwise one of these, with no value:
+  - "not found": the passages don't say. Never answer "No", zero or "none" because the passages are silent.
+  - "not applicable": the passages show the question doesn't apply, such as a question about a right the document says doesn't exist.
+  - "unclear": the passages say different things, or can be read more than one way.
+- "value": the answer, in the kind the question takes:
+  - yes/no: exactly "Yes" or "No";
+  - choice: exactly one of the options listed;
+  - date or amount: written the way the passage writes it, with its currency;
+  - text: a few words, taken from the passage where possible.
+- "condition": any condition or exception the passage attaches to the answer, such as "only with the other party's written consent"; "" when there is none.
+- "passages": the markers of the passages that state the answer, such as ["P3"].
+
+Use only the passages, never your own knowledge. Each party is the one the document names: "the tenant" is the party the document calls the Tenant.
+
+Reply with JSON only, in this shape: {"answers": [{"id": "the question's id", "status": "answered", "value": "...", "condition": "", "passages": ["P1"]}]}"""
+
+
+def answer_document(document: Document, questions: list[dict], model: Model = call_model,
+                    judge_model: Model = call_model) -> list[Cell]:
+    """One Cell per question, in order. Each question is {"id", "question", "type"}, plus "options" for a choice."""
+    chunks = chunk_document(document)
+    if len(document.text) / CHARS_PER_TOKEN <= LONG:
+        return answer_from(document, questions, chunks, model, judge_model)      # the whole document, one call
+    # Long: search inside this document only, since the indexes are built from its own chunks.
+    # shortcut: embeds the chunks again on every call; reuse the vectors job 1 saves (step 21) when grids get big.
+    search, by_id = build_search(chunks), {chunk.id: chunk for chunk in chunks}
+    return [cell for question in questions
+            for cell in answer_from(document, [question], best(search(question["question"]), by_id), model, judge_model)]
+
+
+def best(hits: list[Hit], by_id: dict[str, Chunk]) -> list[Chunk]:
+    """The best passages, best first, until PASSAGE_TOKENS is used up."""
+    shown, used = [], 0.0
+    for hit in hits:
+        used += len(by_id[hit.chunk_id].search_text) / CHARS_PER_TOKEN
+        if used > PASSAGE_TOKENS:
+            break
+        shown.append(by_id[hit.chunk_id])
+    return shown
+
+
+def answer_from(document: Document, questions: list[dict], chunks: list[Chunk], model: Model = call_model,
+                judge_model: Model = call_model) -> list[Cell]:
+    """Answer the questions from these chunks of the document, in one call, and check each answer. A reply that can't
+    be read at all raises, for the job runner (step 17) to retry; a bad answer to one question fails only its cell."""
+    names = {document.id: document.name}
+    passages = "\n\n".join(passage(number, chunk, names) for number, chunk in enumerate(chunks, start=1))
+    asked = "\n".join(f"- {question['id']} ({question['type']}"
+                      + (f": {' | '.join(question['options'])}" if question["type"] == "choice" else "")
+                      + f"): {question['question']}" for question in questions)
+    reply = model(CELL_MODEL, [{"role": "system", "content": RULES},
+                               {"role": "user", "content": f"Passages:\n\n{passages}\n\nQuestions:\n{asked}"}],
+                  MAX_ANSWER_TOKENS)
+    # The first JSON object in the reply, read the way the checker reads its judge (answer/checker.py).
+    found, _ = json.JSONDecoder(strict=False).raw_decode(reply, reply.index("{"))
+    by_question = {entry.get("id"): entry for entry in found["answers"] if isinstance(entry, dict)}
+    return [cell(document, question, by_question.get(question["id"]), chunks, judge_model) for question in questions]
+
+
+def cell(document: Document, question: dict, entry: dict | None, shown: list[Chunk], judge_model: Model) -> Cell:
+    """The model's answer to one question as a Cell: a value only if it fits the question's type, cites a passage it
+    was shown ([P1] is shown[0]), and that passage backs it."""
+    def made(status: str, value: str | None = None, condition: str = "", citations: list = (), reason: str = "") -> Cell:
+        return Cell(doc_id=document.id, question_id=question["id"], value=value, condition=condition,
+                    answer_type=question["type"], status=status, citations=list(citations), reason=reason,
+                    model=CELL_MODEL)
+
+    if entry is None:
+        return made("needs review", reason="the reply has no answer to this question")
+    status, value, condition = entry.get("status"), entry.get("value"), str(entry.get("condition") or "").strip()
+    if status in NOT_ANSWERED:
+        return made(status)                       # a value written anyway is dropped
+    if status != "answered" or not isinstance(value, str) or not value.strip():
+        return made("needs review", reason=f"status {status!r} with value {value!r}")
+    value = value.strip()
+    options = {"yes/no": ["Yes", "No"], "choice": question.get("options")}.get(question["type"])
+    if options:
+        value = next((option for option in options if option.lower() == value.lower()), None) or value
+        if value not in options:
+            return made("needs review", reason=f'"{value}" is not one of: {", ".join(options)}')
+
+    numbers = [int(marker.strip("[]P")) for marker in entry.get("passages") or []
+               if isinstance(marker, str) and marker.strip("[]P").isdigit()]
+    cited = [shown[number - 1] for number in dict.fromkeys(numbers) if 1 <= number <= len(shown)]
+    if not cited:
+        return made("needs review", reason=f'"{value}" cites no passage it was shown: {entry.get("passages")}')
+    text = "\n\n".join(chunk.search_text for chunk in cited)
+    claim = f"{value}, {condition}" if condition else value
+    missing = missing_numbers(claim, text)
+    try:
+        supported, why = (False, f"not in the passage: {', '.join(missing)}") if missing else judge(
+            f'The answer to "{question["question"]}" is: {claim}', text, judge_model)
+    except (ValueError, KeyError) as error:       # the judge's reply couldn't be read
+        supported, why = False, f"the judge's reply couldn't be read: {error}"
+    if not supported:
+        return made("needs review", reason=f'"{claim}": {why}')
+    return made("answered", value, condition, [(chunk.start, chunk.end) for chunk in cited])
