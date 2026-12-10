@@ -9,7 +9,9 @@ from eval.explain import journey, show
 from eval.trace import record_calls, run, run_agent
 from search.hybrid import fuse
 from search.keyword import KeywordIndex
+from search.vector import Embedder
 from shapes import Chunk, Document, Hit
+from store.db import save
 
 
 def make_chunk(number: int, text: str = "", heading: str = "") -> Chunk:
@@ -25,9 +27,11 @@ BY_ID, NAMES = {chunk.id: chunk for chunk in LEASE}, {"doc1": "lease.pdf"}
 QUESTION = "How much is the security deposit?"
 
 
-@pytest.fixture(scope="module")
-def search():
-    return build_search(LEASE)
+@pytest.fixture
+def search(store):
+    save(Document(id="doc1", name="lease.pdf", text="x" * 500, page_starts=[0]), LEASE,
+         Embedder().embed_passages([chunk.search_text for chunk in LEASE]), source="lease.pdf", sha256="lease")
+    return build_search(["doc1"])
 
 
 def test_search_records_each_stage_and_returns_what_it_returns_without_a_trace(search):

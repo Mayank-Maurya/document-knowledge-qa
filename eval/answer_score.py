@@ -29,11 +29,12 @@ from answer.ask import build_search
 from answer.model import Model, call_model, first_json, usage
 from answer.tables import Tables
 from answer.writer import is_refusal
-from chunking.chunker import chunk_document
 from eval.diagnose import cited_chunks, chunks_of, diagnose, gold_rank, ranges_found
 from eval.explain import mark
-from eval.score import load_documents, load_questions
+from eval.score import document_paths, load_questions
 from eval.trace import RUNS, record_calls, run, run_agent, save
+from store.db import source_files
+from store.index import load_files
 
 JUDGE_MODEL = "anthropic/claude-haiku-5.5"    # grades the answers: cheap, and its own constant so it can be swapped
 MAX_GRADE_TOKENS = 3000       # Haiku 5.5 reasons before replying, and that counts too
@@ -231,16 +232,15 @@ if __name__ == "__main__":
 
     mode = "agent" if "--agent" in sys.argv else "no-rewrite" if "--no-rewrite" in sys.argv else "rewrite"
     selectors = [arg for arg in sys.argv[1:] if not arg.startswith("--")]
-    documents = load_documents()
-    chunks = [chunk for document in documents for chunk in chunk_document(document)]
+    documents, chunks = load_files(document_paths())
     by_id, names = {chunk.id: chunk for chunk in chunks}, {document.id: document.name for document in documents}
     questions = load_questions(documents)
     unknown = [selector for selector in selectors if not select(questions, [selector])]
     if unknown:
         sys.exit(f"Nothing matches {', '.join(unknown)}: use a question id, a type or a document name.")
     questions = select(questions, selectors)
-    search = build_search(chunks)
-    tables = Tables(sorted((EVAL / "documents").iterdir()), documents) if mode == "agent" else None
+    search = build_search(list(names))
+    tables = Tables(source_files(list(names)), documents) if mode == "agent" else None
     previous, folder = previous_run(mode), RUNS / f"{datetime.now():%Y-%m-%d-%H%M%S}-{mode}"
 
     results = {}

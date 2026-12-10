@@ -182,11 +182,12 @@ class Tables:
 
 
 if __name__ == "__main__":
-    from parsing.parser import Parser
+    from store.db import source_files
+    from store.index import load_files
 
     paths = [Path(path) for path in sys.argv[2:]] or [Path(__file__).parent.parent / "eval" / "documents" / "client_ledger.xlsx"]
-    parser = Parser(ocr_lang=["eng"])
-    tables = Tables(paths, [parser.parse(path) for path in paths])
+    documents, _ = load_files(paths)
+    tables = Tables(source_files([document.id for document in documents]), documents)
     print(tables.describe() + "\n")
     found = tables.query(sys.argv[1])
     print(found if isinstance(found, str) else f"{found.heading}, characters {found.start} to {found.end}\n{found.text}")

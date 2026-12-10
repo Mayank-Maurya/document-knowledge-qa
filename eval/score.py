@@ -22,27 +22,20 @@ from pathlib import Path
 from statistics import mean
 from typing import Callable
 
-from chunking.chunker import chunk_document
-from parsing.parser import Parser
 from search.hybrid import fuse
 from search.keyword import KeywordIndex
 from search.rerank import Reranker
 from search.vector import Embedder, VectorIndex
 from shapes import Chunk, Document, Hit
+from store.index import load_files
 
 EVAL = Path(__file__).parent
 SearchFn = Callable[[str, int], list[Hit]]      # (question, top_k) -> hits, best first
 Range = tuple[str, int, int]                    # (doc_id, start, end) of an answer in its document's text
 
 
-def load_documents(folder: Path = EVAL / "documents") -> list[Document]:
-    """Every file in the folder, parsed, in name order. Hidden files (".DS_Store") are skipped."""
-    parser = Parser(ocr_lang=["eng"])
-    return [parser.parse(path) for path in document_paths(folder)]
-
-
-def document_paths(folder: Path) -> list[Path]:
-    """The files in a documents folder, in name order, without hidden ones."""
+def document_paths(folder: Path = EVAL / "documents") -> list[Path]:
+    """The files in a documents folder, in name order, without hidden ones (".DS_Store")."""
     return [path for path in sorted(folder.iterdir()) if not path.name.startswith(".")]
 
 
@@ -142,20 +135,17 @@ def print_report(results: dict[str, tuple[dict, dict]], seconds: dict[str, float
 
 if __name__ == "__main__":
     started = time.perf_counter()
-    documents = load_documents()
-    chunks = [chunk for document in documents for chunk in chunk_document(document)]
+    documents, chunks = load_files(document_paths())       # parses and embeds only files the store doesn't have
     questions = [question for question in load_questions(documents) if searchable(question)]
     print(f"{len(documents)} documents, {len(chunks)} chunks, {len(questions)} questions, follow-ups and worked-out "
           f"answers left out "
-          f"(parsed in {time.perf_counter() - started:.1f} s)")
+          f"(indexed and loaded in {time.perf_counter() - started:.1f} s)")
 
     started = time.perf_counter()
     keyword = KeywordIndex(chunks)
-    print(f"keyword index built in {time.perf_counter() - started:.2f} s")
+    print(f"keyword index built in {time.perf_counter() - started:.2f} s\n")
     embedder, reranker = Embedder(), Reranker(chunks)     # loading the two models isn't timed
-    started = time.perf_counter()
-    vector = VectorIndex(chunks, embedder)
-    print(f"vector index built in {time.perf_counter() - started:.1f} s (embedding {len(chunks)} chunks)\n")
+    vector = VectorIndex([document.id for document in documents], embedder)     # its vectors are in the store
 
     def hybrid(question: str, top_k: int) -> list[Hit]:
         return fuse([keyword.search(question, top_k=50), vector.search(question, top_k=50)])[:top_k]

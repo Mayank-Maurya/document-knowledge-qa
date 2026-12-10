@@ -3,11 +3,13 @@ import re
 import psycopg
 import pytest
 
+from answer.ask import build_search
 from chunking.chunker import chunk_document
 from parsing.common import file_id
+from search.vector import Embedder
 from shapes import Document
 from store.db import connect, load_chunks, load_documents, remove, source_files
-from store.index import index
+from store.index import add, index
 
 LEDGER = """## Sheet: Clients
 
@@ -118,3 +120,18 @@ def test_the_tables_tool_gets_a_file_only_while_it_holds_the_bytes_that_were_ind
     path.write_text(LEDGER.replace("4000", "4500"))
     with pytest.raises(RuntimeError, match="has changed or is gone since it was indexed"):
         source_files(ids)
+
+
+def test_a_search_over_one_document_finds_nothing_from_another_at_any_stage(store):
+    embedder = Embedder()
+    add(Document(id="lease", name="lease.md", page_starts=[0], text="# Lease\n\n## 1. Term\n\nThe lease is for five "
+                 "years.\n\n## 2. Insurance\n\nThe Tenant insures its fit-out.\n"), "lease.md", "lease", embedder)
+    add(Document(id="other", name="other.md", page_starts=[0],
+                 text="# Deposit\n\nThe security deposit is AZD 64,500, paid on signing.\n"), "other.md", "other", embedder)
+    question = "How much is the security deposit?"
+    assert build_search(["lease", "other"])(question)[0].chunk_id == "other-0000"     # it is the best match
+    trace = {}
+    build_search(["lease"])(question, trace)
+    stages, = trace["searches"]
+    found = {hit["chunk_id"] for stage in ("keyword", "vector", "hybrid", "reranked") for hit in stages[stage]}
+    assert found == {"lease-0000", "lease-0001"}

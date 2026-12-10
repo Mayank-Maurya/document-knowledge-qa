@@ -4,9 +4,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from chunking.chunker import chunk_document
-from parsing.parser import Parser
 from shapes import Chunk, Hit
+from store.index import load_files
 
 TOKEN = re.compile(r"\d+(?:[.,]\d+)*|\w+")              # a number like 375,000 or 1.2, or a word in any script
 ARABIC_MARKS = re.compile(r"[\u064B-\u0652\u0640]")     # Arabic short-vowel marks and the stretching line
@@ -59,13 +58,9 @@ class KeywordIndex:
 
 
 if __name__ == "__main__":
-    query, paths = sys.argv[1], sys.argv[2:]
-    parser = Parser(ocr_lang=["eng"])
-    chunks, names = [], {}
-    for path in map(Path, paths):
-        document = parser.parse(path)
-        names[document.id] = document.name
-        chunks += chunk_document(document)
+    query, paths = sys.argv[1], [Path(path) for path in sys.argv[2:]]
+    documents, chunks = load_files(paths)
+    names = {document.id: document.name for document in documents}
 
     index = KeywordIndex(chunks)
     by_id = {chunk.id: chunk for chunk in chunks}

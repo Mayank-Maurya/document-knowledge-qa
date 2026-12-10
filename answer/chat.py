@@ -12,9 +12,8 @@ from typing import Callable
 
 from answer.ask import EVAL_DOCUMENTS, ask, build_search, show
 from answer.model import Model, call_model, usage
-from chunking.chunker import chunk_document
-from parsing.parser import Parser
 from shapes import Chunk, Hit
+from store.index import load_files
 
 
 def chat(search: Callable[..., list[Hit]], by_id: dict[str, Chunk], names: dict[str, str], model: Model = call_model,
@@ -45,7 +44,6 @@ def chat(search: Callable[..., list[Hit]], by_id: dict[str, Chunk], names: dict[
 
 if __name__ == "__main__":
     paths = [Path(path) for path in sys.argv[1:]] or sorted(EVAL_DOCUMENTS.iterdir())
-    parser = Parser(ocr_lang=["eng"])
-    documents = [parser.parse(path) for path in paths]
-    chunks = [chunk for document in documents for chunk in chunk_document(document)]
-    chat(build_search(chunks), {chunk.id: chunk for chunk in chunks}, {document.id: document.name for document in documents})
+    documents, chunks = load_files(paths)
+    names = {document.id: document.name for document in documents}
+    chat(build_search(list(names)), {chunk.id: chunk for chunk in chunks}, names)

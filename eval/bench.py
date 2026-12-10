@@ -38,11 +38,12 @@ from answer import agent, citations
 from answer.ask import build_search
 from answer.model import Model, call_model, first_json, usage
 from answer.tables import Tables
-from chunking.chunker import chunk_document
 from eval.answer_score import JUDGE_MODEL, MAX_GRADE_TOKENS, grade_answer
 from eval.diagnose import diagnose
-from eval.score import document_paths, load_documents, load_questions
+from eval.score import document_paths, load_questions
 from eval.trace import run_agent, save
+from store.db import source_files
+from store.index import load_files
 
 OURS = "ours"
 SEED = 23                 # the A/B coin flips: fixed, so the sheet and its key come out the same on every run
@@ -84,15 +85,14 @@ def cited_files(trace: dict) -> list[str]:
 
 
 def run(questions_path: Path, folder: Path, out: Path, model: str | None = None) -> None:
-    """Answer every question with the agent and the tables tool (Stage F's best setting), on the folder's files
-    parsed, chunked and indexed the way the eval documents are. Results are saved after every question. model, if
-    given, writes the answers and runs the agent instead of WRITER_MODEL; the checker stays as it is."""
+    """Answer every question with the agent and the tables tool (Stage F's best setting), on the folder's files in
+    the store, indexed first if they aren't. Results are saved after every question. model, if given, writes the
+    answers and runs the agent instead of WRITER_MODEL; the checker stays as it is."""
     if model:       # the agent, and its retry of an answer with wrong markers, ask for WRITER_MODEL by name
         agent.WRITER_MODEL = citations.WRITER_MODEL = model
-    documents = load_documents(folder)
-    chunks = [chunk for document in documents for chunk in chunk_document(document)]
-    by_id = {chunk.id: chunk for chunk in chunks}
-    search, tables = build_search(chunks), Tables(document_paths(folder), documents)
+    documents, chunks = load_files(document_paths(folder))
+    by_id, ids = {chunk.id: chunk for chunk in chunks}, [document.id for document in documents]
+    search, tables = build_search(ids), Tables(source_files(ids), documents)
     questions = load_questions(documents, questions_path)
     results = {result["id"]: result for result in json.loads(out.read_text())["results"]
                if "error" not in result} if out.exists() else {}

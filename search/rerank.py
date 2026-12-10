@@ -5,12 +5,11 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from chunking.chunker import chunk_document
-from parsing.parser import Parser
 from search.hybrid import fuse
 from search.keyword import KeywordIndex
 from search.vector import Embedder, VectorIndex
 from shapes import Chunk, Hit
+from store.index import load_files
 
 # A small cross-encoder trained on question/passage pairs in many languages, Arabic included.
 MODEL_NAME = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
@@ -41,15 +40,11 @@ class Reranker:
 
 
 if __name__ == "__main__":
-    query, paths = sys.argv[1], sys.argv[2:]
-    parser = Parser(ocr_lang=["eng"])
-    chunks, names = [], {}
-    for path in map(Path, paths):
-        document = parser.parse(path)
-        names[document.id] = document.name
-        chunks += chunk_document(document)
+    query, paths = sys.argv[1], [Path(path) for path in sys.argv[2:]]
+    documents, chunks = load_files(paths)
+    names = {document.id: document.name for document in documents}
 
-    keyword, vector, reranker = KeywordIndex(chunks), VectorIndex(chunks, Embedder()), Reranker(chunks)
+    keyword, vector, reranker = KeywordIndex(chunks), VectorIndex(list(names), Embedder()), Reranker(chunks)
     by_id = {chunk.id: chunk for chunk in chunks}
     hits = fuse([keyword.search(query, top_k=50), vector.search(query, top_k=50)])[:50]
     started = time.perf_counter()

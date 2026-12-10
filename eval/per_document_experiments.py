@@ -8,11 +8,13 @@
 3. One call per question, with the passages found inside the document: answer_document's long path. The threshold is
    lowered to 0 for this way only, so every lease takes it; lease 10 is over the real threshold and takes it anyway.
 
-Every answer is checked the same way (answer/per_document.py): the judge is Haiku 5.5 in every way. Then each cell is
-graded against the answer key in code: exact for yes/no and choices, the same date or amount however it is written,
-and the key word for the two text questions, so no model grades. Scores are per question, because an average hides a
-broken column. Ways already in OUT.json are kept, so ways can be run one at a time.
+The leases are put in the store first, chunked and embedded once like an indexed file, and skipped while their text
+stays the same. Every answer is checked the same way (answer/per_document.py): the judge is Haiku 5.5 in every way.
+Then each cell is graded against the answer key in code: exact for yes/no and choices, the same date or amount however
+it is written, and the key word for the two text questions, so no model grades. Scores are per question, because an
+average hides a broken column. Ways already in OUT.json are kept, so ways can be run one at a time.
 """
+import hashlib
 import json
 import re
 import sys
@@ -26,6 +28,10 @@ from answer.model import WRITER_MODEL, call_model, usage
 from answer.per_document import NOT_ANSWERED, answer_document, answer_from
 from chunking.chunker import chunk_document
 from eval.make_leases import QUESTIONS, leases
+from search.vector import Embedder
+from shapes import Document
+from store.db import find
+from store.index import add
 
 WAYS = {"1": "one call per question, whole document", "2": "one call per document, whole document",
         "3": "one call per question, passages found in the document",
@@ -85,6 +91,15 @@ def metered(spent: dict, part: str):
     return call
 
 
+def store(documents: list[Document]) -> None:
+    """Put the leases in the store, as if each were an indexed file: chunked and embedded only when its text is new."""
+    hashes = {document.id: hashlib.sha256(document.text.encode()).hexdigest() for document in documents}
+    new = [document for document in documents if find(hashes[document.id]) != document.id]
+    embedder = Embedder() if new else None
+    for document in new:
+        add(document, f"eval/make_leases.py: {document.name}", hashes[document.id], embedder)
+
+
 def run(way: str) -> dict:
     """Every lease, the given way: each cell with its grade, the calls' tokens, cost and seconds, and the wall time."""
     spent = {}
@@ -92,7 +107,9 @@ def run(way: str) -> dict:
     per_document.CELL_MODEL = WRITER_MODEL if way == "2-sonnet" else per_document.JUDGE_MODEL
     per_document.LONG = 0 if way == "3" else per_document.GRID_QUESTIONS * per_document.PASSAGE_TOKENS
     cells, started = [], time.perf_counter()
-    for document, expected in leases():
+    made = leases()
+    store([document for document, _ in made])
+    for document, expected in made:
         chunks = chunk_document(document)
         # The unit that fails together: one question in way 1, the whole document in ways 2 and 3.
         units = [[question] for question in QUESTIONS] if way == "1" else [QUESTIONS]

@@ -25,12 +25,11 @@ from answer.citations import write_cited
 from answer.model import Model, ToolModel, call_model, call_with_tools, usage
 from answer.tables import Tables
 from answer.writer import CONTEXT_BUDGET
-from chunking.chunker import chunk_document
 from eval.diagnose import diagnose
 from eval.explain import STAGES, show
 from eval.score import load_questions, overlaps
-from parsing.parser import Parser
 from shapes import Answer, Chunk, Document, Verdict
+from store.index import load_files
 
 EVAL = Path(__file__).parent
 RUNS = EVAL / "runs"        # git ignores this folder
@@ -128,16 +127,14 @@ if __name__ == "__main__":
         sys.exit()
 
     paths = [Path(path) for path in sys.argv[2:]] or sorted((EVAL / "documents").iterdir())
-    parser = Parser(ocr_lang=["eng"])
-    documents = [parser.parse(path) for path in paths]
-    chunks = [chunk for document in documents for chunk in chunk_document(document)]
+    documents, chunks = load_files(paths)
     by_id, names = {chunk.id: chunk for chunk in chunks}, {document.id: document.name for document in documents}
     # An eval question's id works on the eval documents only, where its answer's characters are known.
     golden = {} if sys.argv[2:] else {question["id"]: question for question in load_questions(documents)}
     question = golden.get(sys.argv[1])
 
     text = question["question"] if question else sys.argv[1]
-    trace = run(text, build_search(chunks), by_id, names, golden=question, history=(question or {}).get("history", []))
+    trace = run(text, build_search(list(names)), by_id, names, golden=question, history=(question or {}).get("history", []))
     if question:
         trace["diagnosis"] = diagnose(trace, question)
     show(trace)

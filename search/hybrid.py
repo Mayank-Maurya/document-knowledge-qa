@@ -2,11 +2,10 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from chunking.chunker import chunk_document
-from parsing.parser import Parser
 from search.keyword import KeywordIndex
 from search.vector import Embedder, VectorIndex
 from shapes import Hit
+from store.index import load_files
 
 # The usual constant for reciprocal rank fusion. It keeps the gap between rank 1 and rank 2 small,
 # so one list's first place can't outweigh a chunk that both lists rank fairly high.
@@ -28,15 +27,11 @@ def fuse(result_lists: list[list[Hit]]) -> list[Hit]:
 
 
 if __name__ == "__main__":
-    query, paths = sys.argv[1], sys.argv[2:]
-    parser = Parser(ocr_lang=["eng"])
-    chunks, names = [], {}
-    for path in map(Path, paths):
-        document = parser.parse(path)
-        names[document.id] = document.name
-        chunks += chunk_document(document)
+    query, paths = sys.argv[1], [Path(path) for path in sys.argv[2:]]
+    documents, chunks = load_files(paths)
+    names = {document.id: document.name for document in documents}
 
-    keyword, vector = KeywordIndex(chunks), VectorIndex(chunks, Embedder())
+    keyword, vector = KeywordIndex(chunks), VectorIndex(list(names), Embedder())
     by_id = {chunk.id: chunk for chunk in chunks}
     for hit in fuse([keyword.search(query, top_k=50), vector.search(query, top_k=50)])[:5]:
         chunk = by_id[hit.chunk_id]

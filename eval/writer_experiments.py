@@ -11,10 +11,10 @@ Each answer is printed next to the golden quote, to be read by hand: grading ans
 """
 from answer.model import usage
 from answer.writer import CONTEXT_BUDGET, is_refusal, write
-from chunking.chunker import chunk_document
-from eval.score import load_documents, load_questions, overlaps
+from eval.score import document_paths, load_questions, overlaps
 from search.keyword import KeywordIndex
 from shapes import Chunk, Hit
+from store.index import load_files
 
 # Ten answerable questions, at least one of each type.
 QUESTIONS = ["exact-01", "exact-06", "paraphrase-03", "paraphrase-06", "two-01", "two-04",
@@ -27,8 +27,7 @@ def as_hits(chunks: list[Chunk]) -> list[Hit]:
 
 
 if __name__ == "__main__":
-    documents = load_documents()
-    chunks = [chunk for document in documents for chunk in chunk_document(document)]
+    documents, chunks = load_files(document_paths())
     by_id, names = {chunk.id: chunk for chunk in chunks}, {document.id: document.name for document in documents}
     golden = {question["id"]: question for question in load_questions(documents)}
     keyword = KeywordIndex(chunks)

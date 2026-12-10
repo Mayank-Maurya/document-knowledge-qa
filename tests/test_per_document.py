@@ -8,7 +8,9 @@ import answer.per_document as per_document
 from answer.model import JUDGE_MODEL
 from answer.per_document import CELL_MODEL, answer_document
 from chunking.chunker import chunk_document
+from search.vector import Embedder
 from shapes import Document
+from store.index import add
 
 TEXT = """# Lease of Unit 4, Harbour Row
 
@@ -75,6 +77,12 @@ def no_judge(model: str, messages: list[dict], max_tokens: int) -> str:
     raise AssertionError("the judge should not have been asked")
 
 
+@pytest.fixture
+def stored(store):
+    """The lease in the test store, indexed with real vectors, so it can be searched."""
+    add(LEASE, "lease_x.md", "lease-x", Embedder())
+
+
 def test_a_short_document_goes_whole_with_all_its_questions_in_one_call():
     model = FakeModel(reply({"id": "rent", "status": "not found"}, {"id": "insurer", "status": "not found"}))
     cells = answer_document(LEASE, [RENT, INSURER], model, no_judge)
@@ -87,7 +95,7 @@ def test_a_short_document_goes_whole_with_all_its_questions_in_one_call():
     assert [cell.question_id for cell in cells] == ["rent", "insurer"]
 
 
-def test_a_long_document_is_searched_inside_itself_for_each_question(monkeypatch):
+def test_a_long_document_is_searched_inside_itself_for_each_question(stored, monkeypatch):
     monkeypatch.setattr(per_document, "LONG", 10)                 # every document counts as long
     # Room for one passage (these are 88 to 149 characters) per question, whatever a token is counted as.
     monkeypatch.setattr(per_document, "PASSAGE_TOKENS", 160 / per_document.CHARS_PER_TOKEN)
@@ -99,7 +107,7 @@ def test_a_long_document_is_searched_inside_itself_for_each_question(monkeypatch
     assert "shall insure the Building" in insurer and "[P2]" not in insurer and "annual rent" not in insurer
 
 
-def test_the_size_is_counted_on_what_is_sent_each_passage_with_its_headings(monkeypatch):
+def test_the_size_is_counted_on_what_is_sent_each_passage_with_its_headings(stored, monkeypatch):
     sent = sum(len(chunk.search_text) for chunk in CHUNKS)
     assert sent > len(TEXT)                                        # the headings repeat in every passage
     # A threshold the document's text is under and the passages sent are over.

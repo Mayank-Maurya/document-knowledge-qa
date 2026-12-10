@@ -54,9 +54,8 @@ def answer_document(document: Document, questions: list[dict], model: Model = ca
     # Counted on what is sent: every passage with its headings, which is more than the document's own text.
     if sum(len(chunk.search_text) for chunk in chunks) / CHARS_PER_TOKEN <= LONG:
         return answer_from(document, questions, chunks, model, judge_model)      # the whole document, one call
-    # Long: search inside this document only, since the indexes are built from its own chunks.
-    # shortcut: embeds the chunks again on every call; reuse the vectors job 1 saves (step 21) when grids get big.
-    search, by_id = build_search(chunks), {chunk.id: chunk for chunk in chunks}
+    # Long: the store's search, filtered to this one document, on the vectors saved when it was indexed.
+    search, by_id = build_search([document.id]), {chunk.id: chunk for chunk in chunks}
     return [cell for question in questions
             for cell in answer_from(document, [question], best(search(question["question"]), by_id), model, judge_model)]
 

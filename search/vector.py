@@ -5,9 +5,8 @@ import numpy as np
 import torch
 from transformers import AutoModel, AutoTokenizer
 
-from chunking.chunker import chunk_document
-from parsing.parser import Parser
-from shapes import Chunk, Hit
+from shapes import Hit
+from store.db import as_vector, connect
 
 # Small (384 numbers per text), runs on a laptop, and was trained on about 100 languages, Arabic included.
 MODEL_NAME = "intfloat/multilingual-e5-small"
@@ -42,34 +41,36 @@ class Embedder:
 
 
 class VectorIndex:
-    """Brute-force vector search: every chunk's vector in one NumPy array, compared with the question's."""
+    """Vector search in Postgres, over the stored vectors of some documents only: nothing is embedded but the question."""
 
-    def __init__(self, chunks: list[Chunk], embedder: Embedder):
-        self.chunks = chunks
+    def __init__(self, doc_ids: list[str], embedder: Embedder):
+        self.doc_ids = list(doc_ids)
         self.embedder = embedder
-        self.vectors = embedder.embed_passages([chunk.search_text for chunk in chunks])   # one row per chunk
 
     def search(self, query: str, top_k: int = 10) -> list[Hit]:
         """The chunks whose vectors point most nearly the same way as the question's vector."""
-        # Every vector has length 1, so the dot product is the cosine similarity: 1 means the same direction.
-        scores = self.vectors @ self.embedder.embed_query(query)
-        best = np.argsort(-scores)[:top_k]
-        return [Hit(chunk_id=self.chunks[position].id, score=float(scores[position]), rank=rank, found_by="vector")
-                for rank, position in enumerate(best, start=1)]
+        # <=> is pgvector's cosine distance, 1 minus the cosine: 0 means the same direction. The documents are filtered
+        # inside the query, so another document's chunks are never even compared.
+        # shortcut: exact search, every vector of these documents compared: 3 ms for 2,800 chunks, about 1 ms per
+        # 1,000. Add an HNSW index when one search covers hundreds of thousands. An approximate index filters after it
+        # searches, so a filtered search can return fewer than top_k: step 21's one partition per firm answers that.
+        with connect() as connection:
+            rows = connection.execute("SELECT id, embedding <=> %s::vector AS distance FROM chunks "
+                                      "WHERE document_id = ANY(%s) ORDER BY distance LIMIT %s",
+                                      (as_vector(self.embedder.embed_query(query)), self.doc_ids, top_k)).fetchall()
+        return [Hit(chunk_id=chunk_id, score=1 - distance, rank=rank, found_by="vector")
+                for rank, (chunk_id, distance) in enumerate(rows, start=1)]
 
 
 if __name__ == "__main__":
-    query, paths = sys.argv[1], sys.argv[2:]
-    parser = Parser(ocr_lang=["eng"])
-    chunks, names = [], {}
-    for path in map(Path, paths):
-        document = parser.parse(path)
-        names[document.id] = document.name
-        chunks += chunk_document(document)
+    from store.index import load_files      # here, not at the top: store.index imports this file's Embedder
 
-    index = VectorIndex(chunks, Embedder())
+    query, paths = sys.argv[1], [Path(path) for path in sys.argv[2:]]
+    documents, chunks = load_files(paths)
+    names = {document.id: document.name for document in documents}
+    index = VectorIndex(list(names), Embedder())
     by_id = {chunk.id: chunk for chunk in chunks}
-    print(f"{len(paths)} files, {len(chunks)} chunks, vectors {index.vectors.shape}\n")
+    print(f"{len(paths)} files, {len(chunks)} chunks\n")
     for hit in index.search(query, top_k=5):
         chunk = by_id[hit.chunk_id]
         print(f"#{hit.rank}  cosine {hit.score:.3f}  {names[chunk.doc_id]}, page {chunk.page}  [{chunk.heading}]")

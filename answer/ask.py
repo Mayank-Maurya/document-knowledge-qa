@@ -21,20 +21,24 @@ from answer.model import Model, call_model, usage
 from answer.rewrite import rewrite
 from answer.tables import Tables
 from answer.writer import CONTEXT_BUDGET
-from chunking.chunker import chunk_document
-from parsing.parser import Parser
 from search.hybrid import fuse
 from search.keyword import KeywordIndex
 from search.rerank import Reranker
 from search.vector import Embedder, VectorIndex
 from shapes import Answer, Chunk, Hit
+from store.db import load_chunks, source_files
+from store.index import load_files
 
 EVAL_DOCUMENTS = Path(__file__).parent.parent / "eval" / "documents"
 
 
-def build_search(chunks: list[Chunk]) -> Callable[..., list[Hit]]:
-    """Hybrid search over the chunks (keyword and vector, fused by rank), then the reranker re-sorts the top 50."""
-    keyword, vector, reranker = KeywordIndex(chunks), VectorIndex(chunks, Embedder()), Reranker(chunks)
+def build_search(doc_ids: list[str]) -> Callable[..., list[Hit]]:
+    """Hybrid search over these stored documents and no others (keyword and vector, fused by rank), then the reranker
+    re-sorts the top 50."""
+    # shortcut: the keyword index is built in memory from the documents' stored chunks each time, 0.1 s for 2,800
+    # chunks; keep BM25's word counts in Postgres when one search covers hundreds of thousands.
+    chunks = load_chunks(doc_ids)
+    keyword, vector, reranker = KeywordIndex(chunks), VectorIndex(doc_ids, Embedder()), Reranker(chunks)
 
     def search(question: str, trace: dict | None = None) -> list[Hit]:
         """The reranked hits. Given a trace (step 11), each stage's hits are added to its list of searches, and each
@@ -101,15 +105,13 @@ if __name__ == "__main__":
     use_agent = "--agent" in sys.argv
     arguments = [argument for argument in sys.argv[1:] if argument != "--agent"]
     question, paths = arguments[0], [Path(path) for path in arguments[1:]] or sorted(EVAL_DOCUMENTS.iterdir())
-    parser = Parser(ocr_lang=["eng"])
-    documents = [parser.parse(path) for path in paths]
-    chunks = [chunk for document in documents for chunk in chunk_document(document)]
+    documents, chunks = load_files(paths)        # parses and embeds only files that aren't in the store yet
     by_id, names = {chunk.id: chunk for chunk in chunks}, {document.id: document.name for document in documents}
-    search = build_search(chunks)
+    search = build_search(list(names))
 
     started = time.perf_counter()
     if use_agent:
-        answer = agent.answer(question, search, documents, by_id, tables=Tables(paths, documents))
+        answer = agent.answer(question, search, documents, by_id, tables=Tables(source_files(list(names)), documents))
     else:
         answer = ask(question, search, by_id, names)
     show(answer, by_id, names)
