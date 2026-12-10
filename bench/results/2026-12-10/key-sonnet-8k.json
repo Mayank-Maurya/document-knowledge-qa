@@ -1,0 +1,169 @@
+{
+ "seed": 23,
+ "questions": {
+  "exact-01": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "exact-02": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "exact-03": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "exact-04": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "exact-05": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "paraphrase-01": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "paraphrase-02": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "paraphrase-03": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "paraphrase-04": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "paraphrase-05": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "paraphrase-06": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "twofile-01": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "twofile-02": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "twofile-03": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "twofile-04": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "twofile-05": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "multi-01": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "multi-02": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "multi-03": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "multi-04": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "multi-05": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "math-01": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "math-02": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "math-03": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "math-04": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "math-05": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "math-06": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "arabic-01": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "arabic-02": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "arabic-03": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "arabic-04": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "long-01": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "long-02": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "long-03": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "none-01": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "none-02": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "none-03": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "none-04": {
+   "A": "other app",
+   "B": "ours (claude-sonnet-5.5, 8000 tokens)"
+  },
+  "none-05": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "none-06": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  },
+  "none-07": {
+   "A": "ours (claude-sonnet-5.5, 8000 tokens)",
+   "B": "other app"
+  }
+ }
+}
