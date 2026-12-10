@@ -1,6 +1,7 @@
 """Step 23: a head-to-head eval against the other app, on a question set the app was never tuned on.
 
     python -m eval.bench run QUESTIONS DOCUMENTS RESULTS    # our system at its best, on any question set and folder
+    python -m eval.bench run ... --model anthropic/claude-haiku-5.5   # the same, with another model writing
     python -m eval.bench grade QUESTIONS RESULTS RESULTS    # judge both apps' answers blind
     python -m eval.bench check-hand FOLDER                  # your hand grades against the judge's
 
@@ -33,6 +34,7 @@ from statistics import mean, median
 
 import httpx
 
+from answer import agent, citations
 from answer.ask import build_search
 from answer.model import Model, call_model, usage
 from answer.tables import Tables
@@ -81,9 +83,12 @@ def cited_files(trace: dict) -> list[str]:
     return sorted({trace["documents"][trace["chunks"][chunk_id]["doc_id"]] for chunk_id in trace["citations"].values()})
 
 
-def run(questions_path: Path, folder: Path, out: Path) -> None:
+def run(questions_path: Path, folder: Path, out: Path, model: str | None = None) -> None:
     """Answer every question with the agent and the tables tool (Stage F's best setting), on the folder's files
-    parsed, chunked and indexed the way the eval documents are. Results are saved after every question."""
+    parsed, chunked and indexed the way the eval documents are. Results are saved after every question. model, if
+    given, writes the answers and runs the agent instead of WRITER_MODEL; the checker stays as it is."""
+    if model:       # the agent, and its retry of an answer with wrong markers, ask for WRITER_MODEL by name
+        agent.WRITER_MODEL = citations.WRITER_MODEL = model
     documents = load_documents(folder)
     chunks = [chunk for document in documents for chunk in chunk_document(document)]
     by_id = {chunk.id: chunk for chunk in chunks}
@@ -108,7 +113,7 @@ def run(questions_path: Path, folder: Path, out: Path) -> None:
             result = {"id": question["id"], "answer": trace["answer"], "cited_files": cited_files(trace),
                       "seconds": time.perf_counter() - started, "cost": sum(call["cost"] for call in trace["calls"])}
         results[question["id"]] = result
-        save({"system": OURS, "questions_file": str(questions_path),
+        save({"system": f"{OURS} ({model.split('/')[-1]})" if model else OURS, "questions_file": str(questions_path),
               "results": [results[each["id"]] for each in questions if each["id"] in results]}, out)
         print(f"{question['id']:<15}{result['seconds']:>6.1f} s  ${result['cost'] or 0:.4f}  "
               f"{result.get('error') or ', '.join(result['cited_files']) or 'cites nothing'}")
@@ -332,9 +337,11 @@ def check_hand(folder: Path) -> tuple[list[bool], list[str]]:
 
 
 if __name__ == "__main__":
-    command, arguments = sys.argv[1] if len(sys.argv) > 1 else "", [Path(arg) for arg in sys.argv[2:]]
+    model = sys.argv.pop(sys.argv.index("--model") + 1) if "--model" in sys.argv[:-1] else None
+    command = sys.argv[1] if len(sys.argv) > 1 else ""
+    arguments = [Path(arg) for arg in sys.argv[2:] if arg != "--model"]
     if command == "run" and len(arguments) == 3:
-        run(*arguments)
+        run(*arguments, model)
     elif command == "grade" and len(arguments) == 3:
         folder = grade(arguments[0], arguments[1:])
         print(f"Saved to {folder}: {REPORT}, {GRADES}, {SHEET}, {KEY}\n{usage['calls']} judge calls, ${usage['cost']:.4f}")
