@@ -72,6 +72,11 @@ def test_only_the_judges_first_json_object_is_read():
     assert judge("The Tenant returns the deposit.", LEASE, FakeJudge(reply)) == (False, "The Landlord returns the deposit.")
 
 
+def test_a_line_break_inside_the_judges_reason_is_read():
+    reply = '{"supported": false, "reason": "The passage names\nthe Landlord."}'
+    assert judge("The Tenant returns the deposit.", LEASE, FakeJudge(reply)) == (False, "The passage names\nthe Landlord.")
+
+
 def test_each_cited_sentence_is_checked_against_all_the_passages_it_cites():
     chunks = {"c1": Chunk(id="c1", doc_id="d", start=0, end=9, page=1, heading="Rent", table_header="",
                           text="Rent is AZD 9."),

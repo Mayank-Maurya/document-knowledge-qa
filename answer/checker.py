@@ -39,8 +39,9 @@ def judge(sentence: str, passage: str, model: Model = call_model) -> tuple[bool,
                                 {"role": "user", "content": f"Passage:\n{passage}\n\nSentence:\n{sentence}"}],
                   MAX_JUDGE_TOKENS)
     # Read the first JSON object and ignore what comes after it: ``` fences, a note, or a second object (seen once
-    # in about 150 calls, and taking everything up to the last "}" then failed).
-    verdict, _ = json.JSONDecoder().raw_decode(reply, reply.index("{"))
+    # in about 150 calls, and taking everything up to the last "}" then failed). strict=False accepts a line break
+    # inside the reason, which Haiku sometimes writes and strict JSON refuses.
+    verdict, _ = json.JSONDecoder(strict=False).raw_decode(reply, reply.index("{"))
     return verdict["supported"], verdict["reason"]
 
 
