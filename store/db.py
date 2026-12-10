@@ -13,6 +13,7 @@ from pathlib import Path
 import psycopg
 from dotenv import load_dotenv
 
+from answer.tables import SPREADSHEETS
 from shapes import CHARS_PER_TOKEN, Chunk, Document
 
 SCHEMA = Path(__file__).with_name("schema.sql")
@@ -49,6 +50,15 @@ def find(sha256: str, pipeline: str) -> str | None:
         row = connection.execute("SELECT id FROM documents WHERE sha256 = %s AND pipeline = %s",
                                  (sha256, pipeline)).fetchone()
     return row[0] if row else None
+
+
+def move(document_id: str, source: str, name: str) -> None:
+    """A stored file met at a path or under a name it wasn't indexed with: its document follows it there, and a version
+    indexed earlier from that path goes, as when a file changes."""
+    with connect() as connection:
+        connection.execute("DELETE FROM documents WHERE source_path = %s AND id <> %s", (source, document_id))
+        connection.execute("UPDATE documents SET source_path = %s, name = %s WHERE id = %s",
+                           (source, name, document_id))
 
 
 def save(document: Document, chunks: list[Chunk], vectors, source: str, sha256: str, pipeline: str) -> None:
@@ -91,12 +101,13 @@ def load_chunks(ids: list[str]) -> list[Chunk]:
 
 
 def source_files(ids: list[str]) -> list[Path]:
-    """The files these documents were indexed from, each checked to hold the same bytes as when it was indexed. The
-    tables tool reads the spreadsheets' sheets from there."""
+    """The files these documents were indexed from. The tables tool reads the spreadsheets among them, so each
+    spreadsheet is checked to hold the same bytes as when it was indexed; it never reads the others."""
     with connect() as connection:
         rows = connection.execute("SELECT source_path, sha256 FROM documents WHERE id = ANY(%s)", (list(ids),)).fetchall()
     for source, sha256 in rows:
-        if not Path(source).is_file() or file_hash(Path(source)) != sha256:
+        path = Path(source)
+        if path.suffix.lower() in SPREADSHEETS and not (path.is_file() and file_hash(path) == sha256):
             raise RuntimeError(f"{source} has changed or is gone since it was indexed: index it again "
                                "(python -m store.index)")
     return [Path(source) for source, _ in rows]

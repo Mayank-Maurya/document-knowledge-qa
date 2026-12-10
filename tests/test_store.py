@@ -113,6 +113,27 @@ def test_two_documents_chunks_stay_apart(store, topics, tmp_path):
     assert [chunk.doc_id for chunk in load_chunks([ledger, policy])] == [ledger] * 2 + [policy] * 2   # in the ids' order
 
 
+def test_a_moved_and_renamed_file_is_followed_by_its_document(store, topics, tmp_path):
+    (tmp_path / "a").mkdir(), (tmp_path / "b").mkdir()
+    old, new = tmp_path / "a" / "ledger.csv", tmp_path / "b" / "ledger 2026.csv"
+    old.write_text(LEDGER)
+    ids = index([old], FakeParser(), topics)
+    old.rename(new)
+    parser = FakeParser()
+    assert index([new], parser, topics) == ids and parser.calls == 0      # the same bytes: still not parsed again
+    assert source_files(ids) == [new.resolve()]
+    assert load_documents(ids)[0].name == "ledger 2026.csv"                # the tables tool matches files by name
+    assert remove([str(new.resolve())]) == 1
+
+
+def test_the_tables_tool_checks_only_spreadsheets_so_a_moved_pdf_does_not_matter(store, topics, tmp_path):
+    pdf, ledger = tmp_path / "policy.pdf", tmp_path / "ledger.csv"
+    pdf.write_text(POLICY), ledger.write_text(LEDGER)
+    ids = index([pdf, ledger], FakeParser(), topics)
+    pdf.unlink()
+    assert ledger.resolve() in source_files(ids)
+
+
 def test_remove_takes_a_file_and_its_chunks_out(store, topics, tmp_path):
     path = tmp_path / "policy.md"
     path.write_text(POLICY)
@@ -122,7 +143,7 @@ def test_remove_takes_a_file_and_its_chunks_out(store, topics, tmp_path):
 
 
 def test_the_tables_tool_gets_a_file_only_while_it_holds_the_bytes_that_were_indexed(store, topics, tmp_path):
-    path = tmp_path / "ledger.md"
+    path = tmp_path / "ledger.csv"
     path.write_text(LEDGER)
     ids = index([path], FakeParser(), topics)
     assert source_files(ids) == [path.resolve()]

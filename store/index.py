@@ -16,7 +16,7 @@ from chunking.chunker import chunk_document
 from parsing.parser import Parser
 from search.vector import MODEL_NAME, Embedder
 from shapes import Chunk, Document
-from store.db import file_hash, find, load_chunks, load_documents, remove, save
+from store.db import file_hash, find, load_chunks, load_documents, move, remove, save
 
 ROOT = Path(__file__).parent.parent
 # What makes a file's stored chunks and vectors: the parser's code, the chunker's code and the embedding model. Change
@@ -33,6 +33,7 @@ def index(paths: list[Path], parser: Parser | None = None, embedder: Embedder | 
         sha256 = file_hash(path)
         stored = find(sha256, PIPELINE)
         if stored:
+            move(stored, str(path.resolve()), path.name)       # in case the file was moved or renamed since
             ids.append(stored)
             continue
         started = time.perf_counter()
