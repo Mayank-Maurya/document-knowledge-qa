@@ -8,9 +8,9 @@ leases share one template, and what changes is chosen so every kind of cell turn
 - one lease gives two different rent frequencies (unclear);
 - a draft date on the cover and a signing date at the end, neither of them the start of the term;
 - the landlord's right to end the lease for unpaid rent, which is not the tenant's right to end it.
-Each lease ends in a long schedule of condition, so the short ones run to 10,000 to 13,000 tokens and searching
-inside them has something to leave out. Lease 10 is a whole estate's, over 80,000 tokens, so answer_document
-searches it.
+Each lease ends in a long schedule of condition, so the short ones run to about 16,000 to 21,000 tokens (at the
+measured 2.5 characters per token) and searching inside them has something to leave out. Lease 10 is a whole
+estate's, about 150,000 tokens sent, so answer_document searches it.
 
     python -m eval.make_leases          # prints each lease's size and its expected answers
 """
@@ -18,6 +18,7 @@ import random
 import re
 from datetime import date, timedelta
 
+from answer.per_document import CHARS_PER_TOKEN
 from shapes import Document
 
 QUESTIONS = [
@@ -187,5 +188,5 @@ def leases() -> list[tuple[Document, dict]]:
 if __name__ == "__main__":
     for document, expected in leases():
         print(f"{document.name}: {len(document.text):,} characters, {len(document.page_starts)} pages, "
-              f"about {len(document.text) // 4:,} tokens")
+              f"about {len(document.text) / CHARS_PER_TOKEN:,.0f} tokens")
         print("    " + "; ".join(f"{question}: {value}" for question, value in expected.items()))

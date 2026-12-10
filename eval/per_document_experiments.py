@@ -62,8 +62,10 @@ def grade(value: str | None, status: str, expected: str, kind: str) -> str:
         same = as_date(value) is not None and as_date(value) == as_date(expected)
     elif kind == "amount":
         same = as_amount(value) == as_amount(expected)
-    elif kind == "text":          # the key's words, "6 month" or "office", in the answer
-        same = all(word in value.lower() for word in expected.split())
+    elif kind == "text":          # each word of the key, "6 month" or "office", starts a word of the answer, and a
+        # number matches whole: "month" is in "months", but "3" is not in "2030"
+        same = all(re.search(rf"\b{re.escape(word)}" + (r"\b" if word.isdigit() else ""), value.lower())
+                   for word in expected.split())
     else:
         same = value.lower() == expected.lower()
     return "right" if same else "wrong value"
