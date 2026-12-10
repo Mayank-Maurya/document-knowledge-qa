@@ -213,6 +213,7 @@ python -m eval.bench run bench/questions.json bench/documents eval/runs/bench/ou
 # the other app's answers go in eval/runs/bench/other.json, in the same shape, from its own runner
 python -m eval.bench grade bench/questions.json eval/runs/bench/ours.json eval/runs/bench/other.json
 python -m eval.bench check-hand eval/runs/bench       # after filling in correct A / correct B in hand_grades.csv
+python -m eval.bench run ... --model anthropic/claude-haiku-5.5                        # another model writing
 ```
 
 `run` keeps the answers already saved and re-asks only the failed ones. `grade` writes the report, the judge's grades, a sheet to grade by hand with each question's answers as A and B in a seeded random order, and the key to which is which. Results of 10 December 2026 are in `bench/results/2026-12-10/`:
@@ -233,7 +234,7 @@ python -m eval.bench check-hand eval/runs/bench       # after filling in correct
 | Cost per answer | | $0.043 | not reported |
 
 - **The split:** only this system right on 3 (three counts and sums, where the other app's totals were off; one of its replies was mostly its own raw tool calls), only the other app on 2, both on 36, neither on none. Sign test: p = 1.0. The two systems can't be told apart on this set.
-- **This system's 2 misses are runs that failed, not wrong answers:** a count and a not-found question made the writer run out of its 4,000 tokens, three times each. No answer counts as wrong. The code wasn't changed to get past it, because the set is held back.
+- **This system's 2 misses are runs that failed, not wrong answers:** a count and a not-found question stopped with "ran out of tokens" (the limit was 4,000) three times each, and no answer counts as wrong. The code wasn't changed during the run, because the set is held back; what came after is below.
 - **Not yet trusted:** the blind judge agreed with hand grades on 28 of 30 when it saw the cited passages (section 5), but not yet in this blind form. Grade `hand_grades.csv` and run `check-hand` before believing these numbers.
 
 What isn't the same for both:
@@ -243,6 +244,28 @@ What isn't the same for both:
 - The other app's seconds include the network.
 - Blind grading is imperfect: the other app writes Markdown, and this one ends a partial answer with "The documents don't say…".
 - The other app is called directly, without the layer a product would put around it.
+
+**After the fact: a higher limit, and Haiku.** Two experiments on the same, already-used set, so they are not a fresh benchmark: anything tuned on these questions would score well on them. Both are graded against the other app's same answers, each into its own folder (`*-sonnet-8k.*` and `*-haiku.*` in `bench/results/2026-12-10/`).
+- **Sonnet 5.5, 8,000 tokens:** the writer's limit went to 8,000 and only the two failed questions were asked again. The count now answers, and right. The not-found question still fails, and not for tokens: its first answer leaves two sentences without a marker, and the retry, which offers no tools, comes back empty after the model reasons about searching once more. The model call reports an empty reply as running out of tokens.
+- **Haiku 5.5** writes the answers and runs the agent on all 41, with the same 8,000 limit; the checker was Haiku already. The judge is Haiku 5.5 too, so it could favour these answers.
+
+Each cell is Sonnet (8,000) · Haiku · the other app:
+
+| Questions | n | Correct | Right file | Median s | 90th pct s | Cost per answer |
+|---|---|---|---|---|---|---|
+| Exact | 5 | 5/5 · 5/5 · 5/5 | 5/5 · 5/5 · 5/5 | 11 · 9 · 14 | 17 · 17 · 25 | $0.035 · $0.0016 · — |
+| Paraphrase | 6 | 6/6 · 5/6 · 6/6 | 6/6 · 6/6 · 6/6 | 13 · 14 · 25 | 18 · 20 · 40 | $0.037 · $0.0022 · — |
+| Two files | 5 | 5/5 · 5/5 · 5/5 | 5/5 · 5/5 · 5/5 | 14 · 10 · 24 | 18 · 15 · 35 | $0.039 · $0.0017 · — |
+| Multi-hop | 5 | 5/5 · 5/5 · 5/5 | 5/5 · 4/5 · 5/5 | 19 · 16 · 31 | 24 · 21 · 37 | $0.056 · $0.0025 · — |
+| Counts and sums | 6 | 6/6 · 6/6 · 3/6 | 6/6 · 6/6 · 6/6 | 14 · 10 · 70 | 25 · 18 · 100 | $0.032 · $0.0019 · — |
+| Arabic | 4 | 4/4 · 0/3 · 4/4 | 4/4 · 2/4 · 4/4 | 23 · 24 · 37 | 33 · 31 · 80 | $0.060 · $0.0047 · — |
+| Long document | 3 | 3/3 · 3/3 · 3/3 | 3/3 · 3/3 · 3/3 | 15 · 13 · 36 | 20 · 16 · 38 | $0.029 · $0.0022 · — |
+| Not found | 7 | 6/7 · 7/7 · 7/7 | | 14 · 18 · 24 | 21 · 26 · 46 | $0.055 · $0.0038 · — |
+| **All** | **41** | **40/41 · 36/40 · 38/41** | 34/34 · 31/34 · 34/34 | 15 · 13 · 26 | 21 · 21 · 57 | $0.043 · $0.0026 · — |
+
+- **Sonnet (8,000) against the other app:** only Sonnet right on 3 (the same three counts and sums), only the other app on 1 (the not-found question that still fails), both on 37. Sign test: p = 0.625.
+- **Haiku against the other app:** only Haiku right on 3 (the same counts and sums), only the other app on 4, both on 33; one Haiku answer is left out because the judge's reply couldn't be read. Sign test: p = 1.0.
+- **Haiku against Sonnet:** about 16 times cheaper per answer and a little faster, and right on every count, sum and not-found question, including the one Sonnet's run fails. It loses the Arabic documents: on 2 of the 4 its searches never reached the Arabic file, so it said the documents don't say, or answered from the English ledger; on a third it found the guide but added a registration threshold the guide rules out; the fourth looks right, but its grade couldn't be read. It also answered "No" to a yes/no question whose facts it then gave right. One of its correct multi-hop answers cites only one of the two files it needed.
 
 ## Where things are
 
