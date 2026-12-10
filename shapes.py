@@ -68,4 +68,3 @@ class Cell:
     citations: list[tuple[int, int]]   # (start, end) in the document's text of each passage the answer cites
     reason: str                   # for needs review: what was wrong with the answer; otherwise ""
     model: str                    # the model that answered
-    # Step 17 adds prompt_version and source_hash, step 18 confidence.
