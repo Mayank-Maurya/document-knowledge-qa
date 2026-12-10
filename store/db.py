@@ -99,10 +99,11 @@ def load_chunks(ids: list[str]) -> list[Chunk]:
 
 
 def source_files(ids: list[str]) -> list[Path]:
-    """The files these documents were indexed from. The tables tool reads the spreadsheets among them, so each
+    """The files these documents were indexed from, in the order of ids. The tables tool reads the spreadsheets among them, so each
     spreadsheet is checked to hold the same bytes as when it was indexed; it never reads the others."""
     with connect() as connection:
-        rows = connection.execute("SELECT source_path, sha256 FROM documents WHERE id = ANY(%s)", (list(ids),)).fetchall()
+        rows = connection.execute("SELECT source_path, sha256 FROM documents WHERE id = ANY(%s) "
+                                  "ORDER BY array_position(%s::text[], id)", (list(ids), list(ids))).fetchall()
     for source, sha256 in rows:
         path = Path(source)
         if path.suffix.lower() in SPREADSHEETS and not (path.is_file() and file_hash(path) == sha256):

@@ -134,6 +134,13 @@ def test_the_tables_tool_checks_only_spreadsheets_so_a_moved_pdf_does_not_matter
     assert ledger.resolve() in source_files(ids)
 
 
+def test_the_files_come_in_the_order_of_the_ids(store, topics, tmp_path):
+    first, second = tmp_path / "first.csv", tmp_path / "second.csv"
+    first.write_text(LEDGER), second.write_text(POLICY)
+    ids = index([first, second], FakeParser(), topics)
+    assert source_files(ids[::-1]) == [second.resolve(), first.resolve()]
+
+
 def test_remove_takes_a_file_and_its_chunks_out(store, topics, tmp_path):
     path = tmp_path / "policy.md"
     path.write_text(POLICY)

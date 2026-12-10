@@ -48,6 +48,11 @@ def test_hits_are_ranked_from_one_limited_to_top_k_and_marked_vector(store, topi
     assert all(hit.found_by == "vector" for hit in hits)
 
 
+def test_chunks_that_tie_come_in_the_order_of_their_ids(store, topics):
+    put([make_chunk(number, "rent is due") for number in (5, 4, 3, 2, 1)], topics)     # the same vector five times
+    assert ids(VectorIndex(["doc1"], topics).search("rent", top_k=5)) == ["c1", "c2", "c3", "c4", "c5"]
+
+
 def test_another_documents_chunks_are_never_returned_even_when_nearer(store, topics):
     put([make_chunk(1, "rent and tax are due", doc_id="lease"), make_chunk(2, "annual leave", doc_id="lease"),
          make_chunk(3, "rent is due", doc_id="other")], topics)

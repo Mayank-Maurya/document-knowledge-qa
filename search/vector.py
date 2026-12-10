@@ -56,7 +56,7 @@ class VectorIndex:
         # searches, so a filtered search can return fewer than top_k: step 21's one partition per firm answers that.
         with connect() as connection:
             rows = connection.execute("SELECT id, embedding <=> %s::vector AS distance FROM chunks "
-                                      "WHERE document_id = ANY(%s) ORDER BY distance LIMIT %s",
+                                      "WHERE document_id = ANY(%s) ORDER BY distance, id LIMIT %s",
                                       (as_vector(self.embedder.embed_query(query)), self.doc_ids, top_k)).fetchall()
         return [Hit(chunk_id=chunk_id, score=1 - distance, rank=rank, found_by="vector")
                 for rank, (chunk_id, distance) in enumerate(rows, start=1)]
